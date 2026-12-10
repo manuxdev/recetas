@@ -175,17 +175,29 @@ class BakeSelectView extends StackedView<BakeSelectViewModel> {
             ),
             if (version != null)
               StickyBottomBar(
-                child: GuideShowcase(
-                  showcaseKey: GuideKeys.bakeSelectContinue,
-                  title: l10n.guideBakeSelectContinueTitle,
-                  description: l10n.guideBakeSelectContinueBody,
-                  targetBorderRadius: AppRadius.pillBorder,
-                  child: AppButton.primary(
-                    label: l10n.bakeContinueWithVersion(version.code),
-                    icon: Symbols.arrow_forward_rounded,
-                    expanded: true,
-                    onPressed: viewModel.continueToIngredients,
-                  ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GuideShowcase(
+                      showcaseKey: GuideKeys.bakeSelectContinue,
+                      title: l10n.guideBakeSelectContinueTitle,
+                      description: l10n.guideBakeSelectContinueBody,
+                      targetBorderRadius: AppRadius.pillBorder,
+                      child: AppButton.primary(
+                        label: l10n.bakeContinueWithVersion(version.code),
+                        icon: Symbols.arrow_forward_rounded,
+                        expanded: true,
+                        onPressed: viewModel.continueToIngredients,
+                      ),
+                    ),
+                    verticalSpaceS,
+                    AppButton.secondary(
+                      label: l10n.bakeSelectRecordBatchCta,
+                      icon: Symbols.edit_note_rounded,
+                      expanded: true,
+                      onPressed: viewModel.openRecordBatch,
+                    ),
+                  ],
                 ),
               ),
           ],

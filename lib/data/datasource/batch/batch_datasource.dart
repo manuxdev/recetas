@@ -13,6 +13,13 @@ abstract class BatchDt {
 
   Future<BatchDto> insertBakingBatch(NewBatchDraft draft);
 
+  /// Tanda ya terminada («Ya lo hice»): completed + QC + descuento de almacén.
+  Future<BatchDto> insertCompletedBatch(
+    NewBatchDraft draft, {
+    required int goodUnits,
+    int defectiveUnits = 0,
+  });
+
   Future<BatchDto?> addMinutesToCurrentStage(String batchId, int extraMinutes);
 
   /// Borra una tanda en horno y devuelve al almacén lo que había descontado.

@@ -3979,4 +3979,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String supplyDetailMovementLeft(String qty, String unit) {
     return '$qty $unit left';
   }
+
+  @override
+  String get recordBatchTitle => 'Already baked';
+
+  @override
+  String get recordBatchIntro =>
+      'Log a batch you baked without the timer. We calculate cost from the recipe and deduct pantry stock.';
+
+  @override
+  String get recordBatchGoodUnitsLabel => 'Good units';
+
+  @override
+  String recordBatchGoodUnitsHint(int yield) {
+    return 'Recipe yields $yield · set what you made';
+  }
+
+  @override
+  String get recordBatchDefectiveLabel => 'Defective units';
+
+  @override
+  String get recordBatchDefectiveHint => 'Optional · not for sale';
+
+  @override
+  String get recordBatchCostTitle => 'Cost of this batch';
+
+  @override
+  String get recordBatchTotalCostLabel => 'Total';
+
+  @override
+  String get recordBatchUnitCostLabel => 'Cost per good unit';
+
+  @override
+  String recordBatchScaleNote(String mult, int units) {
+    return 'Scale ×$mult · $units made in total';
+  }
+
+  @override
+  String get recordBatchShortageTitle =>
+      'Some pantry items are short, but you can still log it';
+
+  @override
+  String get recordBatchWarehouseTitle => 'Taken from pantry';
+
+  @override
+  String get recordBatchSaveCta => 'Log batch';
+
+  @override
+  String get recordBatchSavedSnack => 'Batch logged. You can sell it now.';
+
+  @override
+  String get recordBatchCta => 'Already baked';
+
+  @override
+  String get bakeSelectRecordBatchCta => 'Already baked (no timer)';
 }

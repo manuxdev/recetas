@@ -2396,5 +2396,33 @@
       "qty": { "type": "String" },
       "unit": { "type": "String" }
     }
-  }
+  },
+
+  "recordBatchTitle": "Ya lo hice",
+  "recordBatchIntro": "Anota una tanda que ya horneaste sin usar el temporizador. Calculamos el costo con la receta y descontamos el almacén.",
+  "recordBatchGoodUnitsLabel": "Unidades buenas",
+  "recordBatchGoodUnitsHint": "La receta rinde {yield} · ajusta a lo que hiciste",
+  "@recordBatchGoodUnitsHint": {
+    "placeholders": {
+      "yield": { "type": "int" }
+    }
+  },
+  "recordBatchDefectiveLabel": "Unidades defectuosas",
+  "recordBatchDefectiveHint": "Opcional · no cuentan para vender",
+  "recordBatchCostTitle": "Costo de esta tanda",
+  "recordBatchTotalCostLabel": "Total",
+  "recordBatchUnitCostLabel": "Costo por unidad buena",
+  "recordBatchScaleNote": "Escala ×{mult} · {units} hechas en total",
+  "@recordBatchScaleNote": {
+    "placeholders": {
+      "mult": { "type": "String" },
+      "units": { "type": "int" }
+    }
+  },
+  "recordBatchShortageTitle": "Te falta algo en almacén, pero puedes registrar",
+  "recordBatchWarehouseTitle": "Sale del almacén",
+  "recordBatchSaveCta": "Registrar tanda",
+  "recordBatchSavedSnack": "Tanda registrada. Ya puedes venderla.",
+  "recordBatchCta": "Ya lo hice",
+  "bakeSelectRecordBatchCta": "Ya lo hice sin temporizador"
 }

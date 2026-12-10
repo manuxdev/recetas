@@ -1145,5 +1145,33 @@
   "supplyDetailMinHintUsage": "One batch of {product} uses {qty} {unit}",
   "supplyDetailMovementsHeader": "In & out",
   "supplyDetailChipBatches": "{count, plural, =1{1 batch} other{{count} batches}} {product}",
-  "supplyDetailMovementLeft": "{qty} {unit} left"
+  "supplyDetailMovementLeft": "{qty} {unit} left",
+
+  "recordBatchTitle": "Already baked",
+  "recordBatchIntro": "Log a batch you baked without the timer. We calculate cost from the recipe and deduct pantry stock.",
+  "recordBatchGoodUnitsLabel": "Good units",
+  "recordBatchGoodUnitsHint": "Recipe yields {yield} · set what you made",
+  "@recordBatchGoodUnitsHint": {
+    "placeholders": {
+      "yield": { "type": "int" }
+    }
+  },
+  "recordBatchDefectiveLabel": "Defective units",
+  "recordBatchDefectiveHint": "Optional · not for sale",
+  "recordBatchCostTitle": "Cost of this batch",
+  "recordBatchTotalCostLabel": "Total",
+  "recordBatchUnitCostLabel": "Cost per good unit",
+  "recordBatchScaleNote": "Scale ×{mult} · {units} made in total",
+  "@recordBatchScaleNote": {
+    "placeholders": {
+      "mult": { "type": "String" },
+      "units": { "type": "int" }
+    }
+  },
+  "recordBatchShortageTitle": "Some pantry items are short, but you can still log it",
+  "recordBatchWarehouseTitle": "Taken from pantry",
+  "recordBatchSaveCta": "Log batch",
+  "recordBatchSavedSnack": "Batch logged. You can sell it now.",
+  "recordBatchCta": "Already baked",
+  "bakeSelectRecordBatchCta": "Already baked (no timer)"
 }

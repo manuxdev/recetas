@@ -16,6 +16,13 @@ abstract class BatchRepository {
 
   Future<Batch> startBakingBatch(NewBatchDraft draft);
 
+  /// Registra una tanda ya hecha fuera de la app: costo, almacén y unidades vendibles.
+  Future<Batch> recordCompletedBatch(
+    NewBatchDraft draft, {
+    required int goodUnits,
+    int defectiveUnits = 0,
+  });
+
   Future<Batch?> addMinutesToCurrentStage(String batchId, int extraMinutes);
 
   /// Cancela una tanda que sigue en el horno: la borra y repone el almacén.

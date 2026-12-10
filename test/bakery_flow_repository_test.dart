@@ -2,8 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:recetas/di/di.dart';
 import 'package:recetas/domain/model/batch/models.dart';
 import 'package:recetas/domain/model/dashboard/models.dart';
+import 'package:recetas/domain/model/catalog/models.dart';
+import 'package:recetas/domain/model/commerce/models.dart';
 import 'package:recetas/domain/repository/batch/repositories.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
+import 'package:recetas/domain/repository/commerce/repositories.dart';
 import 'package:recetas/domain/repository/dashboard/repositories.dart';
 import 'package:recetas/domain/repository/onboarding/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
@@ -123,6 +126,103 @@ void main() {
       );
       expect(cloned.title, 'Más azúcar');
       expect(cloned.code, 'v4');
+    },
+  );
+
+  test(
+    'Ya lo hice: tanda completed escala receta, descuenta almacén y se puede vender',
+    () async {
+      final onboarding = getIt<OnboardingRepository>();
+      final catalog = getIt<CatalogRepository>();
+      final batchRepo = getIt<BatchRepository>();
+      final commerce = getIt<CommerceRepository>();
+      await onboarding.startEmpty();
+
+      final flour = await catalog.createSupply(
+        name: 'Harina',
+        buyUnit: 'lb',
+        initialPriceCup: 500,
+      );
+      await catalog.recordSupplyPurchase(
+        SupplyPurchaseDraft(
+          supplyId: flour.id,
+          quantity: 10.0,
+          unit: 'lb',
+          totalPaidCup: 5000,
+        ),
+      );
+
+      final prod = await catalog.saveProduct(
+        const ProductDraft(
+          name: 'Polvorones',
+          unitName: 'polvorón',
+          shelfLifeDays: 7,
+          defaultPriceCup: 100,
+        ),
+      );
+      final ver = await catalog.saveRecipeVersion(
+        RecipeVersionDraft(
+          productId: prod.id,
+          title: 'Base',
+          expectedYield: 20,
+          ingredients: [
+            DraftVersionIngredient(
+              supplyId: flour.id,
+              quantity: 2.0,
+              unit: 'lb',
+            ),
+          ],
+          stages: const [
+            RecipeStage(
+              index: 0,
+              name: 'Hornear',
+              temperatureNote: '180°',
+              minutes: 12,
+            ),
+          ],
+        ),
+      );
+
+      final detail = await catalog.getVersionDetail(ver.id);
+      expect(detail, isNotNull);
+
+      // 100 unidades ⇒ ×5 sobre rendimiento 20 ⇒ 10 lb de harina.
+      final draft = buildBatchDraftFromDetail(detail!).copyWith(
+        expectedUnits: 100,
+        multiplier: 5.0,
+      );
+      expect(draft.ingredientsCostCup, 5000);
+
+      final flourBefore = (await catalog.getSupplyDetail(flour.id))!.supply;
+      expect(flourBefore.stockQuantity, closeTo(10.0, 0.001));
+
+      final batch = await batchRepo.recordCompletedBatch(
+        draft,
+        goodUnits: 100,
+        defectiveUnits: 0,
+      );
+      expect(batch.status, BatchStatus.completed);
+      expect(batch.availableAtHome, 100);
+      expect(batch.goodUnits, 100);
+      expect(batch.multiplier, closeTo(5.0, 0.001));
+      expect(batch.totalCostCup, 5000);
+
+      final flourAfter = (await catalog.getSupplyDetail(flour.id))!.supply;
+      expect(flourAfter.stockQuantity, closeTo(0.0, 0.001));
+
+      final sale = await commerce.recordQuickSale(
+        QuickSaleDraft(
+          productId: prod.id,
+          totalUnits: 10,
+          totalAmountCup: 1000,
+          paymentMethod: PaymentMethod.cash,
+          preferredFirstBatchId: batch.id,
+        ),
+      );
+      expect(sale.unitsSold, 10);
+
+      final after = await batchRepo.getBatchById(batch.id);
+      expect(after!.availableAtHome, 90);
     },
   );
 }

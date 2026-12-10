@@ -205,144 +205,234 @@ class BatchImplDt implements BatchDt {
         'total_cost_cup': draft.totalCostCup,
       });
 
-      for (var i = 0; i < draft.ingredients.length; i++) {
-        final ing = draft.ingredients[i];
-        await txn.insert('batch_ingredients', {
-          'id': 'bi_${batchId}_$i',
-          'batch_id': batchId,
-          'supply_id': ing.supplyId,
-          'supply_name': ing.supplyName,
-          'quantity': ing.scaledQuantity(draft.multiplier),
-          'unit': ing.unit,
-          'frozen_unit_price_cup': ing.unitPriceCup,
-          'line_cost_cup': ing.costForMultiplier(draft.multiplier),
-        });
-      }
-
-      // Descontar del almacén cada insumo consumido al meter la tanda al horno.
-      if (draft.ingredients.isNotEmpty) {
-        final prodNameRows = await txn.query(
-          'products',
-          columns: ['name'],
-          where: 'id = ?',
-          whereArgs: [draft.productId],
-          limit: 1,
-        );
-        final prodName = prodNameRows.isNotEmpty
-            ? prodNameRows.first['name']! as String
-            : '';
-        final moveNote = prodName.isNotEmpty
-            ? '$prodName · T${draft.batchNumber}'
-            : 'Tanda ${draft.batchNumber}';
-
-        final supIds = draft.ingredients
-            .map((e) => e.supplyId)
-            .whereType<String>()
-            .toSet()
-            .toList();
-        if (supIds.isNotEmpty) {
-          final ph = List.filled(supIds.length, '?').join(',');
-          final supRows = await txn.rawQuery(
-            'SELECT id, buy_unit, stock_quantity FROM supplies WHERE id IN ($ph)',
-            supIds,
-          );
-          final stockMap = <String, ({String buyUnit, double stock})>{};
-          for (final s in supRows) {
-            stockMap[s['id']! as String] = (
-              buyUnit: s['buy_unit']! as String,
-              stock: (s['stock_quantity'] as num?)?.toDouble() ?? 0.0,
-            );
-          }
-          final convRows = await txn.rawQuery(
-            'SELECT supply_id, recipe_unit, units_per_buy_unit FROM supply_conversions WHERE supply_id IN ($ph)',
-            supIds,
-          );
-          final convMap = <String, Map<String, double>>{};
-          for (final c in convRows) {
-            final sid = c['supply_id']! as String;
-            convMap.putIfAbsent(sid, () => {})[c['recipe_unit']! as String] =
-                (c['units_per_buy_unit']! as num).toDouble();
-          }
-
-          for (var i = 0; i < draft.ingredients.length; i++) {
-            final ing = draft.ingredients[i];
-            final supId = ing.supplyId;
-            final sup = supId != null ? stockMap[supId] : null;
-            if (supId == null || sup == null) continue;
-            final usedQty = ing.scaledQuantity(draft.multiplier);
-            if (usedQty <= 0) continue;
-            final deductBuyUnit = SupplyCostMath.quantityInBuyUnit(
-              quantity: usedQty,
-              recipeUnit: ing.unit,
-              buyUnit: sup.buyUnit,
-              customConversions: convMap[supId],
-            );
-            if (deductBuyUnit <= 0) continue;
-            final rawNext = sup.stock - deductBuyUnit;
-            final nextStock = rawNext < 0 ? 0.0 : rawNext;
-            stockMap[supId] = (buyUnit: sup.buyUnit, stock: nextStock);
-            // Solo lo que de verdad salió del almacén (el stock no baja de 0),
-            // para que cancelar la tanda devuelva lo justo.
-            final taken = sup.stock - nextStock;
-            if (taken <= 0) continue;
-
-            await txn.update(
-              'supplies',
-              {'stock_quantity': nextStock},
-              where: 'id = ?',
-              whereArgs: [supId],
-            );
-            await txn.insert('supply_movements', {
-              'id': 'sm_bu_${batchId}_$i',
-              'supply_id': supId,
-              'kind': 'batch_use',
-              'delta_qty': -taken,
-              'resulting_stock': nextStock,
-              'cost_impact_cup': 0,
-              'batch_id': batchId,
-              'note': moveNote,
-              'created_at': nowMs + i,
-            });
-          }
-        }
-      }
-
-      for (var i = 0; i < draft.extraCosts.length; i++) {
-        final ext = draft.extraCosts[i];
-        await txn.insert('batch_extra_costs', {
-          'id': 'be_${batchId}_$i',
-          'batch_id': batchId,
-          'label': ext.label,
-          'amount_cup': ext.amountCup,
-        });
-      }
-
-      if (draft.stages.isEmpty) {
-        await txn.insert('batch_stages', {
-          'id': 'bs_${batchId}_0',
-          'batch_id': batchId,
-          'stage_index': 0,
-          'name': 'Hornear',
-          'temperature_note': '',
-          'minutes': firstMinutes,
-        });
-      } else {
-        for (var i = 0; i < draft.stages.length; i++) {
-          final st = draft.stages[i];
-          await txn.insert('batch_stages', {
-            'id': 'bs_${batchId}_$i',
-            'batch_id': batchId,
-            'stage_index': i,
-            'name': st.name,
-            'temperature_note': st.temperatureNote,
-            'minutes': st.minutes.clamp(1, 240),
-          });
-        }
-      }
+      await _writeBatchIngredientsExtrasStagesAndStock(
+        txn,
+        draft: draft,
+        batchId: batchId,
+        nowMs: nowMs,
+        defaultStageMinutes: firstMinutes,
+      );
     });
 
     final created = await fetchBatchById(batchId);
     return created!;
+  }
+
+  @override
+  Future<BatchDto> insertCompletedBatch(
+    NewBatchDraft draft, {
+    required int goodUnits,
+    int defectiveUnits = 0,
+  }) async {
+    final safeGood = goodUnits < 0 ? 0 : goodUnits;
+    final safeDefective = defectiveUnits < 0 ? 0 : defectiveUnits;
+    if (safeGood <= 0) {
+      throw ArgumentError('goodUnits debe ser mayor que 0');
+    }
+
+    final now = DateTime.now();
+    final nowMs = now.millisecondsSinceEpoch;
+    final batchId = 'batch_${draft.productId}_${draft.batchNumber}_$nowMs';
+    final lastStageIndex = draft.stages.isEmpty
+        ? 0
+        : (draft.stages.length - 1).clamp(0, 99);
+    final defaultStageMinutes =
+        (draft.stages.isNotEmpty ? draft.stages.first.minutes : 10).clamp(
+          1,
+          240,
+        );
+
+    await _database.transaction((txn) async {
+      await txn.insert('batches', {
+        'id': batchId,
+        'product_id': draft.productId,
+        'version_id': draft.versionId,
+        'batch_number': draft.batchNumber,
+        'multiplier': draft.multiplier,
+        'expected_units': draft.expectedUnits,
+        'status': 'completed',
+        'current_stage_index': lastStageIndex,
+        'stage_started_at': nowMs,
+        'stage_ends_at': nowMs,
+        'started_at': nowMs,
+        'finished_baking_at': nowMs,
+        'completed_at': nowMs,
+        'ingredients_cost_cup': draft.ingredientsCostCup,
+        'extras_cost_cup': draft.extrasCostCup,
+        'total_cost_cup': draft.totalCostCup,
+      });
+
+      await _writeBatchIngredientsExtrasStagesAndStock(
+        txn,
+        draft: draft,
+        batchId: batchId,
+        nowMs: nowMs,
+        defaultStageMinutes: defaultStageMinutes,
+      );
+
+      // QC mínimo: unidades buenas/defectuosas; sin foto ni nota (MVP «Ya lo hice»).
+      await txn.insert('quality_checks', {
+        'batch_id': batchId,
+        'good_units': safeGood,
+        'defective_units': safeDefective,
+        'rating': 3,
+        'liked_tags': '',
+        'missed_tags': '',
+        'next_change_note': null,
+        'voice_note_duration_sec': null,
+        'voice_note_path': null,
+        'voice_bars_json': null,
+        'has_photo': 0,
+        'photo_path': null,
+        'created_at': nowMs,
+      });
+    });
+
+    final created = await fetchBatchById(batchId);
+    return created!;
+  }
+
+  /// Ingredientes congelados, gastos extra, etapas y descuento de almacén.
+  Future<void> _writeBatchIngredientsExtrasStagesAndStock(
+    Transaction txn, {
+    required NewBatchDraft draft,
+    required String batchId,
+    required int nowMs,
+    required int defaultStageMinutes,
+  }) async {
+    for (var i = 0; i < draft.ingredients.length; i++) {
+      final ing = draft.ingredients[i];
+      await txn.insert('batch_ingredients', {
+        'id': 'bi_${batchId}_$i',
+        'batch_id': batchId,
+        'supply_id': ing.supplyId,
+        'supply_name': ing.supplyName,
+        'quantity': ing.scaledQuantity(draft.multiplier),
+        'unit': ing.unit,
+        'frozen_unit_price_cup': ing.unitPriceCup,
+        'line_cost_cup': ing.costForMultiplier(draft.multiplier),
+      });
+    }
+
+    // Descontar del almacén cada insumo consumido por la tanda.
+    if (draft.ingredients.isNotEmpty) {
+      final prodNameRows = await txn.query(
+        'products',
+        columns: ['name'],
+        where: 'id = ?',
+        whereArgs: [draft.productId],
+        limit: 1,
+      );
+      final prodName = prodNameRows.isNotEmpty
+          ? prodNameRows.first['name']! as String
+          : '';
+      final moveNote = prodName.isNotEmpty
+          ? '$prodName · T${draft.batchNumber}'
+          : 'Tanda ${draft.batchNumber}';
+
+      final supIds = draft.ingredients
+          .map((e) => e.supplyId)
+          .whereType<String>()
+          .toSet()
+          .toList();
+      if (supIds.isNotEmpty) {
+        final ph = List.filled(supIds.length, '?').join(',');
+        final supRows = await txn.rawQuery(
+          'SELECT id, buy_unit, stock_quantity FROM supplies WHERE id IN ($ph)',
+          supIds,
+        );
+        final stockMap = <String, ({String buyUnit, double stock})>{};
+        for (final s in supRows) {
+          stockMap[s['id']! as String] = (
+            buyUnit: s['buy_unit']! as String,
+            stock: (s['stock_quantity'] as num?)?.toDouble() ?? 0.0,
+          );
+        }
+        final convRows = await txn.rawQuery(
+          'SELECT supply_id, recipe_unit, units_per_buy_unit FROM supply_conversions WHERE supply_id IN ($ph)',
+          supIds,
+        );
+        final convMap = <String, Map<String, double>>{};
+        for (final c in convRows) {
+          final sid = c['supply_id']! as String;
+          convMap.putIfAbsent(sid, () => {})[c['recipe_unit']! as String] =
+              (c['units_per_buy_unit']! as num).toDouble();
+        }
+
+        for (var i = 0; i < draft.ingredients.length; i++) {
+          final ing = draft.ingredients[i];
+          final supId = ing.supplyId;
+          final sup = supId != null ? stockMap[supId] : null;
+          if (supId == null || sup == null) continue;
+          final usedQty = ing.scaledQuantity(draft.multiplier);
+          if (usedQty <= 0) continue;
+          final deductBuyUnit = SupplyCostMath.quantityInBuyUnit(
+            quantity: usedQty,
+            recipeUnit: ing.unit,
+            buyUnit: sup.buyUnit,
+            customConversions: convMap[supId],
+          );
+          if (deductBuyUnit <= 0) continue;
+          final rawNext = sup.stock - deductBuyUnit;
+          final nextStock = rawNext < 0 ? 0.0 : rawNext;
+          stockMap[supId] = (buyUnit: sup.buyUnit, stock: nextStock);
+          // Solo lo que de verdad salió del almacén (el stock no baja de 0).
+          final taken = sup.stock - nextStock;
+          if (taken <= 0) continue;
+
+          await txn.update(
+            'supplies',
+            {'stock_quantity': nextStock},
+            where: 'id = ?',
+            whereArgs: [supId],
+          );
+          await txn.insert('supply_movements', {
+            'id': 'sm_bu_${batchId}_$i',
+            'supply_id': supId,
+            'kind': 'batch_use',
+            'delta_qty': -taken,
+            'resulting_stock': nextStock,
+            'cost_impact_cup': 0,
+            'batch_id': batchId,
+            'note': moveNote,
+            'created_at': nowMs + i,
+          });
+        }
+      }
+    }
+
+    for (var i = 0; i < draft.extraCosts.length; i++) {
+      final ext = draft.extraCosts[i];
+      await txn.insert('batch_extra_costs', {
+        'id': 'be_${batchId}_$i',
+        'batch_id': batchId,
+        'label': ext.label,
+        'amount_cup': ext.amountCup,
+      });
+    }
+
+    if (draft.stages.isEmpty) {
+      await txn.insert('batch_stages', {
+        'id': 'bs_${batchId}_0',
+        'batch_id': batchId,
+        'stage_index': 0,
+        'name': 'Hornear',
+        'temperature_note': '',
+        'minutes': defaultStageMinutes,
+      });
+    } else {
+      for (var i = 0; i < draft.stages.length; i++) {
+        final st = draft.stages[i];
+        await txn.insert('batch_stages', {
+          'id': 'bs_${batchId}_$i',
+          'batch_id': batchId,
+          'stage_index': i,
+          'name': st.name,
+          'temperature_note': st.temperatureNote,
+          'minutes': st.minutes.clamp(1, 240),
+        });
+      }
+    }
   }
 
   @override

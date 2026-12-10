@@ -135,6 +135,19 @@ class ProductDetailViewModel extends BaseViewModel with NavigatorMixin {
     );
   }
 
+  /// Tanda ya hecha con la mejor versión (sin temporizador).
+  Future<void> recordAlreadyBaked() async {
+    final best = bestVersion;
+    if (best == null) return;
+    final detail = await runBusyFuture(
+      _catalogRepository.getVersionDetail(best.id),
+    );
+    if (detail == null) return;
+    await navigationService.navigateToRecordBatchView(
+      draft: buildBatchDraftFromDetail(detail),
+    );
+  }
+
   void goBack() => navigationService.back();
 
   @override

@@ -109,4 +109,17 @@ class BakeSelectViewModel extends BaseViewModel with NavigatorMixin {
       inheritedStages: detail.inheritedStagesFromPreviousBatch,
     );
   }
+
+  /// Tanda ya hecha fuera de la app: costo + almacén, sin temporizador.
+  Future<void> openRecordBatch() async {
+    final version = selectedVersion;
+    if (version == null) return;
+    final detail = await runBusyFuture(
+      _catalogRepository.getVersionDetail(version.id),
+    );
+    if (detail == null) return;
+    await navigationService.navigateToRecordBatchView(
+      draft: buildBatchDraftFromDetail(detail),
+    );
+  }
 }

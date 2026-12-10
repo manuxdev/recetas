@@ -51,6 +51,21 @@ class BatchRepositoryImpl implements BatchRepository {
   }
 
   @override
+  Future<Batch> recordCompletedBatch(
+    NewBatchDraft draft, {
+    required int goodUnits,
+    int defectiveUnits = 0,
+  }) async {
+    final dto = await _datasource.insertCompletedBatch(
+      draft,
+      goodUnits: goodUnits,
+      defectiveUnits: defectiveUnits,
+    );
+    _notifyChanged();
+    return dto.toDomain();
+  }
+
+  @override
   Future<Batch?> addMinutesToCurrentStage(
     String batchId,
     int extraMinutes,

@@ -132,6 +132,13 @@ class VersionDetailView extends StackedView<VersionDetailViewModel> {
                                   onPressed: viewModel.bakeThisVersion,
                                 ),
                                 verticalSpaceS,
+                                AppButton.secondary(
+                                  expanded: true,
+                                  icon: Symbols.edit_note_rounded,
+                                  label: l10n.recordBatchCta,
+                                  onPressed: viewModel.recordAlreadyBaked,
+                                ),
+                                verticalSpaceS,
                                 AppButton.danger(
                                   expanded: true,
                                   icon: Symbols.delete_rounded,

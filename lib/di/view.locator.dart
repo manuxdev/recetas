@@ -36,6 +36,7 @@ import 'package:recetas/ui/screen/quick_purchase/screens.dart';
 import 'package:recetas/ui/screen/quick_sale/screens.dart';
 import 'package:recetas/ui/screen/recipe_ready/screens.dart';
 import 'package:recetas/ui/screen/recipes/screens.dart';
+import 'package:recetas/ui/screen/record_batch/screens.dart';
 import 'package:recetas/ui/screen/reports/screens.dart';
 import 'package:recetas/ui/screen/sale_detail/screens.dart';
 import 'package:recetas/ui/screen/sales/screens.dart';
@@ -121,6 +122,13 @@ void viewLocator() {
       getIt<BatchRepository>(),
       getIt<CatalogRepository>(),
       getIt<SettingsRepository>(),
+      getIt<NotificationsRepository>(),
+    ),
+  );
+  getIt.registerFactory<RecordBatchViewModel>(
+    () => RecordBatchViewModel(
+      getIt<BatchRepository>(),
+      getIt<CatalogRepository>(),
       getIt<NotificationsRepository>(),
     ),
   );

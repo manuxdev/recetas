@@ -272,34 +272,48 @@ class ProductDetailView extends StackedView<ProductDetailViewModel> {
                       ),
                     ),
                     StickyBottomBar(
-                      child: GuideShowcase(
-                        showcaseKey: GuideKeys.productBakeCta,
-                        title: l10n.guideProductBakeCtaTitle,
-                        description: l10n.guideProductBakeCtaBody,
-                        isLast: true,
-                        targetBorderRadius: AppRadius.pillBorder,
-                        child: AppButton.primary(
-                          expanded: true,
-                          icon: viewModel.isComparing
-                              ? Symbols.compare_arrows_rounded
-                              : best == null
-                              ? Symbols.add_rounded
-                              : Symbols.local_fire_department_rounded,
-                          label: viewModel.isComparing
-                              ? (viewModel.canConfirmCompare
-                                    ? l10n.prodDetailCompareCta(
-                                        viewModel.selectedIds.length,
-                                      )
-                                    : l10n.prodDetailCompareMinCta)
-                              : best == null
-                              ? l10n.prodDetailCreateFirstRecipeCta
-                              : l10n.prodDetailBakeCta(best.code),
-                          onPressed:
-                              (viewModel.isComparing &&
-                                  !viewModel.canConfirmCompare)
-                              ? null
-                              : viewModel.onBottomAction,
-                        ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          GuideShowcase(
+                            showcaseKey: GuideKeys.productBakeCta,
+                            title: l10n.guideProductBakeCtaTitle,
+                            description: l10n.guideProductBakeCtaBody,
+                            isLast: true,
+                            targetBorderRadius: AppRadius.pillBorder,
+                            child: AppButton.primary(
+                              expanded: true,
+                              icon: viewModel.isComparing
+                                  ? Symbols.compare_arrows_rounded
+                                  : best == null
+                                  ? Symbols.add_rounded
+                                  : Symbols.local_fire_department_rounded,
+                              label: viewModel.isComparing
+                                  ? (viewModel.canConfirmCompare
+                                        ? l10n.prodDetailCompareCta(
+                                            viewModel.selectedIds.length,
+                                          )
+                                        : l10n.prodDetailCompareMinCta)
+                                  : best == null
+                                  ? l10n.prodDetailCreateFirstRecipeCta
+                                  : l10n.prodDetailBakeCta(best.code),
+                              onPressed:
+                                  (viewModel.isComparing &&
+                                      !viewModel.canConfirmCompare)
+                                  ? null
+                                  : viewModel.onBottomAction,
+                            ),
+                          ),
+                          if (!viewModel.isComparing && best != null) ...[
+                            verticalSpaceS,
+                            AppButton.secondary(
+                              expanded: true,
+                              icon: Symbols.edit_note_rounded,
+                              label: l10n.recordBatchCta,
+                              onPressed: viewModel.recordAlreadyBaked,
+                            ),
+                          ],
+                        ],
                       ),
                     ),
                   ],

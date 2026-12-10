@@ -6529,6 +6529,102 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'quedó {qty} {unit}'**
   String supplyDetailMovementLeft(String qty, String unit);
+
+  /// No description provided for @recordBatchTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo hice'**
+  String get recordBatchTitle;
+
+  /// No description provided for @recordBatchIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Anota una tanda que ya horneaste sin usar el temporizador. Calculamos el costo con la receta y descontamos el almacén.'**
+  String get recordBatchIntro;
+
+  /// No description provided for @recordBatchGoodUnitsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidades buenas'**
+  String get recordBatchGoodUnitsLabel;
+
+  /// No description provided for @recordBatchGoodUnitsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'La receta rinde {yield} · ajusta a lo que hiciste'**
+  String recordBatchGoodUnitsHint(int yield);
+
+  /// No description provided for @recordBatchDefectiveLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Unidades defectuosas'**
+  String get recordBatchDefectiveLabel;
+
+  /// No description provided for @recordBatchDefectiveHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional · no cuentan para vender'**
+  String get recordBatchDefectiveHint;
+
+  /// No description provided for @recordBatchCostTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo de esta tanda'**
+  String get recordBatchCostTitle;
+
+  /// No description provided for @recordBatchTotalCostLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get recordBatchTotalCostLabel;
+
+  /// No description provided for @recordBatchUnitCostLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo por unidad buena'**
+  String get recordBatchUnitCostLabel;
+
+  /// No description provided for @recordBatchScaleNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Escala ×{mult} · {units} hechas en total'**
+  String recordBatchScaleNote(String mult, int units);
+
+  /// No description provided for @recordBatchShortageTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Te falta algo en almacén, pero puedes registrar'**
+  String get recordBatchShortageTitle;
+
+  /// No description provided for @recordBatchWarehouseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale del almacén'**
+  String get recordBatchWarehouseTitle;
+
+  /// No description provided for @recordBatchSaveCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar tanda'**
+  String get recordBatchSaveCta;
+
+  /// No description provided for @recordBatchSavedSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'Tanda registrada. Ya puedes venderla.'**
+  String get recordBatchSavedSnack;
+
+  /// No description provided for @recordBatchCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo hice'**
+  String get recordBatchCta;
+
+  /// No description provided for @bakeSelectRecordBatchCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo hice sin temporizador'**
+  String get bakeSelectRecordBatchCta;
 }
 
 class _AppLocalizationsDelegate

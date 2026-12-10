@@ -3989,4 +3989,58 @@ class AppLocalizationsEs extends AppLocalizations {
   String supplyDetailMovementLeft(String qty, String unit) {
     return 'quedó $qty $unit';
   }
+
+  @override
+  String get recordBatchTitle => 'Ya lo hice';
+
+  @override
+  String get recordBatchIntro =>
+      'Anota una tanda que ya horneaste sin usar el temporizador. Calculamos el costo con la receta y descontamos el almacén.';
+
+  @override
+  String get recordBatchGoodUnitsLabel => 'Unidades buenas';
+
+  @override
+  String recordBatchGoodUnitsHint(int yield) {
+    return 'La receta rinde $yield · ajusta a lo que hiciste';
+  }
+
+  @override
+  String get recordBatchDefectiveLabel => 'Unidades defectuosas';
+
+  @override
+  String get recordBatchDefectiveHint => 'Opcional · no cuentan para vender';
+
+  @override
+  String get recordBatchCostTitle => 'Costo de esta tanda';
+
+  @override
+  String get recordBatchTotalCostLabel => 'Total';
+
+  @override
+  String get recordBatchUnitCostLabel => 'Costo por unidad buena';
+
+  @override
+  String recordBatchScaleNote(String mult, int units) {
+    return 'Escala ×$mult · $units hechas en total';
+  }
+
+  @override
+  String get recordBatchShortageTitle =>
+      'Te falta algo en almacén, pero puedes registrar';
+
+  @override
+  String get recordBatchWarehouseTitle => 'Sale del almacén';
+
+  @override
+  String get recordBatchSaveCta => 'Registrar tanda';
+
+  @override
+  String get recordBatchSavedSnack => 'Tanda registrada. Ya puedes venderla.';
+
+  @override
+  String get recordBatchCta => 'Ya lo hice';
+
+  @override
+  String get bakeSelectRecordBatchCta => 'Ya lo hice sin temporizador';
 }

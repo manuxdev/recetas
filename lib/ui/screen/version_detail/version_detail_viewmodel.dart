@@ -77,6 +77,17 @@ class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
     );
   }
 
+  /// Registra una tanda ya hecha con esta versión (sin temporizador).
+  Future<void> recordAlreadyBaked() async {
+    final detail = await runBusyFuture(
+      _catalogRepository.getVersionDetail(_versionId),
+    );
+    if (detail == null) return;
+    await navigationService.navigateToRecordBatchView(
+      draft: buildBatchDraftFromDetail(detail),
+    );
+  }
+
   void openBatchDetail(String batchId) {
     navigationService.navigateToBatchDetailView(batchId: batchId);
   }
