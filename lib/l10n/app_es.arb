@@ -1,0 +1,2400 @@
+{
+  "@@locale": "es",
+  "appTitle": "Recetas",
+
+  "tabHome": "Inicio",
+  "tabBatches": "Tandas",
+  "tabSales": "Ventas",
+  "tabRecipes": "Recetas",
+  "tabSupplies": "Insumos",
+
+  "actionBake": "Hornear",
+  "actionSell": "Vender",
+  "actionDeliver": "Llevar",
+  "actionBought": "Compré",
+
+  "actionSave": "Guardar",
+  "actionCancel": "Cancelar",
+  "actionNotNow": "Ahora no",
+  "actionConfirmDelete": "Sí, borrar",
+  "actionKeepIt": "No, dejarla",
+  "actionUndo": "Deshacer",
+  "actionClose": "Cerrar",
+  "actionDelete": "Borrar",
+  "actionDone": "Listo",
+  "actionBack": "Atrás",
+  "actionDismiss": "Descartar",
+  "actionIncrease": "Más",
+  "actionDecrease": "Menos",
+  "actionAddFiveMin": "+5 min",
+  "actionAddTwoMin": "Le falta · +2 min",
+  "actionFinishNow": "Ya está",
+  "actionReview": "Revisar",
+  "actionReviewNow": "Revisar ahora",
+  "actionRestore": "Volver a mostrar",
+  "actionViewComponents": "Ver componentes",
+  "actionChangeBatch": "Cambiar tanda",
+  "actionContinue": "Seguir",
+  "actionMinimize": "Minimizar",
+
+  "unitShort": "u",
+  "perUnitSuffix": "c/u",
+  "unitsShortCount": "{count} u",
+  "@unitsShortCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "unitsLeftAtHome": "{count, plural, =0{Sin unidades en casa} =1{Queda 1 en casa} other{Quedan {count} en casa}}",
+  "@unitsLeftAtHome": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "usdRateCaption": "{usd} · tasa {rate} del {date}",
+  "@usdRateCaption": {
+    "placeholders": {
+      "usd": { "type": "String" },
+      "rate": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
+
+  "moneySpent": "Gasté",
+  "moneyReceived": "Me entró",
+  "moneyProfit": "Gané",
+  "moneyRealProfit": "Ganancia real",
+  "moneyPocket": "Bolsillo",
+  "periodWeek": "Semana",
+  "periodMonth": "Mes",
+
+  "ratingBad": "Salió mal",
+  "ratingWeak": "Flojo",
+  "ratingNormal": "Normal",
+  "ratingGood": "Salió bien",
+  "ratingGreat": "¡Riquísimo!",
+
+  "timerDoneTitle": "¡Listo!",
+  "timerDoneSubtitle": "Revisa cómo salió la tanda",
+
+  "emptyHomeTitle": "Todavía no horneaste nada",
+  "emptyHomeBody": "Cuando hagas tu primera tanda, aquí verás cuánto te costó y cuánto ganaste.",
+  "emptyHomeCta": "Hornear la primera",
+
+  "emptyBatchesTitle": "El horno está frío",
+  "emptyBatchesBody": "Cada vez que hornees, la tanda aparecerá aquí con su costo, cómo salió y cuánto te dejó.",
+  "emptyBatchesCta": "Hornear la primera",
+
+  "emptySalesTitle": "Todavía no vendiste",
+  "emptySalesBody": "Anota cada venta o entrega y verás cuánto te entra y cuánto ganas.",
+  "emptySalesCta": "Anotar una venta",
+
+  "emptyRecipesTitle": "Todavía no tienes recetas",
+  "emptyRecipesBody": "Agrega tus productos con sus ingredientes y rendimiento para calcular cada tanda.",
+  "emptyRecipesCta": "Crear primera receta",
+
+  "emptySuppliesTitle": "Todavía no tienes insumos",
+  "emptySuppliesBody": "Anota tus compras de harina, aceite o azúcar para seguir sus precios reales.",
+  "emptySuppliesCta": "Anotar primera compra",
+
+  "settingsTheme": "Tema",
+  "themeSystem": "Automático",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "settingsLanguage": "Idioma",
+  "settingsHapticsTitle": "Vibración al tocar",
+  "settingsHapticsSub": "Toque suave al presionar botones y tarjetas",
+  "languageSystem": "Automático",
+  "languageEs": "Español",
+  "languageEn": "English",
+
+  "welcomeTagCost": "Te cuesta",
+  "welcomeTagCostSample": "36 c/u",
+  "welcomeTagProfit": "Ganancia real",
+  "welcomeTagProfitSample": "+4.850",
+  "welcomeTagOwed": "Por cobrar",
+  "welcomeTagOwedSample": "1.800",
+  "welcomeHeadline": "¿Gané plata\ncon lo que horneo?",
+  "welcomeBody": "Anota lo que compras, horneas y vendes. La app te dice cuánto te cuesta cada uno y cuánto te queda de verdad.",
+  "welcomeStartPrimary": "Empezar con mi primera receta",
+  "welcomeSeeHowItWorks": "Ver cómo funciona la app",
+
+  "guideNext": "Siguiente",
+  "guideSkip": "Saltar",
+  "guideDone": "Listo",
+  "guideWelcomeTitle": "¡Listo! Ya conoces Recetas",
+  "guideWelcomeBody": "Recorriste Inicio, hornear, ventas, recetas, insumos y lugares. Borramos el ejemplo: ahora la app queda para tu panadería de verdad. Si quieres repetir un flujo, está en Ajustes → Guía.",
+  "guideWelcomePrimary": "Empezar con mi panadería",
+  "guideLoadingTitle": "Preparando la guía…",
+  "guideLoadingBody": "Esperamos a que cargue la pantalla para señalar cada control con calma.",
+  "guideSkipConfirmTitle": "¿Salir de la guía?",
+  "guideSkipConfirmBody": "Al saltar cierras el recorrido. Puedes borrar los datos de ejemplo o dejarlos para explorar la app.",
+  "guideSkipConfirmClean": "Borrar ejemplo y salir",
+  "guideSkipConfirmKeepSample": "Salir y dejar el ejemplo",
+  "guideLoadSampleTitle": "¿Cargar datos de ejemplo?",
+  "guideLoadSampleBody": "Tu app está vacía. Cargamos un ejemplo temporal solo para la guía. Al terminar (o al borrar el ejemplo) se limpia; tus datos futuros no se mezclan con esto.",
+  "guideLoadSampleConfirm": "Cargar ejemplo",
+  "guideSettingsTitle": "Guía de la app",
+  "guideSettingsSub": "Recorre Inicio, hornear, ventas, recetas e insumos",
+  "guideSettingsSection": "Guía",
+  "guideHubTitle": "Guía",
+  "guideHubBody": "Elige un flujo para verlo paso a paso sobre la app.",
+  "guideFlowHomeTitle": "Inicio",
+  "guideFlowHomeSub": "Ganancia, bolsillo, calle y acciones rápidas",
+  "guideFlowBakeTitle": "Hornear",
+  "guideFlowBakeSub": "Tandas en el horno, revisión y botón Hornear",
+  "guideFlowSalesTitle": "Ventas y cobros",
+  "guideFlowSalesSub": "Vender, llevar, cuadrar y puntos de venta",
+  "guideFlowRecipesTitle": "Recetas",
+  "guideFlowRecipesSub": "Productos, costo por unidad y nueva receta",
+  "guideFlowSuppliesTitle": "Insumos y almacén",
+  "guideFlowSuppliesSub": "Precios, stock y compras",
+  "guideFlowPlacesTitle": "Puntos de venta",
+  "guideFlowPlacesSub": "Lo que hay en la calle y lo por cobrar",
+  "guideFlowComingSoon": "Disponible en una próxima versión",
+  "guideFlowComingSoonBadge": "Próximamente",
+  "guideHomeProfitTitle": "Ganancia real",
+  "guideHomeProfitBody": "Aquí ves cuánto te quedó de verdad con lo que vendiste o perdiste en el período.",
+  "guideHomePocketTitle": "En el bolsillo",
+  "guideHomePocketBody": "Resta lo que gastaste comprando insumos en el período. Puede bajar si estás abasteciendo el almacén.",
+  "guideHomeOnStreetTitle": "En la calle",
+  "guideHomeOnStreetBody": "Unidades que dejaste en puntos de venta y todavía no cuadraste.",
+  "guideHomeToCollectTitle": "Por cobrar",
+  "guideHomeToCollectBody": "Dinero que te deben en los puntos. Toca para ir a cuadrar.",
+  "guideHomeQuickActionsTitle": "Atajos del día",
+  "guideHomeQuickActionsBody": "Hornear, vender, llevar a un punto o anotar una compra sin salir de Inicio.",
+  "guideHomeAlertsTitle": "Avisos",
+  "guideHomeAlertsBody": "La campana junta frescura, cobros y tips para que no se te pase nada.",
+  "guideHomeSettingsTitle": "Ajustes",
+  "guideHomeSettingsBody": "Tasa del dólar, tema, idioma y esta guía cuando quieras repetirla.",
+  "guideBakeHeaderTitle": "Tandas",
+  "guideBakeHeaderBody": "Aquí ves lo que está en el horno, lo que falta revisar y lo terminado.",
+  "guideBakeListTitle": "Por urgencia",
+  "guideBakeListBody": "Primero el horno, luego calidad y al final las tandas listas para vender.",
+  "guideBakeFabTitle": "Hornear",
+  "guideBakeFabBody": "Empieza una tanda nueva: eliges la receta, escalas e ingredientes y enciendes el horno.",
+  "guideSalesHeaderTitle": "Ventas",
+  "guideSalesHeaderBody": "Resumen de lo vendido hoy o en la semana.",
+  "guideSalesActionsTitle": "Movimientos del día",
+  "guideSalesActionsBody": "Vender en casa, llevar a un punto, cuadrar cobros, venta mixta o anotar pérdida.",
+  "guideSalesPlacesTitle": "Puntos de venta",
+  "guideSalesPlacesBody": "Cuánto hay en la calle y cuánto te deben. Toca para ver cada lugar.",
+  "guideSalesFabTitle": "Vender",
+  "guideSalesFabBody": "Venta rápida: descuenta del stock de casa y anota el cobro al instante.",
+  "guideRecipesHeaderTitle": "Recetas",
+  "guideRecipesHeaderBody": "Tus productos con costo de hoy. La calculadora ayuda a fijar precio.",
+  "guideRecipesListTitle": "Libro de recetas",
+  "guideRecipesListBody": "Cada tarjeta muestra costo y ganancia por unidad. Entra para ver versiones e ingredientes.",
+  "guideRecipesFabTitle": "Nueva receta",
+  "guideRecipesFabBody": "Crea un producto con ingredientes, etapas y rendimiento esperado.",
+  "guideSuppliesHeaderTitle": "Insumos",
+  "guideSuppliesHeaderBody": "Harina, mantequilla y todo lo que compras para hornear.",
+  "guideSuppliesModeTitle": "Precios o almacén",
+  "guideSuppliesModeBody": "Precios mira costos; Almacén mira cuánto te queda y avisos de stock bajo.",
+  "guideSuppliesListTitle": "Tu lista",
+  "guideSuppliesListBody": "Toca un insumo para ver compras, equivalencias y movimientos.",
+  "guideSuppliesFabTitle": "Compré",
+  "guideSuppliesFabBody": "Anota una compra: actualiza precio y suma al almacén.",
+  "guidePlacesHeaderTitle": "Lugares",
+  "guidePlacesHeaderBody": "Cada punto donde dejas mercancía: frescura, stock y cobros.",
+  "guidePlacesListTitle": "Tus puntos",
+  "guidePlacesListBody": "Entra a un lugar para llevar, cuadrar o traer de vuelta.",
+  "guidePlacesFabTitle": "Llevar",
+  "guidePlacesFabBody": "Saca unidades de casa hacia un punto de venta.",
+  "guideBakeSelectProductsTitle": "Elige qué hornear",
+  "guideBakeSelectProductsBody": "Toca el producto que vas a preparar. Debajo ves cuántas unidades te quedan en casa.",
+  "guideBakeSelectVersionTitle": "Versión de la receta",
+  "guideBakeSelectVersionBody": "Cada versión tiene su costo y su puntuación. La marcada como mejor sale seleccionada.",
+  "guideBakeSelectContinueTitle": "Continuar",
+  "guideBakeSelectContinueBody": "Con la versión elegida pasas a ajustar ingredientes y cantidades.",
+  "guideBakeIngScaleTitle": "Cuánto vas a hacer",
+  "guideBakeIngScaleBody": "Elige la mitad, una tanda, una y media o el doble. Las cantidades se ajustan solas.",
+  "guideBakeIngLineTitle": "Precio de cada insumo",
+  "guideBakeIngLineBody": "Toca el precio para cambiarlo si hoy lo compraste distinto. El costo se recalcula al momento.",
+  "guideBakeIngCostTitle": "Costo en vivo",
+  "guideBakeIngCostBody": "Aquí ves cuánto te cuesta la tanda y cuánto sale cada unidad, más o menos.",
+  "guideBakeIngContinueTitle": "Seguir al horno",
+  "guideBakeIngContinueBody": "Cuando los precios estén bien, pasa al último paso: unidades y horno.",
+  "guideBakeOvenYieldTitle": "Unidades esperadas",
+  "guideBakeOvenYieldBody": "Cuenta cuántas piezas crees que van a salir. Con eso se calcula el costo por unidad.",
+  "guideBakeOvenStagesTitle": "Etapas del horno",
+  "guideBakeOvenStagesBody": "Ajusta los minutos de cada etapa. El temporizador las sigue una por una.",
+  "guideBakeOvenExtrasTitle": "Gastos extra",
+  "guideBakeOvenExtrasBody": "Suma gas, luz, bolsas u otros gastos para que el costo sea el real.",
+  "guideBakeOvenStartTitle": "Meter al horno",
+  "guideBakeOvenStartBody": "Empieza la tanda y activa el temporizador. Te avisamos cuando toque sacarla.",
+  "guideQuickSaleProductTitle": "Qué vendes",
+  "guideQuickSaleProductBody": "Elige el producto. Debajo ves cuántas unidades tienes en casa.",
+  "guideQuickSaleQtyTitle": "Cuántas unidades",
+  "guideQuickSaleQtyBody": "Usa más o menos, o toca el número para escribirlo.",
+  "guideQuickSalePayTitle": "Guardar la venta",
+  "guideQuickSalePayBody": "Anota el cobro y descuenta del stock de casa. Puedes deshacerlo al instante.",
+  "guideDeliverPlaceTitle": "A dónde llevas",
+  "guideDeliverPlaceBody": "Elige el punto de venta. Cada lugar tiene sus propios precios.",
+  "guideDeliverProductsTitle": "Qué llevas",
+  "guideDeliverProductsBody": "Pon cuántas unidades de cada producto dejas y ajusta el precio si hace falta.",
+  "guideDeliverConfirmTitle": "Confirmar entrega",
+  "guideDeliverConfirmBody": "Registra lo que dejaste. Pasa a «En la calle» hasta que cuadres.",
+  "guideProductVersionsTitle": "Versiones",
+  "guideProductVersionsBody": "Cada receta puede tener varias versiones. Toca una para verla o compáralas entre sí.",
+  "guideProductBakeCtaTitle": "Hornear este producto",
+  "guideProductBakeCtaBody": "Empieza una tanda con la mejor versión. Si no hay receta, aquí creas la primera.",
+  "guidePurchaseQtyTitle": "Cuánto compraste",
+  "guidePurchaseQtyBody": "Usa más o menos, o toca el número para escribir la cantidad.",
+  "guidePurchaseTotalTitle": "Total pagado",
+  "guidePurchaseTotalBody": "Escribe cuánto pagaste en total. Con eso sacamos el precio por unidad.",
+  "guidePurchaseSaveTitle": "Guardar compra",
+  "guidePurchaseSaveBody": "Suma el insumo al almacén y actualiza el costo de tus recetas.",
+  "guidePlaceDetailStockTitle": "Lo que hay ahora",
+  "guidePlaceDetailStockBody": "Unidades que tienes en este punto y qué tan frescas están.",
+  "guidePlaceDetailActionsTitle": "Acciones del lugar",
+  "guidePlaceDetailActionsBody": "Cuadra los cobros, lleva más mercancía o trae de vuelta lo que no se vendió.",
+
+  "homeGreetingMorning": "Buen día",
+  "homeGreetingAfternoon": "Buenas tardes",
+  "homeGreetingEvening": "Buenas noches",
+  "homeQuestionTitle": "¿Gané plata?",
+  "homeSampleBanner": "Viendo datos de ejemplo",
+  "homeClearSample": "Borrar ejemplo",
+  "homeClearSampleConfirmTitle": "¿Borrar los datos de ejemplo?",
+  "homeClearSampleConfirmBody": "Se limpiarán las recetas, tandas, ventas y compras de prueba para empezar con tus propios datos.",
+  "homeSampleCleared": "Datos de ejemplo borrados",
+  "homeOnStreetLabel": "En la calle",
+  "homeToCollectLabel": "Por cobrar",
+  "homeOvenStagePrefix": "En el horno · {stage}",
+  "@homeOnStreetLabel": {},
+  "@homeOvenStagePrefix": {
+    "placeholders": {
+      "stage": { "type": "String" }
+    }
+  },
+  "homeHeroSummary": "{usd} · {batches, plural, =1{1 tanda} other{{batches} tandas}}, {sold} vendidas",
+  "@homeHeroSummary": {
+    "placeholders": {
+      "usd": { "type": "String" },
+      "batches": { "type": "int" },
+      "sold": { "type": "int" }
+    }
+  },
+  "homePocketNoteStock": "Compraste insumos para próximas tandas. No es pérdida.",
+  "homePocketNoteLoss": "Esta semana vendiste por debajo de lo que costaron algunas tandas.",
+  "homePocketNoteHealthy": "Después de pagar las compras del período, te quedó esto.",
+  "homePocketExplainTitle": "Ganancia real vs. Bolsillo",
+  "homePocketExplainBody": "Ganancia real resta solo lo que costaron las unidades que vendiste o perdiste.\n\nBolsillo resta toda la plata que gastaste comprando insumos en el período. Puede ser negativo si compraste harina para varias tandas futuras.",
+  "homeBeforeBakeTitle": "Antes de hornear",
+  "homeSetupSuppliesTitle": "Anotar tus insumos y compras",
+  "homeSetupSuppliesSub": "Harina, manteca, azúcar y huevos con su precio",
+  "homeSetupRecipesTitle": "Cargar tus recetas",
+  "homeSetupRecipesSub": "Ingredientes y cuántas unidades rinde cada tanda",
+  "homeComingSoon": "Disponible en la próxima fase (Ventas y Compras)",
+
+  "batchesFilterAll": "Todas",
+  "batchesSectionOven": "En el horno",
+  "batchesSectionReview": "Falta revisar",
+  "batchesSectionDone": "Terminadas",
+  "batchesFinishedAgo": "Salió hace {minutes} min · esperabas {expected}",
+  "@batchesFinishedAgo": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "expected": { "type": "int" }
+    }
+  },
+  "batchesRowSummary": "{good} buenas · {unitCost} CUP c/u",
+  "@batchesRowSummary": {
+    "placeholders": {
+      "good": { "type": "int" },
+      "unitCost": { "type": "String" }
+    }
+  },
+  "batchesStatusSoldOut": "Vendida",
+  "batchesStatusAtHome": "{count} en casa",
+  "@batchesStatusAtHome": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "batchesNoFilterMatches": "No hay tandas de este producto todavía.",
+
+  "bakeStepIndicator": "Hornear · paso {step} de {total}",
+  "@bakeStepIndicator": {
+    "placeholders": {
+      "step": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "bakeSelectTitle": "¿Qué vas a hornear?",
+  "bakeSelectVersionsTitle": "Versiones de {product}",
+  "@bakeSelectVersionsTitle": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "bakeSelectEmptyTitle": "Todavía no tienes recetas",
+  "bakeSelectEmptyBody": "Agrega tu primer producto con ingredientes y rendimiento para poder hornear.",
+  "bakeVersionBestBadge": "Mejor",
+  "bakeVersionBatchCount": "{count, plural, =0{Sin tandas} =1{1 tanda} other{{count} tandas}}",
+  "@bakeVersionBatchCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakeVersionLastMissed": "La última vez faltó: {note}",
+  "@bakeVersionLastMissed": {
+    "placeholders": {
+      "note": { "type": "String" }
+    }
+  },
+  "bakeContinueWithVersion": "Seguir con {version}",
+  "@bakeContinueWithVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+
+  "bakeIngredientsTitle": "Ingredientes",
+  "bakeBatchSubtitle": "{product} · {version} · Tanda {number}",
+  "@bakeBatchSubtitle": {
+    "placeholders": {
+      "product": { "type": "String" },
+      "version": { "type": "String" },
+      "number": { "type": "int" }
+    }
+  },
+  "bakeMultiplierHalf": "×½",
+  "bakeMultiplierOne": "×1",
+  "bakeMultiplierOneHalf": "×1½",
+  "bakeMultiplierDouble": "×2",
+  "bakePricesHint": "Precios de tu última compra. Toca uno si cambió.",
+  "bakeAddExtraIngredient": "Agregar ingrediente solo esta vez",
+  "bakeExtraIngredientName": "Nombre del ingrediente",
+  "bakeExtraIngredientHint": "Ej. Ralladura de limón",
+  "bakeExtraIngredientCostTitle": "Costo para esta tanda",
+  "bakeIngredientsCostLabel": "Costo de ingredientes",
+  "bakeApproxUnitCost": "≈ {unitCost} CUP c/u",
+  "@bakeApproxUnitCost": {
+    "placeholders": {
+      "unitCost": { "type": "String" }
+    }
+  },
+  "bakePriceModalTitle": "Precio de {supply}",
+  "@bakePriceModalTitle": {
+    "placeholders": {
+      "supply": { "type": "String" }
+    }
+  },
+  "bakePriceModalSuffix": "CUP por {unit}",
+  "@bakePriceModalSuffix": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "bakePriceSame": "Igual que antes ({price} CUP)",
+  "@bakePriceSame": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "bakePriceUp": "Subió {pct}% (antes {price} CUP)",
+  "@bakePriceUp": {
+    "placeholders": {
+      "pct": { "type": "int" },
+      "price": { "type": "String" }
+    }
+  },
+  "bakePriceDown": "Bajó {pct}% (antes {price} CUP)",
+  "@bakePriceDown": {
+    "placeholders": {
+      "pct": { "type": "int" },
+      "price": { "type": "String" }
+    }
+  },
+
+  "bakeOvenTitle": "Horneado y gastos",
+  "bakeExpectedUnitsLabel": "¿Cuántas van a salir?",
+  "bakeExpectedUnitsHint": "La receta rinde {count}",
+  "@bakeExpectedUnitsHint": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakeOvenSectionTitle": "Horno",
+  "bakeOvenSameAsBatch": "Igual que la tanda {number}",
+  "@bakeOvenSameAsBatch": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "bakeMinutesShort": "min",
+  "bakeExtrasTitle": "Otros gastos",
+  "bakeExtraGas": "Gas",
+  "bakeExtraPower": "Luz",
+  "bakeExtraBags": "Bolsas",
+  "bakeExtraTransport": "Transporte",
+  "bakeExtraOther": "Otro",
+  "bakeExtraOtherTitle": "Otro gasto",
+  "bakeExtraOtherHint": "Ej. Bandejas",
+  "bakeSummaryIngredients": "Ingredientes",
+  "bakeSummaryExtras": "Otros gastos",
+  "bakeSummaryTotal": "Costo de la tanda",
+  "bakeSummaryPerUnitLabel": "Por unidad, si salen {count}",
+  "@bakeSummaryPerUnitLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakeStartOvenCta": "Meter al horno · {minutes} min",
+  "@bakeStartOvenCta": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "bakeAlarmNote": "Suena aunque cierres la app",
+
+  "timerStagePill": "Etapa {current} de {total} · {name}",
+  "@timerStagePill": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" },
+      "name": { "type": "String" }
+    }
+  },
+  "timerNextStagePrefix": "Luego: {name} ({minutes} min)",
+  "@timerNextStagePrefix": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "timerLastStageHint": "Última etapa del horneado",
+  "timerAddedMinutes": "+{minutes} min",
+  "@timerAddedMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "timerBackgroundNotice": "Puedes salir: te avisamos al terminar",
+  "timerCancelCta": "Cancelar tanda",
+  "timerCancelConfirmTitle": "¿Cancelar esta tanda?",
+  "timerCancelConfirmBody": "Se borra la tanda {batch} y los insumos vuelven al almacén porque no se usaron.",
+  "@timerCancelConfirmBody": {
+    "placeholders": {
+      "batch": {
+        "type": "String"
+      }
+    }
+  },
+  "timerCancelConfirm": "Sí, cancelar",
+  "timerCancelKeep": "Seguir horneando",
+  "timerCancelledSnack": "Tanda cancelada. Los insumos volvieron al almacén.",
+  "timerPausedNotice": "En pausa: no te avisamos hasta que sigas",
+  "timerPausedLabel": "En pausa",
+  "actionPauseTimer": "Pausar",
+  "actionResumeTimer": "Seguir",
+  "timerFinishedHeadline": "¡Listo!",
+  "timerFinishedBody": "Sácalos del horno y revisa cómo salió la tanda {number}",
+  "@timerFinishedBody": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+
+  "qcTitle": "¿Cómo salió?",
+  "qcGoodLabel": "Buenas",
+  "qcGoodHint": "Salieron bien",
+  "qcDefectiveLabel": "Defectuosas",
+  "qcDefectiveHint": "Rotas o feas",
+  "qcUnitCostSummary": "Hechas {made} · costo real: {unitCost} CUP c/u",
+  "@qcUnitCostSummary": {
+    "placeholders": {
+      "made": { "type": "int" },
+      "unitCost": { "type": "String" }
+    }
+  },
+  "qcRatingTitle": "¿Qué tal quedaron?",
+  "qcLikedTitle": "Gustó",
+  "qcMissedTitle": "Faltó",
+  "qcChipTexture": "Textura",
+  "qcChipFlavor": "Sabor",
+  "qcChipGolden": "Dorado",
+  "qcChipSize": "Tamaño",
+  "qcChipSugar": "Azúcar",
+  "qcChipOven": "Horno",
+  "qcChipTime": "Tiempo",
+  "qcChipSalt": "Sal",
+  "qcNextTryTitle": "La próxima vez probar…",
+  "qcNextTryHint": "Ej: 20 g más de azúcar",
+  "qcSugSugar": "más azúcar",
+  "qcSugOven": "horno más fuerte",
+  "qcSugTime": "más tiempo",
+  "qcSugSalt": "una pizca de sal",
+  "qcVoiceTitle": "Nota de voz",
+  "qcVoiceIdle": "Cuéntalo con tu voz",
+  "qcVoiceStop": "Parar grabación",
+  "qcVoicePlay": "Escuchar nota",
+  "qcPhotoTitle": "Foto",
+  "qcPhotoTake": "Sacar foto",
+  "qcPhotoCaption": "Foto de la tanda {number}",
+  "@qcPhotoCaption": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "qcPhotoRemove": "Quitar foto",
+  "qcSaveAndClone": "Guardar y crear {nextCode} · {note}",
+  "@qcSaveAndClone": {
+    "placeholders": {
+      "nextCode": { "type": "String" },
+      "note": { "type": "String" }
+    }
+  },
+  "qcClonedSnack": "Guardado y creada versión {code}",
+  "@qcClonedSnack": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+
+  "saleTitle": "Vender",
+  "saleSubtitleHome": "En casa · hoy {time}",
+  "@saleSubtitleHome": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "saleAtHomeChip": "{count} en casa",
+  "@saleAtHomeChip": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "saleHowMany": "¿Cuántos?",
+  "saleOversellWarningTitle": "Solo tienes {count} en casa.",
+  "@saleOversellWarningTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "saleOversellWarningBody": "¿Hiciste una tanda sin anotar o vendiste de un lugar?",
+  "saleOversellLower": "Bajar a {count}",
+  "@saleOversellLower": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "saleOversellForce": "Vender igual",
+  "saleFromBatchesPrefix": "Sale de ",
+  "saleNoBatchSelected": "Sin tanda terminada",
+  "saleUnbackedUnits": "{count} sin tanda",
+  "@saleUnbackedUnits": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "saleChangeBatchTitle": "¿De qué tanda sale primero?",
+  "saleChangeBatchAuto": "Automático (la más vieja)",
+  "salePriceLabel": "Precio",
+  "saleModePerUnit": "Por unidad",
+  "saleModeTotal": "Total",
+  "salePerUnitInputSuffix": "CUP c/u",
+  "saleTotalInputSuffix": "CUP en total",
+  "saleKeypadPerUnitTitle": "¿A cuánto cada uno?",
+  "saleKeypadTotalTitle": "¿Cuánto te dieron en total?",
+  "saleMathPerUnit": "{units} × {unitPrice} = {total} CUP",
+  "@saleMathPerUnit": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "unitPrice": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "saleMathTotal": "{total} ÷ {units} = {unitPrice} CUP c/u",
+  "@saleMathTotal": {
+    "placeholders": {
+      "total": { "type": "String" },
+      "units": { "type": "int" },
+      "unitPrice": { "type": "String" }
+    }
+  },
+  "saleHowPaid": "¿Cómo te pagó?",
+  "salePayCash": "Efectivo",
+  "salePayTransfer": "Transferencia",
+  "saleMoneyIn": "Te entra",
+  "saleProfitGain": "ganas {amount}",
+  "@saleProfitGain": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "saleProfitLoss": "pierdes {amount}",
+  "@saleProfitLoss": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "saleSaveCta": "Guardar venta",
+  "saleSavedSnack": "Venta guardada · {amount} CUP",
+  "@saleSavedSnack": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "saleNoCompletedTitle": "Necesitas una tanda terminada",
+  "saleNoCompletedBody": "Hornea y revisa al menos una tanda antes de anotar ventas.",
+
+  "deliverTitle": "Llevar a un lugar",
+  "deliverWhereLabel": "¿A dónde?",
+  "deliverWhatLabel": "¿Qué llevas?",
+  "deliverNoStockTitle": "No hay nada en casa para llevar",
+  "deliverNoStockBody": "Cuando tengas unidades en casa, aquí eliges cuántas dejas en el lugar.",
+  "deliverNoStockCta": "Hornear",
+  "deliverRowSubtitle": "{home} en casa · {price} c/u allá",
+  "@deliverRowSubtitle": {
+    "placeholders": {
+      "home": { "type": "int" },
+      "price": { "type": "String" }
+    }
+  },
+  "deliverPriceEditTitle": "Precio de {product} allá",
+  "@deliverPriceEditTitle": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "deliverPriceNote": "Precio de este lugar. Toca una fila si quieres cambiarlo para esta entrega.",
+  "deliverSuggestionAction": "Llevar {count} {product}",
+  "@deliverSuggestionAction": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "deliverSuggestionCopy": "La última vez vendió {sold} de {delivered}. Sugerimos llevar {suggested}.",
+  "@deliverSuggestionCopy": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "delivered": { "type": "int" },
+      "suggested": { "type": "int" }
+    }
+  },
+  "deliverIfAllSold": "Si vende todo",
+  "deliverPayOnDelivery": "Te paga hoy al entregar",
+  "deliverPayOnSettle": "Cobras al cuadrar",
+  "deliverConfirmCta": "Llevar {count} u",
+  "@deliverConfirmCta": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "deliverDoneHeadline": "Llevaste {count} u a {place}",
+  "@deliverDoneHeadline": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "place": { "type": "String" }
+    }
+  },
+  "deliverReminderNote": "En 3 días te recordamos pasar a cuadrar",
+  "deliverPlaceSubEmpty": "{pay} · no tiene nada",
+  "@deliverPlaceSubEmpty": {
+    "placeholders": {
+      "pay": { "type": "String" }
+    }
+  },
+  "deliverPlaceSubUnits": "{pay} · tiene {count} u",
+  "@deliverPlaceSubUnits": {
+    "placeholders": {
+      "pay": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+
+  "settleTitle": "Cuadre",
+  "settleSubtitleDays": "{place} · llevaste hace {days} días",
+  "@settleSubtitleDays": {
+    "placeholders": {
+      "place": { "type": "String" },
+      "days": { "type": "int" }
+    }
+  },
+  "settleSubtitleNew": "{place} · saldo pendiente",
+  "@settleSubtitleNew": {
+    "placeholders": {
+      "place": { "type": "String" }
+    }
+  },
+  "settleRowMeta": "llevaste {count} · {price} c/u",
+  "@settleRowMeta": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "price": { "type": "String" }
+    }
+  },
+  "settleSoldLabel": "Vendidas",
+  "settleLostLabel": "Se perdieron",
+  "settleLeftLabel": "Quedan allá",
+  "settleExpectedLabel": "Te tienen que dar",
+  "settleIncludesPriorOwed": "Incluye {amount} CUP pendientes de antes",
+  "@settleIncludesPriorOwed": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "settleReceivedQuestion": "¿Cuánto te dieron?",
+  "settleDiffExact": "Justo, cuadra",
+  "settleDiffLess": "Te dieron {amount} menos",
+  "@settleDiffLess": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "settleDiffMore": "Te dieron {amount} de más",
+  "@settleDiffMore": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "settleSuggestionText": "Vendió {sold} de {delivered} {product}. La próxima lleva {suggested}.",
+  "@settleSuggestionText": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "delivered": { "type": "int" },
+      "product": { "type": "String" },
+      "suggested": { "type": "int" }
+    }
+  },
+  "settleRestockCta": "Volver a llevar {count}",
+  "@settleRestockCta": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "settleCloseCta": "Cerrar cuadre · {count} quedan allá",
+  "@settleCloseCta": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "settleSavedSnack": "Cuadre guardado · {place}",
+  "@settleSavedSnack": {
+    "placeholders": {
+      "place": { "type": "String" }
+    }
+  },
+  "settleNothingOpenTitle": "Todo está cuadrado",
+  "settleNothingOpenBody": "Este lugar no tiene unidades ni cobros pendientes por ahora.",
+
+  "purchaseTitle": "Compré",
+  "purchaseWhatLabel": "¿Qué compraste?",
+  "purchaseOtherButton": "Otro",
+  "purchaseHowMuchLabel": "¿Cuánto?",
+  "purchaseTotalPaidLabel": "¿Cuánto pagaste en total?",
+  "purchaseUsdPocketNote": "{usd} · sale del bolsillo",
+  "@purchaseUsdPocketNote": {
+    "placeholders": {
+      "usd": { "type": "String" }
+    }
+  },
+  "purchaseUnitResultTitle": "Te salió a",
+  "purchaseCupPerUnit": "CUP por {unit}",
+  "@purchaseCupPerUnit": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "purchasePreviousRate": "antes {price}",
+  "@purchasePreviousRate": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "purchaseDeltaUp": "Subió {pct}%",
+  "@purchaseDeltaUp": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "purchaseDeltaDown": "Bajó {pct}%",
+  "@purchaseDeltaDown": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "purchaseDeltaSame": "Igual",
+  "purchaseImpactLine": "{product} {version} pasan a {cost} CUP c/u",
+  "@purchaseImpactLine": {
+    "placeholders": {
+      "product": { "type": "String" },
+      "version": { "type": "String" },
+      "cost": { "type": "String" }
+    }
+  },
+  "purchaseStampSaved": "Guardado",
+  "purchaseSaveCta": "Guardar compra",
+  "purchaseSavedSnack": "{supply} a {price} por {unit}",
+  "@purchaseSavedSnack": {
+    "placeholders": {
+      "supply": { "type": "String" },
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "purchaseKeypadTitle": "¿Cuánto pagaste por {qty} {unit} de {supply}?",
+  "@purchaseKeypadTitle": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" },
+      "supply": { "type": "String" }
+    }
+  },
+  "purchaseEmptyTitle": "Agrega tu primer insumo",
+  "purchaseEmptyBody": "Anota harina, aceite o azúcar para registrar lo que gastaste y seguir su precio.",
+
+  "supplyNewTitle": "Nuevo insumo",
+  "supplyNewNameLabel": "Nombre",
+  "supplyNewNameHint": "Ej. Harina de trigo",
+  "supplyNewUnitLabel": "Se compra por",
+  "supplyNewPriceLabel": "Precio por {unit}",
+  "@supplyNewPriceLabel": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+
+  "salesPeriodToday": "Hoy",
+  "salesPeriodWeek": "Semana",
+  "salesReceivedToday": "Me entró hoy",
+  "salesReceivedWeek": "Me entró esta semana",
+  "salesUnitsAndProfit": "{units} vendidas · ganas {profit}",
+  "@salesUnitsAndProfit": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "profit": { "type": "String" }
+    }
+  },
+  "salesActionSettle": "Cuadrar",
+  "salesPlacesHeader": "Lugares · {count}",
+  "@salesPlacesHeader": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "salesPlacesSummary": "{onStreet} u en la calle · {owed} por cobrar",
+  "@salesPlacesSummary": {
+    "placeholders": {
+      "onStreet": { "type": "int" },
+      "owed": { "type": "String" }
+    }
+  },
+  "salesDayToday": "Hoy",
+  "salesDayYesterday": "Ayer",
+  "salesDayEarlier": "Esta semana",
+  "salesEmptyWithStock": "Tienes {count} {product} en casa. Anota cada venta y verás cuánto te entra y cuánto ganas.",
+  "@salesEmptyWithStock": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+
+  "suppliesSortUp": "Subió",
+  "suppliesSortRecent": "Reciente",
+  "suppliesSortAlpha": "A–Z",
+  "suppliesPriceAlertLead": "{supplies} subieron.",
+  "@suppliesPriceAlertLead": {
+    "placeholders": {
+      "supplies": { "type": "String" }
+    }
+  },
+  "suppliesPriceAlertBody": " Toca Compré si cambió algún precio en el mercado.",
+  "suppliesAddNew": "Nuevo insumo",
+  "suppliesDeltaEqual": "igual",
+  "suppliesDaysAgo": "{days, plural, =0{Hoy} =1{Ayer} other{Hace {days} días}}",
+  "@suppliesDaysAgo": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+
+  "galleryTitle": "Componentes",
+  "gallerySubtitle": "Catálogo interactivo de piezas y tema",
+  "gallerySectionAppearance": "Tema e idioma",
+  "gallerySectionButtons": "Botones y acciones",
+  "gallerySectionCards": "Tarjetas y campos",
+  "gallerySectionStepper": "Stepper − / +",
+  "gallerySectionChips": "Chips y selector",
+  "gallerySectionMoney": "Plata con signo",
+  "gallerySectionProducts": "Foto de producto",
+  "gallerySectionTimer": "Temporizador",
+  "gallerySectionAlerts": "Avisos",
+  "gallerySectionSheets": "Confirmación, Deshacer y teclado",
+  "gallerySectionFaces": "Calificación con caras",
+  "gallerySectionEmpty": "Estado vacío",
+  "galleryToggleProfitLoss": "Probar pérdida / ganancia",
+  "galleryOpenConfirm": "Probar confirmación",
+  "galleryOpenKeypad": "Abrir teclado",
+  "galleryConfirmTitle": "¿Borrar esta venta?",
+  "galleryConfirmBody": "25 polvorones por 2.500 CUP. Las unidades vuelven a la tanda.",
+  "galleryDeletedSnack": "Venta borrada",
+  "galleryDemoGood": "Buenas",
+  "galleryDemoGoodHint": "Salieron bien",
+  "galleryDemoDefective": "Defectuosas",
+  "galleryDemoDefectiveHint": "Rotas o feas",
+  "galleryDemoPayCash": "Efectivo",
+  "galleryDemoPayTransfer": "Transferencia",
+  "galleryDemoLiked": "Qué gustó",
+  "galleryDemoMissed": "Qué faltó",
+  "galleryDemoChipTexture": "Textura",
+  "galleryDemoChipFlavor": "Sabor",
+  "galleryDemoChipGolden": "Dorado",
+  "galleryDemoChipSugar": "Azúcar",
+  "galleryDemoChipOven": "Horno",
+  "galleryDemoChipTime": "Tiempo",
+  "galleryDemoProduct1": "Polvorones",
+  "galleryDemoProduct2": "Panqué",
+  "galleryDemoProduct3": "Pan",
+  "galleryDemoTimerStage": "Etapa 2 de 2 · Dorar",
+  "galleryDemoTimerBatch": "Polvorones · v3 · Tanda 12",
+  "galleryDemoAlertFreshTitle": "8 panqués con 4 días",
+  "galleryDemoAlertFreshBody": " en Bodega de Marta.",
+  "galleryDemoAlertCollectTitle": "Hace 3 días llevaste 20",
+  "galleryDemoAlertCollectBody": " a Cafetería La Esquina.",
+  "galleryDemoTextFieldLabel": "Nombre del producto",
+  "galleryDemoTextFieldHint": "Ej. Polvorones de mantequilla",
+  "galleryDemoAmountFieldLabel": "Precio total",
+  "galleryDemoKeypadTitle": "¿Cuánto recibiste?",
+  "gallerySectionLoading": "Cargas y espera (L1–L7)",
+  "galleryDemoLoadingTitle": "Estados de espera reutilizables",
+  "galleryDemoLoadingSkeleton": "Probar skeleton (L2)",
+  "galleryDemoLoadingDots": "Simular guardado (L3)",
+  "galleryDemoLoadingStep": "Probar progreso por pasos (L6)",
+  "galleryDemoLoadingError": "Probar error y reintento (L7)",
+  "galleryDemoLoadingReset": "Todo listo",
+
+  "loadingSaving": "Guardando",
+  "loadingSaved": "Listo",
+  "loadingRetry": "Reintentar",
+  "loadingLoadErrorTitle": "No pudimos cargar esto ahora",
+  "loadingLoadErrorBody": "Inténtalo de nuevo en un momento.",
+  "loadingStepOf": "Paso {current} de {total}",
+  "@loadingStepOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "loadingRecalculating": "Recalculando...",
+
+  "settingsTitle": "Ajustes",
+  "settingsSectionMoney": "Plata y moneda",
+  "settingsCurrencyTitle": "Moneda principal",
+  "settingsCurrencySub": "Peso cubano (CUP)",
+  "settingsUsdRateTitle": "Tasa del dólar",
+  "settingsUsdUpdated": "1 USD = {rate} CUP · {dateLabel}",
+  "@settingsUsdUpdated": {
+    "placeholders": {
+      "rate": { "type": "String" },
+      "dateLabel": { "type": "String" }
+    }
+  },
+  "settingsSectionExtras": "Gastos fijos del horneado",
+  "settingsExtrasHint": "Se marcan solos cada vez que metes una tanda al horno.",
+  "settingsSectionAlerts": "Avisos y alarmas",
+  "settingsPermAlertsTitle": "Avisos en pantalla",
+  "settingsPermExactTitle": "Alarma de horno al segundo",
+  "settingsPermExactSub": "Necesario si tu teléfono ahorra batería",
+  "settingsPermOn": "Activado",
+  "settingsPermOff": "Desactivado",
+  "settingsSectionScreen": "Pantalla e idioma",
+  "settingsSectionData": "Copia y datos",
+  "settingsBackupTitle": "Guardar copia en el teléfono",
+  "settingsBackupSub": "Archivo ligero con tus recetas y cuentas",
+  "settingsBackupStep1": "Juntando tus recetas e insumos…",
+  "settingsBackupStep2": "Armando copia de seguridad…",
+  "settingsBackupDone": "Copia lista para compartir o guardar",
+  "settingsClearSampleTitle": "Empezar limpio (borrar ejemplos)",
+  "settingsClearSampleSub": "Quita los datos de prueba",
+  "settingsClearSampleConfirmTitle": "¿Borrar los datos de ejemplo?",
+  "settingsClearSampleConfirmBody": "Se quita el ejemplo. Si tenías datos propios antes de cargarlo, se restauran automáticamente.",
+  "settingsClearSampleDone": "Ejemplo quitado; tus datos están de vuelta",
+
+  "rateSheetTitle": "Tasa del dólar de hoy",
+  "rateStepHint": "Ajusta con −10 / +10 o toca el número",
+  "ratePreviousTitle": "Últimas tasas guardadas",
+  "rateSaveToday": "Guardar tasa de hoy",
+  "rateSavedSnack": "Tasa actualizada a {rate} CUP",
+  "@rateSavedSnack": {
+    "placeholders": {
+      "rate": { "type": "String" }
+    }
+  },
+  "rateInvalid": "Pon un número mayor a cero",
+  "rateHistoryToday": "Hoy",
+
+  "permTitle": "Te avisamos cuando salga del horno",
+  "permBody": "Para que no se pase ni un minuto, necesitamos mostrarte la alarma incluso si cierras la app.",
+  "permStep1Title": "Tocarás «Permitir» en tu teléfono",
+  "permStep1Body": "Así suena el aviso cuando termina una etapa del horneado.",
+  "permStep2Title": "Solo avisos que te sirven",
+  "permStep2Body": "Horno, cobros pendientes y días sin rotar pan. Nada de publicidad.",
+  "permGrantCta": "Activar avisos",
+  "permSkipCta": "Ahora no",
+  "permGrantedTitle": "Avisos activados",
+  "permGrantedBody": "Ya puedes escuchar el horno aunque bloquees el teléfono.",
+  "permGrantedCta": "Seguir al horno",
+  "permDeniedTitle": "Avisos apagados",
+  "permDeniedBody": "Mientras esté encendido dentro del temporizador lo verás en pantalla. Puedes activarlos luego en Ajustes.",
+  "permDeniedEnable": "Activar ahora",
+  "permDeniedContinue": "Seguir sin avisos",
+
+  "alertsTitle": "Avisos y consejos",
+  "alertsPendingCount": "{count, plural, =0{Todo al día} =1{1 cosa por mirar} other{{count} cosas por mirar}}",
+  "@alertsPendingCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "alertsGroupToday": "Para hacer hoy",
+  "alertsGroupTips": "Consejos",
+  "alertsGroupPrices": "Precios",
+  "alertsEmptyTitle": "Todo tranquilo por hoy",
+  "alertsEmptyBody": "No hay tandas viejas, cobros pendientes ni subidas fuertes de insumos.",
+  "alertsActionReview": "Revisar tanda",
+  "alertsActionSettle": "Liquidar ahora",
+  "alertsActionCalculator": "Ver precio",
+  "alertsActionDeliver": "Llevar pan",
+  "alertsActionSupply": "Anotar compra",
+
+  "reportsTitle": "Reportes",
+  "reportsThisWeek": "Esta semana",
+  "reportsThisMonth": "Este mes",
+  "reportsLastMonth": "Mes pasado",
+  "reportsCompareExplainTitle": "¿Por qué no coinciden?",
+  "reportsRealExplain": "Ganancia real = lo que vendiste menos lo que costaron tus ingredientes, extras y mermas.",
+  "reportsPocketExplain": "Bolsillo = plata que cobraste menos lo que gastaste comprando insumos este período.",
+  "reportsDiffHealthy": "La diferencia viene de compras para stock futuro o plata que todavía te deben en consigna.",
+  "reportsDiffLoss": "En este período costó más de lo que entró.",
+  "reportsByProduct": "Por producto",
+  "reportsByBatch": "Por tanda",
+  "reportsByPlace": "Por lugar",
+  "reportsBatchRowTitle": "{product} · {code}",
+  "@reportsBatchRowTitle": {
+    "placeholders": {
+      "product": { "type": "String" },
+      "code": { "type": "String" }
+    }
+  },
+  "reportsUnitsCount": "{count} u.",
+  "@reportsUnitsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reportsEmptySection": "Todavía no hay movimientos en este período.",
+
+  "calcTitle": "Calculadora de precio",
+  "calcPickRecipe": "Receta",
+  "calcCostPerUnit": "Costo hoy por unidad",
+  "calcYieldNote": "{version} · rinde {yieldCount} u.",
+  "@calcYieldNote": {
+    "placeholders": {
+      "version": { "type": "String" },
+      "yieldCount": { "type": "int" }
+    }
+  },
+  "calcModePct": "Por ganancia %",
+  "calcModePrice": "Por precio final",
+  "calcGainLabel": "Ganancia que quieres (%)",
+  "calcPriceLabel": "Precio por unidad (CUP)",
+  "calcSellAtLabel": "Vender a",
+  "calcYouEarnLabel": "Ganas",
+  "calcPerUnit": "{amount} por unidad",
+  "@calcPerUnit": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "calcPerBatch": "Por tanda ({yieldCount} u.): {amount}",
+  "@calcPerBatch": {
+    "placeholders": {
+      "yieldCount": { "type": "int" },
+      "amount": { "type": "String" }
+    }
+  },
+  "calcLossNote": "Con ese precio pierdes plata en cada unidad.",
+  "calcRoundNote": "Redondeado a múltiplos de 5 CUP para dar cambio fácil.",
+  "calcUsePriceCta": "Usar {price} como precio de venta",
+  "@calcUsePriceCta": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "calcPriceUpdatedSnack": "Precio actualizado para {product}",
+  "@calcPriceUpdatedSnack": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "calcEmptyTitle": "Sin recetas activas",
+  "calcEmptyBody": "Crea una receta primero para calcular tu precio de venta.",
+  "recipesPriceButton": "Precio",
+
+  "recipesAddProductCta": "Producto",
+  "recipesVersionsBatchesMeta": "{versions, plural, =0{Sin recetas aún} =1{1 versión} other{{versions} versiones}} · {batches, plural, =0{sin tandas} =1{1 tanda} other{{batches} tandas}}",
+  "@recipesVersionsBatchesMeta": {
+    "placeholders": {
+      "versions": { "type": "int" },
+      "batches": { "type": "int" }
+    }
+  },
+  "recipesCostSellSummary": "Cuesta {cost} · vendes a {price}",
+  "@recipesCostSellSummary": {
+    "placeholders": {
+      "cost": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  },
+  "recipesMarginGainUnit": "ganas {amount} c/u",
+  "@recipesMarginGainUnit": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "recipesMarginLowSuffix": " · poco",
+
+  "prodDetailEditLabel": "Editar producto",
+  "prodDetailMetaSummary": "Por {unit} · dura {days, plural, =1{1 día} other{{days} días}} · {batches, plural, =0{sin tandas} =1{1 tanda} other{{batches} tandas}}",
+  "@prodDetailMetaSummary": {
+    "placeholders": {
+      "unit": { "type": "String" },
+      "days": { "type": "int" },
+      "batches": { "type": "int" }
+    }
+  },
+  "prodDetailSellAt": "Vendes a",
+  "prodDetailCostVersion": "Cuesta ({code})",
+  "@prodDetailCostVersion": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "prodDetailEarnUnit": "Ganas c/u",
+  "prodDetailVersionsHeading": "Versiones",
+  "prodDetailPickHeading": "Elige cuáles",
+  "prodDetailCompareAction": "Comparar",
+  "prodDetailNewVersionAction": "Nueva versión",
+  "prodDetailBestTag": "Mejor",
+  "prodDetailCompareHint": "Elige 2 o 3 versiones para verlas lado a lado.",
+  "prodDetailBakeCta": "Hornear {code}",
+  "@prodDetailBakeCta": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "prodDetailCreateFirstRecipeCta": "Crear primera receta",
+  "prodDetailCompareCta": "Comparar {count}",
+  "@prodDetailCompareCta": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "prodDetailCompareMinCta": "Elige al menos 2",
+  "prodDetailBatchesCount": "{count, plural, =0{Sin tandas} =1{1 tanda} other{{count} tandas}}",
+  "@prodDetailBatchesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "verDetailEditTooltip": "Editar versión",
+  "verDetailCreatedOn": "{title} · creada el {date}",
+  "@verDetailCreatedOn": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
+  "verDetailCostTodayLabel": "Cuesta hoy, por unidad",
+  "verDetailCostUpNote": "Subió por {supplies}. Vendiendo a {price} ganas {margin} c/u.",
+  "@verDetailCostUpNote": {
+    "placeholders": {
+      "supplies": { "type": "String" },
+      "price": { "type": "String" },
+      "margin": { "type": "String" }
+    }
+  },
+  "verDetailCostSteadyNote": "Vendiendo a {price} ganas {margin} c/u.",
+  "@verDetailCostSteadyNote": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "margin": { "type": "String" }
+    }
+  },
+  "verDetailDeltaSincePrev": "{delta} frente a compras previas",
+  "@verDetailDeltaSincePrev": {
+    "placeholders": {
+      "delta": { "type": "String" }
+    }
+  },
+  "verDetailTabRecipe": "Receta",
+  "verDetailTabHistory": "Historial",
+  "verDetailIngredientsTitle": "Ingredientes",
+  "verDetailYieldLabel": "Rinde {count}",
+  "@verDetailYieldLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "verDetailOvenTitle": "Horno",
+  "verDetailHistorySummary": "promedio {rating}/5 · {defPct}% rotas",
+  "@verDetailHistorySummary": {
+    "placeholders": {
+      "rating": { "type": "String" },
+      "defPct": { "type": "String" }
+    }
+  },
+  "verDetailHistoryEmpty": "Esta versión todavía no tiene tandas terminadas.",
+  "verDetailGoodUnits": "{count} buenas",
+  "@verDetailGoodUnits": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "verDetailBatchLabel": "Tanda {number}",
+  "@verDetailBatchLabel": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "verDetailVoiceLabel": "Nota de voz · {seconds}s",
+  "@verDetailVoiceLabel": {
+    "placeholders": {
+      "seconds": { "type": "int" }
+    }
+  },
+  "verDetailBakeThisCta": "Hornear esta",
+  "verDetailDeleteCta": "Borrar versión",
+  "verDetailDeleteConfirmTitle": "¿Borrar esta versión?",
+  "verDetailDeleteConfirmBody": "Se eliminan ingredientes y etapas. No se puede deshacer.",
+  "verDetailDeleteKeep": "No, dejarla",
+  "verDetailDeleteConfirm": "Sí, borrar",
+  "verDetailDeleteHasBatches": "Hay tandas con esta versión. No se puede borrar.",
+  "verDetailDeleteLastVersion": "Es la única versión del producto. Crea otra antes de borrarla.",
+  "verDetailDeletedSnack": "Versión borrada",
+
+  "verEditNewRecipeSub": "Primera receta de {product}",
+  "@verEditNewRecipeSub": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "verEditCloneBannerTitle": "Se guardará como nueva versión",
+  "verEditCloneBannerBody": "Como esta versión ya tiene tandas hechas, los cambios crean una nueva para no alterar el historial.",
+  "verEditTitleLabel": "Qué cambia o nombre corto",
+  "verEditTitleHint": "Ej. Más manteca o receta clásica",
+  "verEditAddIngredient": "Agregar ingrediente",
+  "verEditYieldTitle": "¿Cuántos salen?",
+  "verEditYieldHint": "Rendimiento de la receta",
+  "verEditAddStage": "Agregar etapa",
+  "verEditStageDefaultName": "Hornear",
+  "verEditStageDefaultTemp": "180° · bandeja del medio",
+  "verEditStageEditTitle": "Editar etapa",
+  "verEditStageNameLabel": "Nombre de la etapa",
+  "verEditStageTempLabel": "Temperatura o nota",
+  "verEditRemoveStage": "Quitar etapa",
+  "verEditKeypadQuestion": "¿Cuánto de {ingredient}?",
+  "@verEditKeypadQuestion": {
+    "placeholders": {
+      "ingredient": { "type": "String" }
+    }
+  },
+  "verEditKeypadPriceHelper": "≈ {amount} CUP a precio de hoy",
+  "@verEditKeypadPriceHelper": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "verEditRemovedSnack": "{ingredient} quitado",
+  "@verEditRemovedSnack": {
+    "placeholders": {
+      "ingredient": { "type": "String" }
+    }
+  },
+  "verEditLiveCostPrefix": "Te va a costar",
+  "verEditLiveBatchCost": "{amount} la tanda\na precios de hoy",
+  "@verEditLiveBatchCost": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "verEditSaveCta": "Guardar receta",
+  "verEditNeedIngredient": "Agrega al menos un ingrediente para guardar.",
+  "verEditPickSupplyTitle": "Elige un insumo",
+  "verEditCreateSupplyCta": "Crear nuevo insumo",
+
+  "verCompareTitle": "Comparar {product}",
+  "@verCompareTitle": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "verCompareRowCost": "Cuesta",
+  "verCompareRowCostHint": "por unidad",
+  "verCompareRowRating": "Gusta",
+  "verCompareRowRatingHint": "promedio",
+  "verCompareRowDefective": "Rotas",
+  "verCompareRowDefectiveHint": "de cada 100",
+  "verCompareRowSellSpeed": "Se vende en",
+  "verCompareRowSellSpeedHint": "días",
+  "verCompareRowNotes": "Notas",
+  "verCompareVerdict": "{code} gana en {wins} de {total} métricas.",
+  "@verCompareVerdict": {
+    "placeholders": {
+      "code": { "type": "String" },
+      "wins": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "verCompareVerdictNote": "Ojo: «{note}».",
+  "@verCompareVerdictNote": {
+    "placeholders": {
+      "note": { "type": "String" }
+    }
+  },
+
+  "prodEditTitleNew": "Producto nuevo",
+  "prodEditTitleEdit": "Editar producto",
+  "prodEditPhotoLabel": "Foto",
+  "prodEditPhotoSourceTitle": "Agregar foto del producto",
+  "prodEditPhotoChangeTitle": "Cambiar foto del producto",
+  "prodEditPhotoRemove": "Quitar foto",
+  "prodEditPreviewHint": "Así se va a ver",
+  "prodEditUnnamed": "Sin nombre",
+  "prodEditNoPrice": "Sin precio",
+  "prodEditPreviewMeta": "{pricePart} · dura {days, plural, =1{1 día} other{{days} días}}",
+  "@prodEditPreviewMeta": {
+    "placeholders": {
+      "pricePart": { "type": "String" },
+      "days": { "type": "int" }
+    }
+  },
+  "prodEditNameLabel": "Nombre",
+  "prodEditNameHint": "Ej: Galletas de coco",
+  "prodEditUnitQuestion": "¿Cómo lo vendes?",
+  "prodEditUnitPiece": "unidad",
+  "prodEditUnitSlice": "rebanada",
+  "prodEditUnitPack": "paquete",
+  "prodEditShelfLifeTitle": "¿Cuántos días dura?",
+  "prodEditShelfLifeHint": "Te avisamos antes de que se ponga viejo",
+  "prodEditPriceLabel": "Precio normal",
+  "prodEditPricePerUnit": "CUP por {unit}",
+  "@prodEditPricePerUnit": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "prodEditPriceHint": "Cada lugar puede tener su propio precio.",
+  "prodEditPriceKeypadTitle": "¿A cuánto vendes cada {unit}?",
+  "@prodEditPriceKeypadTitle": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "prodEditPriceKeypadSub": "Lo usamos para Vender y para calcular ganancia",
+  "prodEditNextCta": "Seguir con la receta",
+  "prodEditSaveCta": "Guardar cambios",
+
+  "recipeReadySubtitle": "Receta guardada · rinde {yieldCount}",
+  "@recipeReadySubtitle": {
+    "placeholders": {
+      "yieldCount": { "type": "int" }
+    }
+  },
+  "recipeReadyCostCardTitle": "Te cuesta hacerla",
+  "recipeReadyPerUnitLabel": "Por unidad",
+  "recipeReadyPerBatchLabel": "Por tanda",
+  "recipeReadyBatchUnitsCaption": "CUP · {count} u",
+  "@recipeReadyBatchUnitsCaption": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "recipeReadyShowBreakdown": "Ver de dónde sale",
+  "recipeReadyHideBreakdown": "Ocultar de dónde sale",
+  "recipeReadyExtrasRow": "Gas y bolsas",
+  "recipeReadyExtrasCaption": "Salen de tus gastos fijos por tanda (Ajustes).",
+  "recipeReadySuggestedTitle": "Precio sugerido",
+  "recipeReadyResetSuggested": "Volver a {price}",
+  "@recipeReadyResetSuggested": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "recipeReadyMarginChip": "Ganar {pct}%",
+  "@recipeReadyMarginChip": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "recipeReadyEntireBatchField": "Por tanda entera",
+  "recipeReadyEarnPerUnit": "Ganas por unidad",
+  "recipeReadyEarnPerBatch": "Ganas por tanda",
+  "recipeReadyCostWord": "Costo",
+  "recipeReadyPctLoss": "Pierdes {pct}%",
+  "@recipeReadyPctLoss": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "recipeReadyPctGain": "Ganas {pct}% sobre el costo",
+  "@recipeReadyPctGain": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "recipeReadyLossWarning": "A este precio pierdes {amount} por cada unidad. Súbelo al menos a {minPrice}.",
+  "@recipeReadyLossWarning": {
+    "placeholders": {
+      "amount": { "type": "String" },
+      "minPrice": { "type": "String" }
+    }
+  },
+  "recipeReadyCustomNote": "Precio tuyo. El sugerido era {price}.",
+  "@recipeReadyCustomNote": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "recipeReadyAutoNote": "Cuando cambien los precios de los insumos, te avisamos si conviene ajustarlo.",
+  "recipeReadyKeypadUnitTitle": "¿A cuánto vendes cada una?",
+  "recipeReadyKeypadBatchTitle": "¿A cuánto vendes la tanda entera?",
+  "recipeReadySellCta": "Vender a {price} c/u",
+  "@recipeReadySellCta": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+
+  "supplyDetailLastPurchase": "Última compra: {price} / {unit} · {date}",
+  "@supplyDetailLastPurchase": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "unit": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
+  "supplyDetailNoPurchasesSub": "Sin compras registradas · ref. {price} / {unit}",
+  "@supplyDetailNoPurchasesSub": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "supplyDetailEditTooltip": "Editar insumo",
+  "supplyDetailPriceHistory": "Historial de precio",
+  "supplyDetailNoChartData": "Anota compras de este insumo para ver cómo cambia su precio.",
+  "supplyDetailBarCaption": "{date} · {price} / {unit} · {qty} {unit}",
+  "@supplyDetailBarCaption": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "price": { "type": "String" },
+      "unit": { "type": "String" },
+      "qty": { "type": "String" }
+    }
+  },
+  "supplyDetailUsedIn": "Se usa en",
+  "supplyDetailUsedInSummary": "Se usa en {count, plural, =1{1 receta} other{{count} recetas}}",
+  "@supplyDetailUsedInSummary": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "supplyDetailNotUsedYet": "Todavía no aparece en ninguna receta.",
+  "supplyDetailConversions": "Equivalencias",
+  "supplyDetailNoConversions": "Sin equivalencias todavía. Útil si compras por {unit} y mides en tazas o gramos.",
+  "@supplyDetailNoConversions": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "supplyDetailConversionPill": "1 {buyUnit} = {qty} {recipeUnit}",
+  "@supplyDetailConversionPill": {
+    "placeholders": {
+      "buyUnit": { "type": "String" },
+      "qty": { "type": "String" },
+      "recipeUnit": { "type": "String" }
+    }
+  },
+  "supplyDetailPurchases": "Compras",
+  "supplyDetailBuyCta": "Compré {name}",
+  "@supplyDetailBuyCta": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "supplyDetailUnitPriceLine": "{price} / {unit}",
+  "@supplyDetailUnitPriceLine": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+
+  "supplyEditTitleNew": "Nuevo insumo",
+  "supplyEditTitleEdit": "Editar insumo",
+  "supplyEditNameLabel": "Nombre",
+  "supplyEditNameHint": "Ej. Harina, Manteca, Azúcar",
+  "supplyEditNameRequired": "Escribe un nombre para el insumo.",
+  "supplyEditBuyUnitTitle": "¿Cómo lo compras?",
+  "supplyEditRefPriceLabel": "Precio de referencia (CUP)",
+  "supplyEditRefPriceHint": "Lo usaremos si aún no anotas compras",
+  "supplyEditKeypadPriceTitle": "Precio por 1 {unit}",
+  "@supplyEditKeypadPriceTitle": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "supplyEditYieldsTitle": "¿Cuánto rinde en la receta?",
+  "supplyEditYieldsHint": "Opcional · sirve para pasar de tazas o gramos al costo por {unit}.",
+  "@supplyEditYieldsHint": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "supplyEditConvPrefix": "1 {buyUnit} =",
+  "@supplyEditConvPrefix": {
+    "placeholders": {
+      "buyUnit": { "type": "String" }
+    }
+  },
+  "supplyEditAddConv": "Otra equivalencia",
+  "supplyEditRemoveConvTooltip": "Quitar equivalencia",
+  "supplyEditExampleHeader": "Si pagas {price} CUP por 1 {unit}:",
+  "@supplyEditExampleHeader": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "supplyEditExampleLine": "cada {recipeUnit} te cuesta ~{cost} CUP",
+  "@supplyEditExampleLine": {
+    "placeholders": {
+      "recipeUnit": { "type": "String" },
+      "cost": { "type": "String" }
+    }
+  },
+  "supplyEditExampleEmpty": "Agrega una equivalencia arriba para ver cuánto cuesta cada taza, cucharada o gramo.",
+  "supplyEditKeypadConvTitle": "¿Cuántos {recipeUnit} trae 1 {buyUnit}?",
+  "@supplyEditKeypadConvTitle": {
+    "placeholders": {
+      "recipeUnit": { "type": "String" },
+      "buyUnit": { "type": "String" }
+    }
+  },
+  "supplyEditSaveCta": "Guardar insumo",
+
+  "placesTitle": "Lugares",
+  "placesSummarySubtitle": "{units} u en la calle · {owed} CUP por cobrar",
+  "@placesSummarySubtitle": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "owed": { "type": "String" }
+    }
+  },
+  "placesEmptyTitle": "Aún no tienes lugares",
+  "placesEmptyBody": "Agrega las bodegas, cafeterías o vecinos donde dejas unidades para seguir lo que deben y su frescura.",
+  "placesPayOnDelivery": "Al entregar",
+  "placesPayOnSettle": "Al cuadrar",
+  "placesVisitToday": "Visita hoy",
+  "placesVisitDaysAgo": "Hace {days, plural, =1{1 d} other{{days} d}}",
+  "@placesVisitDaysAgo": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "placesVisitNone": "Sin entregas aún",
+  "placesBadgeOld": "Unidades viejas",
+  "placesBadgeCollect": "Cobrar",
+  "placesMetricHas": "Tiene",
+  "placesMetricOwed": "Por cobrar",
+  "placesMetricSells": "Vende",
+  "placesNewButton": "Nuevo lugar",
+
+  "placeEditTitleNew": "Nuevo lugar",
+  "placeEditTitleEdit": "Editar lugar",
+  "placeEditNameLabel": "Nombre del lugar",
+  "placeEditNameHint": "Ej. Cafetería La Esquina",
+  "placeEditNameRequired": "Escribe un nombre para el lugar.",
+  "placeEditPhoneLabel": "Teléfono (opcional)",
+  "placeEditPhoneHint": "Ej. +53 5234 8910",
+  "placeEditTypeLabel": "Tipo de lugar",
+  "placeEditTypeShop": "Cafetería o tienda",
+  "placeEditTypeNeighbor": "Vecino o casa",
+  "placeEditWhenPaysLabel": "¿Cuándo te paga?",
+  "placeEditPricesTitle": "Precios en este lugar",
+  "placeEditHomePrice": "En casa: {price}",
+  "@placeEditHomePrice": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "placeEditSameAsHome": "Igual que en casa",
+  "placeEditKeypadPriceTitle": "Precio de {product} aquí",
+  "@placeEditKeypadPriceTitle": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "placeEditSaveCta": "Guardar lugar",
+
+  "placeDetailCallTooltip": "Copiar teléfono",
+  "placeDetailPhoneCopied": "Teléfono copiado: {phone}",
+  "@placeDetailPhoneCopied": {
+    "placeholders": {
+      "phone": { "type": "String" }
+    }
+  },
+  "placeDetailEditTooltip": "Editar lugar",
+  "placeDetailOldTitle": "Hay unidades que llevan varios días aquí",
+  "placeDetailOldBringBack": "Traer de vuelta",
+  "placeDetailOldSettle": "Cuadrar",
+  "placeDetailTileLeftYou": "Te dejó (mes)",
+  "placeDetailTileSells": "Vende",
+  "placeDetailTileCameIn": "Entró (mes)",
+  "placeDetailHasNow": "Tiene ahora",
+  "placeDetailHasNowEmpty": "No tiene unidades pendientes en este momento.",
+  "placeDetailAgeMeta": "{days, plural, =0{Hoy} =1{Hace 1 d} other{Hace {days} d}} · dura {shelf} d",
+  "@placeDetailAgeMeta": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "shelf": { "type": "int" }
+    }
+  },
+  "placeDetailSuggestNext": "La próxima lleva ~{units} {product}",
+  "@placeDetailSuggestNext": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "placeDetailSuggestTapHint": "Toca para preparar la entrega",
+  "placeDetailSettlements": "Cuadres",
+  "placeDetailSettlementsEmpty": "Todavía no cerraste ningún cuadre aquí.",
+  "placeDetailHistSold": "Vendió {count}",
+  "@placeDetailHistSold": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "placeDetailHistLost": "Perdió {count}",
+  "@placeDetailHistLost": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "placeDetailHistReturned": "Volvieron {count}",
+  "@placeDetailHistReturned": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "placeDetailHistNoUnits": "Cobro de saldo",
+  "placeDetailBtnSettle": "Cuadrar",
+  "placeDetailBtnDeliver": "Llevar",
+  "placeDetailBtnReturn": "Traer",
+
+  "placeReturnTitle": "Traer de vuelta",
+  "placeReturnReturnedLabel": "Vuelven a casa",
+  "placeReturnLostLabel": "Se perdieron",
+  "placeReturnStillThere": "Siguen allá: {count} u",
+  "@placeReturnStillThere": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "placeReturnSummaryBack": "Vuelven a casa",
+  "placeReturnSummaryLoss": "Pérdida",
+  "placeReturnConfirmCta": "Confirmar",
+  "placeReturnSavedSnack": "Actualizamos las unidades de {place}",
+  "@placeReturnSavedSnack": {
+    "placeholders": {
+      "place": { "type": "String" }
+    }
+  },
+  "placeReturnEmptyTitle": "Nada para recoger aquí",
+  "placeReturnEmptyBody": "Este lugar no tiene unidades abiertas ahora mismo.",
+
+  "timerLogChangeCta": "Anotar un cambio",
+  "qcLogChangeTitle": "¿Pasó algo durante el horneado?",
+  "qcLogChangeSub": "Anota cambios de ingredientes, gas o unidades",
+  "qcLogChangeCount": "{count, plural, =1{1 cambio anotado} other{{count} cambios anotados}}",
+  "@qcLogChangeCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "salesActionLoss": "Pérdida",
+  "salesActionMixed": "Venta mixta",
+  "saleOpenMixedLink": "¿Varios productos? Hacer venta mixta",
+
+  "batchDetailTitle": "Detalle de tanda",
+  "batchDetailBakedOn": "Horneada el {date} · {ago}",
+  "@batchDetailBakedOn": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "ago": { "type": "String" }
+    }
+  },
+  "batchDetailAgoToday": "hoy",
+  "batchDetailAgoDays": "{days, plural, =1{hace 1 día} other{hace {days} días}}",
+  "@batchDetailAgoDays": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "batchDetailProfitSoFar": "Ganancia hasta ahora",
+  "batchDetailCosted": "Costó",
+  "batchDetailRealUnitCost": "{cost} c/u real",
+  "@batchDetailRealUnitCost": {
+    "placeholders": {
+      "cost": { "type": "String" }
+    }
+  },
+  "batchDetailCameIn": "Entró",
+  "batchDetailSoldCount": "{count} vendidas",
+  "@batchDetailSoldCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "batchDetailCostSummaryTitle": "Costó {total} · {unitCost} c/u real",
+  "@batchDetailCostSummaryTitle": {
+    "placeholders": {
+      "total": { "type": "String" },
+      "unitCost": { "type": "String" }
+    }
+  },
+  "batchDetailCostSummarySub": "receta: {recipeCost} c/u · {changes, plural, =0{sin cambios} =1{1 cambio} other{{changes} cambios}}",
+  "@batchDetailCostSummarySub": {
+    "placeholders": {
+      "recipeCost": { "type": "String" },
+      "changes": { "type": "int" }
+    }
+  },
+  "batchDetailWhereTitle": "Dónde están las {good} buenas",
+  "@batchDetailWhereTitle": {
+    "placeholders": {
+      "good": { "type": "int" }
+    }
+  },
+  "batchDetailWhereOf": "de {expected}",
+  "@batchDetailWhereOf": {
+    "placeholders": {
+      "expected": { "type": "int" }
+    }
+  },
+  "batchDetailSegSold": "Vendidas",
+  "batchDetailSegPlaces": "En lugares",
+  "batchDetailSegHome": "En casa",
+  "batchDetailSegLost": "Perdidas",
+  "batchDetailHowItWent": "Cómo salió",
+  "batchDetailCreateVersionCta": "Crear versión nueva con este cambio",
+  "batchDetailMovementsTitle": "Movimientos",
+  "batchDetailMovementsEmpty": "Todavía no hay ventas, entregas ni pérdidas de esta tanda.",
+  "batchDetailSellN": "Vender {count}",
+  "@batchDetailSellN": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "batchDetailRatingPill": "{rating} · {label}",
+  "@batchDetailRatingPill": {
+    "placeholders": {
+      "rating": { "type": "int" },
+      "label": { "type": "String" }
+    }
+  },
+  "batchDetailRating1": "Salió mal",
+  "batchDetailRating2": "Floja",
+  "batchDetailRating3": "Normal",
+  "batchDetailRating4": "Salió bien",
+  "batchDetailRating5": "Excelente",
+  "batchDetailPhotoPlaceholder": "Foto de la tanda {number}",
+  "@batchDetailPhotoPlaceholder": {
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "batchDetailLogLossTooltip": "Anotar pérdida",
+  "batchDetailLogChangesTooltip": "Cambios y percances",
+  "batchDetailDeleteCta": "Borrar tanda",
+  "batchDetailDeleteConfirmTitle": "¿Borrar esta tanda?",
+  "batchDetailDeleteConfirmBody": "Se elimina el registro de la tanda. Si todavía estaba en el horno, los insumos vuelven al almacén.",
+  "batchDetailDeleteKeep": "No, dejarla",
+  "batchDetailDeleteConfirm": "Sí, borrar",
+  "batchDetailDeleteHasMovements": "Esta tanda tiene ventas, entregas o pérdidas. No se puede borrar.",
+  "batchDetailDeletedSnack": "Tanda borrada",
+  "batchDetailRecalcCostCta": "Recalcular costo",
+  "batchDetailRecalcCostTitle": "¿Recalcular el costo de esta tanda?",
+  "batchDetailRecalcCostBody": "Corrige el costo si quedó inflado (por ejemplo gramos cobrados como libras). No borra ventas, entregas ni pérdidas.",
+  "batchDetailRecalcCostConfirm": "Sí, recalcular",
+  "batchDetailRecalcCostKeep": "No, dejarlo",
+  "batchDetailRecalcCostSnack": "Costo corregido a {cost} CUP",
+  "@batchDetailRecalcCostSnack": {
+    "placeholders": {
+      "cost": { "type": "String" }
+    }
+  },
+
+  "batchEventsTitle": "¿Pasó algo?",
+  "batchEventsIntro": "Toca lo que cambió respecto de la receta. Cada ajuste muestra cuánto mueve el costo.",
+  "batchEventsIngTitle": "Usé más o menos de algo",
+  "batchEventsIngHint": "{name} · receta {qty}",
+  "@batchEventsIngHint": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "qty": { "type": "String" }
+    }
+  },
+  "batchEventsIngDetail": "{sign} {name} a {price} por {unit}",
+  "@batchEventsIngDetail": {
+    "placeholders": {
+      "sign": { "type": "String" },
+      "name": { "type": "String" },
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "batchEventsMoreWord": "Más",
+  "batchEventsLessWord": "Menos",
+  "batchEventsBurnedTitle": "Se quemaron o rompieron",
+  "batchEventsBurnedHint": "Lo que costaron se reparte entre las buenas",
+  "batchEventsBurnedDetail": "El costo de la tanda queda igual, pero salen menos",
+  "batchEventsOvenTitle": "Más tiempo de horno",
+  "batchEventsOvenHint": "Gas: 10 CUP por minuto",
+  "batchEventsOvenDetail": "Se suma al gasto de gas de la tanda",
+  "batchEventsPriceTitle": "Pagué otro precio",
+  "batchEventsPriceHint": "{name} · guardado: {price} por {unit}",
+  "@batchEventsPriceHint": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "batchEventsPriceDetail": "{qty} a {newPrice} en vez de {oldPrice}",
+  "@batchEventsPriceDetail": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "newPrice": { "type": "String" },
+      "oldPrice": { "type": "String" }
+    }
+  },
+  "batchEventsYieldTitle": "Salieron más de las esperadas",
+  "batchEventsYieldHint": "Esperabas {expected}",
+  "@batchEventsYieldHint": {
+    "placeholders": {
+      "expected": { "type": "int" }
+    }
+  },
+  "batchEventsYieldDetail": "El mismo costo se reparte entre más unidades",
+  "batchEventsRecipeBanner": "Si el cambio de ingredientes salió bien, guárdalo como receta nueva al revisar la tanda.",
+  "batchEventsUnitCostLabel": "Costo por unidad",
+  "batchEventsDeltaSame": "igual",
+  "batchEventsDeltaUnit": "{delta} c/u",
+  "@batchEventsDeltaUnit": {
+    "placeholders": {
+      "delta": { "type": "String" }
+    }
+  },
+  "batchEventsSummarySentence": "Tanda {total} CUP entre {units} buenas. Vendiendo a {price} ganas {gain} c/u.",
+  "@batchEventsSummarySentence": {
+    "placeholders": {
+      "total": { "type": "String" },
+      "units": { "type": "int" },
+      "price": { "type": "String" },
+      "gain": { "type": "String" }
+    }
+  },
+  "batchEventsSaveCount": "{count, plural, =0{No pasó nada} =1{Guardar 1 cambio} other{Guardar {count} cambios}}",
+  "@batchEventsSaveCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "batchEventsSavedSnack": "Costo real de la tanda actualizado",
+
+  "mixedSaleTitle": "Venta mixta",
+  "mixedSaleSubtitle": "Varias cosas, un solo pago",
+  "mixedSaleWhatQuestion": "¿Qué se llevó?",
+  "mixedSaleHomeAndPrice": "{home} en casa · {price} c/u",
+  "@mixedSaleHomeAndPrice": {
+    "placeholders": {
+      "home": { "type": "int" },
+      "price": { "type": "String" }
+    }
+  },
+  "mixedSaleTotalQuestion": "¿Cuánto te dio en total?",
+  "mixedSaleDiffExact": "Justo a precio normal",
+  "mixedSaleDiffDiscount": "Rebajaste {diff} (normal {normal})",
+  "@mixedSaleDiffDiscount": {
+    "placeholders": {
+      "diff": { "type": "String" },
+      "normal": { "type": "String" }
+    }
+  },
+  "mixedSaleDiffTip": "Te dio {diff} de más",
+  "@mixedSaleDiffTip": {
+    "placeholders": {
+      "diff": { "type": "String" }
+    }
+  },
+  "mixedSaleSplitTitle": "Así se reparte",
+  "mixedSaleResetSplit": "Repartir de nuevo",
+  "mixedSaleSplitHint": "Se reparte según tus precios. Si uno fue distinto, tócalo y el resto se acomoda.",
+  "mixedSaleLineMath": "{units} × {per} c/u",
+  "@mixedSaleLineMath": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "per": { "type": "String" }
+    }
+  },
+  "mixedSaleKeypadLineTitle": "¿Cuánto fue por {product}?",
+  "@mixedSaleKeypadLineTitle": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "mixedSaleKeypadTotalHelper": "A precio normal serían {normal} CUP",
+  "@mixedSaleKeypadTotalHelper": {
+    "placeholders": {
+      "normal": { "type": "String" }
+    }
+  },
+  "mixedSaleSaveCta": "Guardar · {units} u por {total}",
+  "@mixedSaleSaveCta": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "total": { "type": "String" }
+    }
+  },
+  "mixedSaleSavedSnack": "Venta mixta guardada · {total} CUP",
+  "@mixedSaleSavedSnack": {
+    "placeholders": {
+      "total": { "type": "String" }
+    }
+  },
+
+  "saleDetailTitle": "Venta",
+  "saleDetailEditTitle": "Editar venta",
+  "saleDetailMixedHeader": "Venta mixta · {units} u",
+  "@saleDetailMixedHeader": {
+    "placeholders": {
+      "units": { "type": "int" }
+    }
+  },
+  "saleDetailMeta": "{when} · en casa · {method}",
+  "@saleDetailMeta": {
+    "placeholders": {
+      "when": { "type": "String" },
+      "method": { "type": "String" }
+    }
+  },
+  "saleDetailCameIn": "Te entró",
+  "saleDetailPrice": "Precio",
+  "saleDetailPerUnit": "{price} c/u",
+  "@saleDetailPerUnit": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "saleDetailUnitsLabel": "Unidades",
+  "saleDetailUnitPriceLabel": "Precio c/u",
+  "saleDetailTotalLabel": "Total",
+  "saleDetailYouEarned": "Ganaste",
+  "saleDetailFromBatches": "Salió de {summary}",
+  "@saleDetailFromBatches": {
+    "placeholders": {
+      "summary": { "type": "String" }
+    }
+  },
+  "saleDetailEditHint": "Si cambias las unidades, las que sobran vuelven a la tanda más nueva.",
+  "saleDetailDeleteCta": "Borrar",
+  "saleDetailEditCta": "Editar",
+  "saleDetailSaveEditCta": "Guardar cambios",
+  "saleDetailDeleteConfirmTitle": "¿Borrar esta venta?",
+  "saleDetailDeleteConfirmBody": "{units} unidades por {amount} CUP. Las unidades vuelven a sus tandas.",
+  "@saleDetailDeleteConfirmBody": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "amount": { "type": "String" }
+    }
+  },
+  "saleDetailDeleteKeep": "No, dejarla",
+  "saleDetailDeleteConfirm": "Sí, borrar",
+  "saleDetailUpdatedSnack": "Venta actualizada · {amount} CUP",
+  "@saleDetailUpdatedSnack": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "saleDetailDeletedTitle": "Venta borrada",
+  "saleDetailDeletedBody": "Las {units} unidades volvieron a sus tandas.",
+  "@saleDetailDeletedBody": {
+    "placeholders": {
+      "units": { "type": "int" }
+    }
+  },
+  "saleDetailDeletedSnack": "Venta borrada",
+
+  "lossTitle": "Pérdida",
+  "lossSubtitle": "Lo que no se pudo vender",
+  "lossWhereQuestion": "¿Dónde estaban?",
+  "lossWhereHome": "En casa",
+  "lossWherePlace": "En un lugar",
+  "lossWhatQuestion": "¿Qué se perdió?",
+  "lossAvailThere": "{count} ahí",
+  "@lossAvailThere": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "lossNoneThere": "no hay",
+  "lossHowMany": "¿Cuántos?",
+  "lossBatchAgeSub": "De T{batch} · hace {days} días · duran {shelf}",
+  "@lossBatchAgeSub": {
+    "placeholders": {
+      "batch": { "type": "int" },
+      "days": { "type": "int" },
+      "shelf": { "type": "int" }
+    }
+  },
+  "lossOldestBatchSub": "De la tanda más vieja · {avail} ahí",
+  "@lossOldestBatchSub": {
+    "placeholders": {
+      "avail": { "type": "int" }
+    }
+  },
+  "lossReasonQuestion": "¿Qué pasó?",
+  "lossReasonBroken": "Se rompió",
+  "lossReasonBurned": "Se quemó",
+  "lossReasonStale": "Se puso viejo",
+  "lossReasonGifted": "Lo regalé",
+  "lossReasonEaten": "Nos lo comimos",
+  "lossImpactCostPrefix": "Lo que te costaron.",
+  "lossHintStale": "Lleva menos {product} la próxima vez.",
+  "@lossHintStale": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "lossHintBurned": "Quedará anotado en la tanda.",
+  "lossHintDefault": "No cambia tu precio de venta.",
+  "lossSaveCta": "Anotar pérdida",
+  "lossSavedSnack": "Pérdida anotada · {units} {product}",
+  "@lossSavedSnack": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "lossEmptyTitle": "No hay unidades disponibles",
+  "lossEmptyBody": "Cuando tengas stock en casa o en un lugar podrás anotar pérdidas aquí.",
+  "qcPhotoSourceTitle": "Agregar foto de la tanda",
+  "qcPhotoSourceCamera": "Tomar foto con cámara",
+  "qcPhotoSourceGallery": "Elegir de la galería",
+  "qcPhotoCameraUnavailable": "Este teléfono o simulador no tiene cámara disponible; abrimos tu galería.",
+  "qcPhotoPermissionDenied": "Activa el permiso de cámara o fotos en Ajustes del teléfono.",
+  "qcVoicePermissionDenied": "Necesitas permitir el micrófono en Ajustes para grabar notas de voz.",
+  "qcVoiceUnavailable": "El micrófono no está disponible en este teléfono o simulador.",
+
+  "alertsGroupShopping": "Para comprar",
+  "alertsActionShoppingList": "Ver lista",
+
+  "suppliesTabWarehouse": "Almacén",
+  "suppliesTabPrices": "Precios",
+  "suppliesWarehouseLowBanner": "{count, plural, =1{1 insumo bajo del mínimo · Ver para comprar} other{{count} insumos bajos del mínimo · Ver para comprar}}",
+  "@suppliesWarehouseLowBanner": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "suppliesWarehouseStock": "Hay {qty} {unit}",
+  "@suppliesWarehouseStock": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "suppliesWarehouseMin": "mín. {qty}",
+  "@suppliesWarehouseMin": {
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+  "suppliesWarehouseNoMin": "sin mínimo",
+  "suppliesWarehouseLowBadge": "Bajo",
+  "suppliesWarehouseShoppingBtn": "Lista para comprar",
+
+  "supplyDetailWarehouseTitle": "En tu almacén",
+  "supplyDetailInStock": "Hay {qty} {unit}",
+  "@supplyDetailInStock": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "supplyDetailMinStockLabel": "Avisar cuando queden",
+  "supplyDetailCountBtn": "Contar lo que hay",
+  "supplyDetailCapacityTitle": "Te alcanza para hornear",
+  "supplyDetailCapacityBatches": "{count, plural, =0{0 tandas} =1{1 tanda} other{~{count} tandas}}",
+  "@supplyDetailCapacityBatches": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "supplyDetailMovementsTitle": "Movimientos del almacén",
+  "supplyDetailMovementsEmpty": "Aún no hay entradas ni salidas registradas.",
+  "supplyDetailMovementRem": "{date} · quedan {qty} {unit}",
+  "@supplyDetailMovementRem": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+
+  "purchaseStockPreview": "+{added} {unit} al almacén · tendrás {total} {unit}",
+  "@purchaseStockPreview": {
+    "placeholders": {
+      "added": { "type": "String" },
+      "unit": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "purchaseQueueProgress": "Compra {current} de {total}",
+  "@purchaseQueueProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "purchaseSavedNextSnack": "{name} anotado · sigue el próximo",
+  "@purchaseSavedNextSnack": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "shoppingListTitle": "Para comprar",
+  "shoppingListSubtitle": "Lo que está por debajo del mínimo",
+  "shoppingListEmptyTitle": "Tienes de todo",
+  "shoppingListEmptyBody": "Ningún insumo está por debajo del mínimo que marcaste.",
+  "shoppingListNeedLine": "Hay {current} {unit} · mínimo {min}",
+  "@shoppingListNeedLine": {
+    "placeholders": {
+      "current": { "type": "String" },
+      "unit": { "type": "String" },
+      "min": { "type": "String" }
+    }
+  },
+  "shoppingListSuggestedBuy": "Comprar ~{qty} {unit}",
+  "@shoppingListSuggestedBuy": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "shoppingListEstimatedTotal": "Estimado para comprar",
+  "shoppingListSelectedCount": "{count, plural, =0{Marca lo que compraste} =1{Anotar 1 compra} other{Anotar {count} compras}}",
+  "@shoppingListSelectedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "shoppingListTipBody": "La cantidad sugerida alcanza para 3 tandas de lo que más haces. Toca un ítem para marcarlo como comprado.",
+  "shoppingListItemsCount": "{count, plural, =1{1 cosa} other{{count} cosas}}",
+  "@shoppingListItemsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "shoppingListCheckedOfTotal": "{selected} de {total} marcados",
+  "@shoppingListCheckedOfTotal": {
+    "placeholders": {
+      "selected": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "shoppingListUnitPriceAt": "a {price} /{unit}",
+  "@shoppingListUnitPriceAt": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "shoppingListUnitPriceEach": "a {price} c/u",
+  "@shoppingListUnitPriceEach": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "shoppingListShareTooltip": "Copiar lista",
+  "shoppingListCopiedSnack": "Lista copiada para pegar en WhatsApp",
+  "shoppingListShareHeader": "Lista para comprar:",
+
+  "stockCountTitle": "¿Cuánto hay de {name}?",
+  "@stockCountTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "stockCountSubtitle": "La app cree que hay {qty} {unit}",
+  "@stockCountSubtitle": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "stockCountMeasuredLabel": "Contaste ahora",
+  "stockCountExactDiff": "Coincide exacto con la app",
+  "stockCountMoreDiff": "+{diff} {unit} más que la app",
+  "@stockCountMoreDiff": {
+    "placeholders": {
+      "diff": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "stockCountLessDiff": "−{diff} {unit} menos que la app",
+  "@stockCountLessDiff": {
+    "placeholders": {
+      "diff": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "stockCountReasonTitle": "¿Por qué hay diferencia?",
+  "stockCountReasonError": "Me equivoqué al anotar",
+  "stockCountReasonSpoiled": "Se echó a perder o derramó",
+  "stockCountReasonHome": "Lo usé para otra cosa en casa",
+  "stockCountLossImpactNote": "Esta pérdida equivale a ~{amount} CUP y se descontará de tu ganancia real.",
+  "@stockCountLossImpactNote": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "stockCountSaveCta": "Guardar conteo",
+  "stockCountSavedSnack": "Almacén actualizado · {qty} {unit}",
+  "@stockCountSavedSnack": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+
+  "bakeIngWarehouseTitle": "Sale del almacén",
+  "bakeIngWarehouseLine": "−{deduct} {unit} · queda {after} {unit}",
+  "@bakeIngWarehouseLine": {
+    "placeholders": {
+      "deduct": { "type": "String" },
+      "unit": { "type": "String" },
+      "after": { "type": "String" }
+    }
+  },
+  "bakeIngShortageTitle": "Te falta algo en almacén, pero puedes hornear",
+  "bakeIngShortageLine": "{name}: te faltan {short} {unit}",
+  "@bakeIngShortageLine": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "short": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+
+  "notifLowStockTitle": "Queda poco de {names}",
+  "@notifLowStockTitle": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "notifLowStockBody": "Toca para ver tu lista para comprar.",
+
+  "suppliesLowTitleSingle": "Queda poca {name}.",
+  "@suppliesLowTitleSingle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "suppliesLowTitleMany": "Quedan pocos {count} insumos.",
+  "@suppliesLowTitleMany": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "suppliesLowSubBatches": "Te alcanza para {count, plural, =0{0 tandas} =1{1 tanda} other{{count} tandas}} de {product}.",
+  "@suppliesLowSubBatches": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "suppliesLowActionBtn": "Ver lista para comprar",
+  "suppliesRowLowStatus": "Queda poco",
+  "suppliesRowLowWithBatches": "Queda poco · alcanza para {count}",
+  "@suppliesRowLowWithBatches": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "suppliesRowEnoughBatches": "{count, plural, =0{Alcanza para 0 tandas} =1{Alcanza para 1 tanda} other{Alcanza para {count} tandas}}",
+  "@suppliesRowEnoughBatches": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "suppliesRowUnused": "No lo usan tus recetas activas",
+  "suppliesRowMinLabel": "mínimo {qty} {unit}",
+  "@suppliesRowMinLabel": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+
+  "supplyDetailHeroLabel": "En el almacén",
+  "supplyDetailWorthOnly": "vale {amount} CUP",
+  "@supplyDetailWorthOnly": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "supplyDetailEquivAndWorth": "≈ {qty} {unit} · vale {amount} CUP",
+  "@supplyDetailEquivAndWorth": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  },
+  "supplyDetailMinTitle": "Avísame con menos de",
+  "supplyDetailMinHintUsage": "Una tanda de {product} usa {qty} {unit}",
+  "@supplyDetailMinHintUsage": {
+    "placeholders": {
+      "product": { "type": "String" },
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "supplyDetailMovementsHeader": "Entró y salió",
+  "supplyDetailChipBatches": "{count, plural, =1{1 tanda} other{{count} tandas}} {product}",
+  "@supplyDetailChipBatches": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "supplyDetailMovementLeft": "quedó {qty} {unit}",
+  "@supplyDetailMovementLeft": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  }
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap" rel="stylesheet"><style>body{margin:0;background:#EFE6CF;font-family:'Bricolage Grotesque',sans-serif;color:#24160D}a{color:#24160D;text-decoration-thickness:2px}a:hover{color:#5E4A3A}button{font-family:'Bricolage Grotesque',sans-serif;color:#24160D;-webkit-tap-highlight-color:transparent}.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:'liga'}</style></helmet>
+<section style="padding:44px 44px 64px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:900px">
+<div style="display:flex;align-items:center;gap:10px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:4px 8px;background:#24160D;color:#F5C33B;border-radius:6px">L1–L7</span><span style="font:800 30px/1 'Bricolage Grotesque';letter-spacing:-0.8px">Cargas y esperas</span></div>
+<div style="font-size:15px;line-height:1.5;color:#5E4A3A;text-wrap:pretty">La app guarda todo en el teléfono, así que casi nada espera. Regla: <b>no mostrar carga si tarda menos de 300 ms</b>; entre 300 ms y 2 s, esqueleto o bollitos; más de 2 s, progreso con pasos y palabras. Nunca se bloquea la pantalla entera por algo que se puede seguir usando.</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:1180px">
+<sc-for list="{{ rules }}" as="r" hint-placeholder-count="4"><div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:8px"><span style="font:800 12px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:999px;background:{{ r.bg }};border:2px solid #24160D">{{ r.t }}</span></div><div style="font:800 17px 'Bricolage Grotesque'">{{ r.what }}</div><div style="font-size:14px;line-height:1.45;color:#3D2C20">{{ r.how }}</div></div></sc-for>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+<!-- L1 -->
+<div id="l1" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">L1</span><span style="font:700 14px 'Bricolage Grotesque'">Arranque de la app</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);position:relative">
+<div style="position:absolute;inset:0;padding:36px 16px 0;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ l1.blocks }}" as="b" hint-placeholder-count="5"><div style="height:{{ b.h }}px;box-sizing:border-box;border-radius:{{ b.r }}px;background:{{ b.bg }};border:{{ b.bd }};box-shadow:{{ b.sh }};opacity:{{ b.o }};transform:translateY({{ b.y }}px);transition:opacity 260ms ease {{ b.d }}ms,transform 400ms cubic-bezier(.2,.8,.2,1) {{ b.d }}ms;display:flex;align-items:center;padding:0 16px;font:800 {{ b.fs }}px 'Bricolage Grotesque'">{{ b.label }}</div></sc-for>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:76px;background:#24160D;transform:translateY({{ l1.navY }});transition:transform 420ms cubic-bezier(.2,.8,.2,1) 260ms"></div>
+<div style="position:absolute;inset:0;background:#F5C33B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;opacity:{{ l1.splashO }};pointer-events:none;transition:opacity 280ms ease">
+<div style="width:120px;height:120px;box-sizing:border-box;border-radius:34px;background:#24160D;display:flex;align-items:center;justify-content:center;transform:scale({{ l1.iconS }}) rotate({{ l1.iconR }}deg);transition:transform 560ms cubic-bezier(.34,1.56,.64,1)"><span class="ms" style="font-size:68px;color:#F5C33B">bakery_dining</span></div>
+<div style="display:flex;gap:8px;height:24px;align-items:flex-end;opacity:{{ l1.dotsO }};transition:opacity 200ms"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="3"><span style="width:14px;height:14px;box-sizing:border-box;border-radius:999px;background:#24160D;transform:translateY({{ d.y }}px);transition:transform 180ms cubic-bezier(.34,1.56,.64,1)"></span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:8px"><button onClick="{{ l1.replay }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 13px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;gap:4px"><span class="ms" style="font-size:18px">replay</span>Abrir la app</button><button onClick="{{ l1.replaySlow }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 13px 'Bricolage Grotesque';cursor:pointer">Teléfono lento</button></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">La pantalla de arranque de Android en mantequilla con el ícono. Si la base de datos tarda más de 600 ms, aparecen los bollitos debajo. Al soltar, Inicio entra en cascada y la barra sube desde abajo: no hay esqueleto porque los datos ya están.</div>
+</div>
+
+<!-- L2 -->
+<div id="l2" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">L2</span><span style="font:700 14px 'Bricolage Grotesque'">Esqueleto · cambiar Semana/Mes, Reportes</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:1;position:relative">
+<div style="position:absolute;inset:0;padding:8px 16px;display:flex;flex-direction:column;gap:12px;opacity:{{ l2.skO }};transition:opacity 200ms">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.5px">Reportes</div><div style="width:120px;height:36px;border-radius:999px;background:#F0E2BF;opacity:{{ pulse }};transition:opacity 700ms ease-in-out"></div></div>
+<div style="height:150px;box-sizing:border-box;border-radius:24px;border:2px solid #E6D3A8;background:#FFF9E8;padding:16px 18px;display:flex;flex-direction:column;gap:10px;opacity:{{ pulse }};transition:opacity 700ms ease-in-out">
+<div style="width:90px;height:12px;border-radius:999px;background:#F0E2BF"></div><div style="width:200px;height:40px;border-radius:12px;background:#F0E2BF"></div><div style="width:160px;height:12px;border-radius:999px;background:#F0E2BF"></div></div>
+<sc-for list="{{ l2.rows }}" as="r" hint-placeholder-count="4"><div style="height:64px;box-sizing:border-box;border-radius:20px;border:2px solid #E6D3A8;background:#FFF9E8;padding:0 14px;display:flex;align-items:center;gap:12px;opacity:{{ r.o }};transition:opacity 700ms ease-in-out {{ r.d }}ms"><div style="width:40px;height:40px;border-radius:999px;background:#F0E2BF"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="width:{{ r.w }}%;height:12px;border-radius:999px;background:#F0E2BF"></div><div style="width:50%;height:10px;border-radius:999px;background:#F0E2BF"></div></div><div style="width:54px;height:14px;border-radius:999px;background:#F0E2BF"></div></div></sc-for>
+</div>
+<div style="position:absolute;inset:0;padding:8px 16px;display:flex;flex-direction:column;gap:12px;pointer-events:{{ l2.okPe }}">
+<div style="display:flex;justify-content:space-between;align-items:center;opacity:{{ l2.okO }};transition:opacity 220ms"><div style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.5px">Reportes</div><div style="display:flex;border:2px solid #24160D;border-radius:999px;padding:2px;background:#fff"><span style="padding:6px 12px;border-radius:999px;background:#24160D;color:#F5C33B;font:700 13px 'Bricolage Grotesque'">Semana</span><span style="padding:6px 12px;font:700 13px 'Bricolage Grotesque'">Mes</span></div></div>
+<div style="height:150px;box-sizing:border-box;border-radius:24px;border:2px solid #24160D;background:#F5C33B;box-shadow:4px 4px 0 #24160D;padding:14px 18px;display:flex;flex-direction:column;gap:4px;opacity:{{ l2.okO }};transform:translateY({{ l2.okY }}px);transition:opacity 220ms 40ms,transform 380ms cubic-bezier(.2,.8,.2,1) 40ms"><div style="font:700 13px 'Bricolage Grotesque'">Ganancia real</div><div style="font:800 44px/1 'Bricolage Grotesque';letter-spacing:-1.5px;font-variant-numeric:tabular-nums">{{ l2.money }}</div><div style="font-size:13px">≈ +4,95 USD · 3 tandas</div></div>
+<sc-for list="{{ l2.real }}" as="r" hint-placeholder-count="4"><div style="height:64px;box-sizing:border-box;border-radius:20px;border:2px solid #24160D;background:#fff;padding:0 14px;display:flex;align-items:center;gap:12px;opacity:{{ l2.okO }};transform:translateY({{ l2.okY }}px);transition:opacity 220ms {{ r.d }}ms,transform 380ms cubic-bezier(.2,.8,.2,1) {{ r.d }}ms"><span style="width:40px;height:40px;flex:none;box-sizing:border-box;border-radius:999px;background:#FFF4D6;border:2px solid #24160D;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:20px">bakery_dining</span></span><div style="flex:1;min-width:0"><div style="font:700 15px 'Bricolage Grotesque'">{{ r.n }}</div><div style="font-size:12px;color:#5E4A3A">{{ r.s }}</div></div><span style="font:800 15px 'Bricolage Grotesque';color:{{ r.c }}">{{ r.v }}</span></div></sc-for>
+</div>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ l2.replay }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 13px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;gap:4px"><span class="ms" style="font-size:18px">replay</span>Cargar</button><button onClick="{{ l2.hold }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ l2.holdBg }};font:700 13px 'Bricolage Grotesque';cursor:pointer">Quedarse cargando</button></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Solo para cuentas pesadas (reportes de un año, comparar versiones). El esqueleto tiene la misma forma que lo que llega, en tono kraft claro con borde suave, y late despacio (1,4 s). Al llegar, cada bloque reemplaza a su sombra en cascada y la cifra cuenta.</div>
+</div>
+
+<!-- L3 -->
+<div id="l3" style="display:flex;flex-direction:column;gap:12px;flex:none;width:380px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">L3–L7</span><span style="font:700 14px 'Bricolage Grotesque'">Cargas dentro de componentes</span></div>
+
+<div style="background:#fff;border:2px solid #24160D;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font:800 11px/1 'Bricolage Grotesque';letter-spacing:1.2px;text-transform:uppercase;color:#5E4A3A">L3 · Botón guardando</div><div style="font-size:14px;line-height:1.4;color:#5E4A3A">Mismo ancho siempre. Los bollitos solo si pasan 300 ms.</div></div>
+<button onClick="{{ l3.press }}" style="width:100%;height:56px;border-radius:999px;background:{{ l3.bg }};color:{{ l3.fg }};border:2px solid #24160D;box-shadow:{{ l3.sh }};display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;transform:translateX({{ l3.shake }}px);transition:background 200ms,color 200ms,box-shadow 90ms,transform 60ms">
+<sc-if value="{{ l3.idle }}" hint-placeholder-val="{{ true }}"><span class="ms" style="font-size:22px">sell</span>Guardar venta</sc-if>
+<sc-if value="{{ l3.saving }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:6px;align-items:center;height:20px"><sc-for list="{{ dotsSm }}" as="d" hint-placeholder-count="3"><span style="width:10px;height:10px;border-radius:999px;background:#24160D;transform:translateY({{ d.y }}px);transition:transform 180ms cubic-bezier(.34,1.56,.64,1)"></span></sc-for></span>Guardando</sc-if>
+<sc-if value="{{ l3.done }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:24px;color:#145A28;transform:scale({{ l3.chk }});transition:transform 320ms cubic-bezier(.34,1.56,.64,1)">check_circle</span>Guardada</sc-if>
+<sc-if value="{{ l3.err }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:22px;color:#fff">refresh</span>No se guardó · reintentar</sc-if>
+</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ l3.ok }}" style="height:34px;padding:0 12px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 12px 'Bricolage Grotesque';cursor:pointer">Guardar bien</button><button onClick="{{ l3.fail }}" style="height:34px;padding:0 12px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 12px 'Bricolage Grotesque';cursor:pointer">Que falle</button></div>
+</div>
+
+<div style="background:#fff;border:2px solid #24160D;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font:800 11px/1 'Bricolage Grotesque';letter-spacing:1.2px;text-transform:uppercase;color:#5E4A3A">L4 · Foto cargando</div><div style="font-size:14px;line-height:1.4;color:#5E4A3A">El lugar de la foto ya existe; late en kraft y la foto entra con zoom.</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<sc-for list="{{ l4.tiles }}" as="t" hint-placeholder-count="3"><div style="position:relative;height:96px;box-sizing:border-box;border:2px solid #24160D;border-radius:18px;overflow:hidden;background:#F0E2BF">
+<div style="position:absolute;inset:0;background:#E6D3A8;opacity:{{ t.pulse }};transition:opacity 700ms ease-in-out"></div>
+<span class="ms" style="position:absolute;left:50%;top:50%;margin:-14px 0 0 -14px;font-size:28px;color:#B89B70;opacity:{{ t.iconO }};transition:opacity 200ms">image</span>
+<div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#F6E3B4 0 10px,#F0D69A 10px 20px);display:flex;align-items:center;justify-content:center;font:500 10px ui-monospace,Menlo,monospace;color:#5E4A3A;opacity:{{ t.o }};transform:scale({{ t.s }});transition:opacity 260ms {{ t.d }}ms,transform 420ms cubic-bezier(.34,1.56,.64,1) {{ t.d }}ms">{{ t.name }}</div>
+</div></sc-for>
+</div>
+<button onClick="{{ l4.replay }}" style="align-self:flex-start;height:34px;padding:0 12px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 12px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;gap:4px"><span class="ms" style="font-size:16px">replay</span>Cargar fotos</button>
+</div>
+
+<div style="background:#fff;border:2px solid #24160D;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font:800 11px/1 'Bricolage Grotesque';letter-spacing:1.2px;text-transform:uppercase;color:#5E4A3A">L5 · Cifra recalculando</div><div style="font-size:14px;line-height:1.4;color:#5E4A3A">Al cambiar un precio, el número viejo se queda (más claro) hasta que llega el nuevo y cuenta. Nunca se vacía.</div></div>
+<div style="display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums"><span style="font:800 40px/1 'Bricolage Grotesque';letter-spacing:-1.4px;opacity:{{ l5.o }};transition:opacity 200ms">{{ l5.val }}</span><span style="font:800 15px 'Bricolage Grotesque';opacity:{{ l5.o }}">CUP c/u</span><span style="display:flex;gap:4px;margin-left:6px;opacity:{{ l5.dotsO }};transition:opacity 160ms"><sc-for list="{{ dotsSm }}" as="d" hint-placeholder-count="3"><span style="width:7px;height:7px;border-radius:999px;background:#24160D;transform:translateY({{ d.y }}px);transition:transform 180ms"></span></sc-for></span></div>
+<button onClick="{{ l5.go }}" style="align-self:flex-start;height:34px;padding:0 12px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 12px 'Bricolage Grotesque';cursor:pointer">Cambiar precio de harina</button>
+</div>
+
+<div style="background:#fff;border:2px solid #24160D;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font:800 11px/1 'Bricolage Grotesque';letter-spacing:1.2px;text-transform:uppercase;color:#5E4A3A">L6 · Proceso largo con pasos</div><div style="font-size:14px;line-height:1.4;color:#5E4A3A">Para "Ver con un ejemplo", copias y restaurar. Dice qué está haciendo, no un porcentaje suelto.</div></div>
+<div style="background:#24160D;color:#FFF4D6;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:48px;height:48px;flex:none;border-radius:999px;background:#F5C33B;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:26px;color:#24160D;transform:rotate({{ l6.rot }}deg);transition:transform 600ms cubic-bezier(.34,1.56,.64,1)">{{ l6.icon }}</span></div><div style="flex:1"><div style="font:800 17px 'Bricolage Grotesque'">{{ l6.title }}</div><div style="font-size:13px;color:#F5C33B">{{ l6.sub }}</div></div></div>
+<div style="height:12px;border-radius:999px;background:#4A3A2E;overflow:hidden"><div style="height:100%;width:{{ l6.pct }}%;background:#F5C33B;border-radius:999px;transition:width 500ms cubic-bezier(.2,.8,.2,1)"></div></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ l6.steps }}" as="s" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:8px;font-size:14px;opacity:{{ s.o }};transition:opacity 200ms"><span style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:999px;border:2px solid #FFF4D6;background:{{ s.bg }};display:flex;align-items:center;justify-content:center;transition:background 200ms"><span class="ms" style="font-size:14px;color:#24160D;transform:scale({{ s.chk }});transition:transform 280ms cubic-bezier(.34,1.56,.64,1)">check</span></span>{{ s.label }}</div></sc-for>
+</div>
+</div>
+<button onClick="{{ l6.replay }}" style="align-self:flex-start;height:34px;padding:0 12px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 12px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;gap:4px"><span class="ms" style="font-size:16px">replay</span>Cargar ejemplo</button>
+</div>
+
+<div style="background:#fff;border:2px solid #24160D;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font:800 11px/1 'Bricolage Grotesque';letter-spacing:1.2px;text-transform:uppercase;color:#5E4A3A">L7 · No se pudo cargar</div><div style="font-size:14px;line-height:1.4;color:#5E4A3A">Raro (archivo dañado, sin espacio). Dice qué pasó, que lo guardado está a salvo y qué hacer.</div></div>
+<div style="background:#F8D3CE;border:2px solid #24160D;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:10px;align-items:flex-start"><span class="ms" style="font-size:24px;color:#9A2A21">sd_card_alert</span><div style="font-size:15px;line-height:1.4"><b>No pudimos abrir la foto de la tanda 12.</b> Tus números están bien; solo falta la imagen.</div></div>
+<div style="display:flex;gap:8px"><button style="height:44px;padding:0 14px;border-radius:999px;background:#fff;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 14px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;gap:4px"><span class="ms" style="font-size:18px">refresh</span>Reintentar</button><button style="height:44px;padding:0 14px;border-radius:999px;background:transparent;border:2px solid #24160D;font:700 14px 'Bricolage Grotesque';cursor:pointer">Quitar foto</button></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const fmtN = n => Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const STEPS = ['Creando recetas de ejemplo', 'Agregando 3 tandas', 'Anotando ventas y lugares', 'Calculando ganancias'];
+class Component extends DCLogic {
+  state = { t: 0, l1: 'home', l1slow: false, l2: 'ok', hold: false, money: 4850, l3: 'idle', shake: 0, l4: 3, l5: 'ok', l5v: 36, l6: 4 };
+  timers = [];
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+  clear() { this.timers.forEach(clearTimeout); this.timers = []; }
+  componentDidMount() { this.iv = setInterval(() => this.setState(s => ({ t: s.t + 1 })), 120); this.runL1(false); this.runL2(); this.runL4(); this.runL6(); }
+  componentWillUnmount() { clearInterval(this.iv); this.clear(); cancelAnimationFrame(this.raf); }
+  runL1(slow) { this.setState({ l1: 'splash0', l1slow: slow }); this.later(60, () => this.setState({ l1: 'splash' })); this.later(slow ? 2400 : 900, () => this.setState({ l1: 'home' })); }
+  runL2() { this.setState({ l2: 'sk', money: 0 }); this.later(1600, () => { if (this.state.hold) return; this.setState({ l2: 'ok' }); this.count(4850); }); }
+  count(to) { const t0 = performance.now(); cancelAnimationFrame(this.raf); const f = n => { const p = Math.min(1, (n - t0) / 700); this.setState({ money: to * (1 - Math.pow(1 - p, 3)) }); if (p < 1) this.raf = requestAnimationFrame(f); }; this.raf = requestAnimationFrame(f); }
+  runL4() { this.setState({ l4: 0 }); [900, 1400, 2100].forEach((ms, i) => this.later(ms, () => this.setState({ l4: i + 1 }))); }
+  runL6() { this.setState({ l6: 0 }); [700, 1400, 2100, 2800].forEach((ms, i) => this.later(ms, () => this.setState({ l6: i + 1 }))); }
+  save(ok) {
+    this.setState({ l3: 'saving' });
+    this.later(900, () => {
+      if (ok) { this.setState({ l3: 'done' }); this.later(1400, () => this.setState({ l3: 'idle' })); }
+      else { this.setState({ l3: 'err' }); [6, -6, 4, -4, 0].forEach((x, i) => this.later(i * 60, () => this.setState({ shake: x }))); }
+    });
+  }
+  renderVals() {
+    const s = this.state, t = s.t;
+    const pulse = Math.floor(t / 6) % 2 ? 0.5 : 1;
+    const dots = [0, 1, 2].map(i => ({ y: ((t + i * 2) % 6) < 2 ? -10 : 0 }));
+    const dotsSm = [0, 1, 2].map(i => ({ y: ((t + i * 2) % 6) < 2 ? -6 : 0 }));
+    const home = s.l1 === 'home', sp0 = s.l1 === 'splash0';
+    const BL = [['¿Gané plata?', 32, 0, 'transparent', 'none', 24, 0], ['', 150, 24, '#F5C33B', '4px 4px 0 #24160D', 16, 1], ['', 64, 20, '#fff', 'none', 16, 2], ['', 64, 999, '#24160D', 'none', 16, 3], ['', 60, 20, '#F2A7B5', 'none', 16, 4]];
+    return {
+      pulse, dots, dotsSm,
+      rules: [
+        ['< 300 ms', '#CFEBD3', 'Nada', 'Guardar, cambiar de pestaña, abrir una tanda. Se muestra el resultado directo con su animación normal.'],
+        ['300 ms – 2 s', '#F5C33B', 'Esqueleto o bollitos', 'Esqueleto si se carga una pantalla con forma conocida; bollitos dentro del botón o la cifra que espera.'],
+        ['> 2 s', '#F2A7B5', 'Progreso con pasos', 'Cargar ejemplo, copia de seguridad, restaurar. Barra + qué se está haciendo, en palabras.'],
+        ['Falla', '#F8D3CE', 'Decir y ofrecer salida', 'Nunca un error mudo. Qué pasó, que lo guardado está bien, y Reintentar.'],
+      ].map(([tt, bg, what, how]) => ({ t: tt, bg, what, how })),
+      l1: {
+        splashO: home ? 0 : 1, iconS: sp0 ? 0.6 : 1, iconR: sp0 ? -20 : 0, dotsO: s.l1slow && !home ? 1 : 0, navY: home ? '0' : '100%',
+        blocks: BL.map(([label, h, r, bg, sh, fs, i]) => ({ label, h, r, bg, sh, fs, bd: i === 0 ? '0' : '2px solid #24160D', o: home ? 1 : 0, y: home ? 0 : 18, d: home ? 120 + i * 50 : 0 })),
+        replay: () => { this.clear(); this.runL1(false); }, replaySlow: () => { this.clear(); this.runL1(true); },
+      },
+      l2: {
+        skO: s.l2 === 'sk' ? 1 : 0, okO: s.l2 === 'ok' ? 1 : 0, okY: s.l2 === 'ok' ? 0 : 12, okPe: s.l2 === 'ok' ? 'auto' : 'none',
+        rows: [80, 65, 72, 58].map((w, i) => ({ w, o: pulse === 1 ? 1 : 0.5, d: i * 120 })),
+        real: [['Polvorones', '58 vendidos', '+3.710', '#145A28'], ['Pan', '20 vendidos', '+380', '#145A28'], ['Panqué', '14 vendidos', '+140', '#145A28'], ['Pérdidas', '7 unidades', '−242', '#9A2A21']].map(([n, s2, v, c], i) => ({ n, s: s2, v, c, d: 80 + i * 50 })),
+        money: '+' + fmtN(s.money),
+        replay: () => { this.setState({ hold: false }); this.runL2(); },
+        hold: () => this.setState(x => x.hold ? { hold: false, l2: 'ok', money: 4850 } : { hold: true, l2: 'sk' }), holdBg: s.hold ? '#F5C33B' : '#fff',
+      },
+      l3: {
+        idle: s.l3 === 'idle', saving: s.l3 === 'saving', done: s.l3 === 'done', err: s.l3 === 'err',
+        bg: s.l3 === 'err' ? '#C0362C' : s.l3 === 'done' ? '#CFEBD3' : '#F5C33B', fg: s.l3 === 'err' ? '#fff' : s.l3 === 'done' ? '#145A28' : '#24160D',
+        sh: s.l3 === 'saving' || s.l3 === 'done' ? '0 0 0 #24160D' : '3px 3px 0 #24160D', chk: s.l3 === 'done' ? 1 : 0.3, shake: s.shake,
+        press: () => s.l3 === 'idle' || s.l3 === 'err' ? this.save(s.l3 === 'err') : null, ok: () => this.save(true), fail: () => this.save(false),
+      },
+      l4: {
+        tiles: ['polvorones', 'panqué', 'pan'].map((name, i) => { const on = s.l4 > i; return { name, o: on ? 1 : 0, s: on ? 1 : 0.88, d: 0, iconO: on ? 0 : 1, pulse: on ? 0 : pulse }; }),
+        replay: () => this.runL4(),
+      },
+      l5: {
+        val: s.l5v, o: s.l5 === 'busy' ? 0.4 : 1, dotsO: s.l5 === 'busy' ? 1 : 0,
+        go: () => { this.setState({ l5: 'busy' }); this.later(800, () => this.setState(x => ({ l5: 'ok', l5v: x.l5v === 36 ? 38 : 36 }))); },
+      },
+      l6: {
+        pct: s.l6 / 4 * 100, icon: s.l6 >= 4 ? 'check' : 'bakery_dining', rot: s.l6 >= 4 ? 0 : s.l6 * 90,
+        title: s.l6 >= 4 ? 'Listo, mirá el ejemplo' : 'Preparando el ejemplo', sub: s.l6 >= 4 ? 'Lo borrás desde Ajustes cuando quieras' : 'Paso ' + (s.l6 + 1) + ' de 4 · ' + STEPS[s.l6].toLowerCase(),
+        steps: STEPS.map((label, i) => ({ label, o: i <= s.l6 ? 1 : 0.45, bg: i < s.l6 ? '#F5C33B' : 'transparent', chk: i < s.l6 ? 1 : 0 })),
+        replay: () => this.runL6(),
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

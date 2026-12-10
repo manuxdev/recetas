@@ -1,0 +1,55 @@
+name: recetas
+description: "Home bakery costing, batch timer and sales tracker."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.9
+
+dependencies:
+  audioplayers: ^6.1.0
+  flutter:
+    sdk: flutter
+  flutter_hooks: ^0.21.3+1
+  flutter_local_notifications: ^19.0.0
+  flutter_localizations:
+    sdk: flutter
+  get_it: ^8.3.0
+  image_picker: ^1.1.2
+  intl: any
+  material_symbols_icons: ^4.2960.0
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  record: ^6.0.0
+  shared_preferences: ^2.5.5
+  showcaseview: ^5.1.0
+  sqflite: ^2.4.2+1
+  stacked: ^3.5.0
+  stacked_services: ^1.6.0
+  timezone: ^0.10.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.15.1
+  stacked_generator: ^2.0.4
+  sqflite_common_ffi: ^2.4.0+3
+
+# path_provider_foundation 2.6 usa FFI + objective_c.framework (native assets).
+# En iOS ese framework a menudo llega con plataforma cruzada (device↔simulator)
+# tras builds mezclados o empaquetado AltStore, y audioplayers falla al copiar
+# el WAV a temp: DOBJC_initializeApi / objective_c.dylib. 2.5.1 vuelve al
+# plugin Pigeon (sin FFI). Ver CONTEXT.md «Sonido iOS».
+dependency_overrides:
+  path_provider_foundation: 2.5.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/sounds/
+  fonts:
+    - family: BricolageGrotesque
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque.ttf

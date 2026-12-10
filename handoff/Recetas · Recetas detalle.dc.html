@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap" rel="stylesheet"><style>body{margin:0;background:#EFE6CF;font-family:'Bricolage Grotesque',sans-serif;color:#24160D}a{color:#24160D;text-decoration-thickness:2px}a:hover{color:#5E4A3A}button,input{font-family:'Bricolage Grotesque',sans-serif;color:#24160D;-webkit-tap-highlight-color:transparent}.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:'liga'}</style></helmet>
+<section style="padding:44px 44px 64px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:900px">
+<div style="display:flex;align-items:center;gap:10px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:4px 8px;background:#24160D;color:#F5C33B;border-radius:6px">S41–S45</span><span style="font:800 30px/1 'Bricolage Grotesque';letter-spacing:-0.8px">Recetas y versiones</span></div>
+<div style="font-size:15px;line-height:1.5;color:#5E4A3A;text-wrap:pretty">Un producto tiene versiones; cada versión es una receta con su costo de hoy y su historia. Acá se mira, se compara y se mejora.</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+<!-- S41 -->
+<div id="s41" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S41</span><span style="font:700 14px 'Bricolage Grotesque'">Producto</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:12px">
+<div style="position:relative;height:210px;margin:0 -16px;border-bottom:2px solid #24160D;background:repeating-linear-gradient(135deg,#F6E3B4 0 14px,#F0D69A 14px 28px);display:flex;align-items:center;justify-content:center;font:500 12px ui-monospace,Menlo,monospace;color:#5E4A3A">foto · polvorones
+<div style="position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque';color:#24160D"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<button aria-label="Atrás" style="position:absolute;left:12px;top:34px;width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">arrow_back</span></button>
+<button aria-label="Editar producto" style="position:absolute;right:12px;top:34px;width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:22px">edit</span></button>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding-top:4px"><div style="font:800 30px/1 'Bricolage Grotesque';letter-spacing:-0.8px">Polvorones</div><div style="font-size:14px;color:#5E4A3A">Por unidad · duran 7 días · 22 tandas</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-variant-numeric:tabular-nums">
+<div style="background:#fff;border:2px solid #24160D;border-radius:18px;padding:8px 10px"><div style="font-size:11px;color:#5E4A3A">Vendés a</div><div style="font:800 20px 'Bricolage Grotesque'">100</div></div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:18px;padding:8px 10px"><div style="font-size:11px;color:#5E4A3A">Cuesta (v3)</div><div style="font:800 20px 'Bricolage Grotesque'">36</div></div>
+<div style="background:#CFEBD3;border:2px solid #24160D;border-radius:18px;padding:8px 10px;color:#145A28"><div style="font-size:11px">Ganás c/u</div><div style="font:800 20px 'Bricolage Grotesque'">+64</div></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px"><div style="font:700 17px 'Bricolage Grotesque'">{{ p41.head }}</div>
+<button onClick="{{ p41.toggle }}" style="height:40px;padding:0 14px;border-radius:999px;background:{{ p41.tBg }};color:{{ p41.tFg }};border:2px solid #24160D;display:flex;align-items:center;gap:6px;font:700 14px 'Bricolage Grotesque';cursor:pointer;transition:background 160ms,color 160ms"><span class="ms" style="font-size:18px;color:{{ p41.tFg }}">{{ p41.tIcon }}</span>{{ p41.tLabel }}</button></div>
+<sc-for list="{{ p41.vers }}" as="v" hint-placeholder-count="3"><button onClick="{{ v.go }}" style="text-align:left;background:{{ v.bg }};border:2px solid #24160D;border-radius:20px;padding:12px 14px 12px 12px;box-shadow:{{ v.sh }};cursor:pointer;display:flex;align-items:center;gap:10px;transition:background 160ms,box-shadow 160ms">
+<span style="display:flex;overflow:hidden;width:{{ v.cbW }}px;flex:none;transition:width 240ms cubic-bezier(.34,1.56,.64,1)"><span style="width:28px;height:28px;flex:none;box-sizing:border-box;border-radius:8px;border:2px solid #24160D;background:{{ v.cbBg }};display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:20px;color:#F5C33B;transform:scale({{ v.cbS }});transition:transform 220ms cubic-bezier(.34,1.56,.64,1)">check</span></span></span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><span style="font:800 18px 'Bricolage Grotesque'">{{ v.n }}</span><span style="font:600 15px 'Bricolage Grotesque'">{{ v.d }}</span><sc-if value="{{ v.best }}"><span style="font:800 11px 'Bricolage Grotesque';letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#24160D;color:#F5C33B">Mejor</span></sc-if></div>
+<div style="display:flex;gap:12px;font-size:14px;align-items:center;flex-wrap:wrap;font-variant-numeric:tabular-nums"><span style="display:flex;align-items:center;gap:4px"><span class="ms" style="font-size:20px">{{ v.face }}</span>{{ v.r }}/5</span><b>{{ v.c }} c/u</b><span>{{ v.b }} tandas</span></div>
+</div>
+<span class="ms" style="font-size:22px;opacity:{{ v.chevO }};transition:opacity 160ms">chevron_right</span>
+</button></sc-for>
+<div style="font-size:13px;line-height:1.4;color:#5E4A3A;padding:0 4px;max-height:{{ p41.hintH }}px;opacity:{{ p41.hintO }};overflow:hidden;transition:max-height 220ms,opacity 160ms">Elegí 2 o 3 versiones para verlas lado a lado.</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6">
+<button style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;opacity:{{ p41.btnO }};transition:transform 90ms,box-shadow 90ms,opacity 160ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">{{ p41.btnIcon }}</span>{{ p41.btn }}</button>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ctl41 }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ x.bg }};font:700 13px 'Bricolage Grotesque';cursor:pointer">{{ x.label }}</button></sc-for></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">"Comparar" hace aparecer casillas a la izquierda de cada versión; el botón de abajo cambia de "Hornear v3" a "Comparar 2". Con una sola casilla marcada no deja comparar.</div>
+</div>
+
+<!-- S42 -->
+<div id="s42" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S42</span><span style="font:700 14px 'Bricolage Grotesque'">Detalle de versión</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 6px;display:flex;align-items:center;gap:8px"><button aria-label="Atrás" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">arrow_back</span></button><div style="flex:1;display:flex;flex-direction:column"><div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px">Polvorones v3</div><div style="font-size:13px;color:#5E4A3A">Más manteca · creada el 12/10</div></div><button aria-label="Editar versión" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:22px">edit</span></button></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:12px">
+<div style="background:#F5C33B;border:2px solid #24160D;border-radius:24px;box-shadow:4px 4px 0 #24160D;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-variant-numeric:tabular-nums">
+<div style="font:700 13px 'Bricolage Grotesque'">Cuesta hoy, por unidad</div>
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 44px/1 'Bricolage Grotesque';letter-spacing:-1.5px">36</span><span style="font:800 16px 'Bricolage Grotesque'">CUP c/u</span><span style="margin-left:auto;display:flex;align-items:center;gap:2px;padding:4px 10px;border-radius:999px;background:#F8D3CE;color:#9A2A21;border:2px solid #24160D;font:800 13px 'Bricolage Grotesque'"><span class="ms" style="font-size:16px">arrow_upward</span>+2 desde octubre</span></div>
+<div style="font-size:13px;line-height:1.35">Subió por la harina (+10%) y los huevos (+12%). Vendiendo a 100 ganás <b>+64</b> c/u.</div>
+</div>
+<div style="position:relative;display:grid;grid-template-columns:1fr 1fr;height:44px;box-sizing:border-box;border:2px solid #24160D;border-radius:999px;background:#fff;padding:2px">
+<div style="position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:#24160D;transform:translateX({{ v42.tabX }});transition:transform 280ms cubic-bezier(.34,1.3,.64,1)"></div>
+<sc-for list="{{ v42.tabs }}" as="g" hint-placeholder-count="2"><button onClick="{{ g.go }}" style="position:relative;border:0;background:transparent;font:700 14px 'Bricolage Grotesque';color:{{ g.fg }};cursor:pointer;transition:color 200ms">{{ g.label }}</button></sc-for>
+</div>
+<div style="display:grid">
+<div style="grid-area:1/1;display:flex;flex-direction:column;gap:12px;opacity:{{ v42.aO }};transform:translateX({{ v42.aX }});max-height:{{ v42.aH }};overflow:hidden;pointer-events:{{ v42.aPe }};transition:opacity 220ms,transform 320ms cubic-bezier(.2,.8,.2,1)">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:700 17px 'Bricolage Grotesque'">Ingredientes</div><div style="font-size:13px;color:#5E4A3A">Rinde 100</div></div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:4px 0">
+<sc-for list="{{ v42.ings }}" as="g" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:{{ g.bt }};font-variant-numeric:tabular-nums"><div style="flex:1;font:700 16px 'Bricolage Grotesque'">{{ g.n }}</div><div style="font:600 15px 'Bricolage Grotesque'">{{ g.q }}</div><div style="width:62px;text-align:right;font-size:13px;color:#5E4A3A">{{ g.cost }}</div></div></sc-for>
+</div>
+<div style="font:700 17px 'Bricolage Grotesque'">Horno</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ v42.stages }}" as="g" hint-placeholder-count="2"><div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 14px 10px 10px;display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;flex:none;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;font:800 14px 'Bricolage Grotesque'">{{ g.i }}</span><div style="flex:1"><div style="font:700 16px 'Bricolage Grotesque'">{{ g.name }}</div><div style="font-size:13px;color:#5E4A3A">{{ g.temp }}</div></div><div style="font:800 18px 'Bricolage Grotesque'">{{ g.min }} min</div></div></sc-for>
+</div>
+</div>
+<div style="grid-area:1/1;display:flex;flex-direction:column;gap:10px;opacity:{{ v42.bO }};transform:translateX({{ v42.bX }});max-height:{{ v42.bH }};overflow:hidden;pointer-events:{{ v42.bPe }};transition:opacity 220ms,transform 320ms cubic-bezier(.2,.8,.2,1)">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font:700 17px 'Bricolage Grotesque'">12 tandas</div><div style="font-size:13px;color:#5E4A3A">promedio 4/5 · 4% rotas</div></div>
+<sc-for list="{{ v42.hist }}" as="h" hint-placeholder-count="3"><div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px"><sc-if value="{{ h.photo }}"><div style="width:44px;height:44px;flex:none;box-sizing:border-box;border-radius:12px;border:2px solid #24160D;background:repeating-linear-gradient(135deg,#F6E3B4 0 6px,#F0D69A 6px 12px)"></div></sc-if><div style="flex:1;min-width:0"><div style="font:700 15px 'Bricolage Grotesque'">{{ h.t }}</div><div style="font-size:12px;color:#5E4A3A">{{ h.date }} · {{ h.good }}</div></div><span style="display:flex;align-items:center;gap:4px;font:800 14px 'Bricolage Grotesque'"><span class="ms" style="font-size:22px">{{ h.face }}</span>{{ h.r }}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ h.chips }}" as="c" hint-placeholder-count="2"><span style="height:28px;padding:0 10px;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};border:2px solid #24160D;display:flex;align-items:center;gap:2px;font:700 12px 'Bricolage Grotesque'"><span class="ms" style="font-size:14px;color:{{ c.fg }}">{{ c.icon }}</span>{{ c.label }}</span></sc-for></div>
+<sc-if value="{{ h.note }}"><div style="font-size:14px;line-height:1.4">"{{ h.note }}"</div></sc-if>
+<sc-if value="{{ h.voice }}"><div style="display:flex;align-items:center;gap:8px;font:700 13px 'Bricolage Grotesque'"><span style="width:32px;height:32px;border-radius:999px;background:#24160D;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:20px;color:#F5C33B;font-variation-settings:'FILL' 1">play_arrow</span></span>Nota de voz · 0:09</div></sc-if>
+</div></sc-for>
+</div>
+</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6">
+<button style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">local_fire_department</span>Hornear esta</button>
+</div>
+</div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">El costo se recalcula con los precios de hoy y dice por qué cambió. "Receta" e "Historial" se deslizan de costado; el historial junta lo anotado en cada control de calidad.</div>
+</div>
+
+<!-- S43 -->
+<div id="s43" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S43</span><span style="font:700 14px 'Bricolage Grotesque'">Editor de versión</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 6px;display:flex;align-items:center;gap:8px"><button aria-label="Cerrar" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">close</span></button><div style="flex:1;display:flex;flex-direction:column"><div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px">Pan · v1</div><div style="font-size:13px;color:#5E4A3A">Pan suave · todavía sin tandas</div></div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:12px">
+<div style="font:700 17px 'Bricolage Grotesque'">Ingredientes</div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:4px 0">
+<sc-for list="{{ e43.rows }}" as="r" hint-placeholder-count="5"><div style="max-height:{{ r.h }}px;opacity:{{ r.o }};transform:translateX({{ r.x }});overflow:hidden;transition:{{ r.tr }}">
+<div style="display:flex;align-items:center;gap:8px;padding:6px 4px 6px 14px;border-top:{{ r.bt }}">
+<div style="flex:1;min-width:0;font:700 16px 'Bricolage Grotesque'">{{ r.n }}</div>
+<button onClick="{{ r.edit }}" style="height:44px;min-width:76px;padding:0 12px;border-radius:999px;background:#FFF9E8;border:2px solid #24160D;box-shadow:{{ r.ring }};display:flex;align-items:center;justify-content:center;gap:4px;font:800 16px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;cursor:pointer;transition:box-shadow 160ms">{{ r.q }}</button>
+<button onClick="{{ r.cycle }}" style="height:44px;min-width:56px;padding:0 10px;border-radius:999px;background:#fff;border:2px solid #24160D;font:700 14px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px">{{ r.u }}<span class="ms" style="font-size:16px">unfold_more</span></button>
+<button onClick="{{ r.del }}" aria-label="Quitar" style="width:44px;height:44px;flex:none;border-radius:999px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:22px">remove_circle_outline</span></button>
+</div></div></sc-for>
+</div>
+<button onClick="{{ e43.add }}" style="height:48px;border-radius:999px;border:2px dashed #24160D;background:transparent;font:700 15px 'Bricolage Grotesque';display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span class="ms" style="font-size:22px">add</span>Agregar ingrediente</button>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 10px 10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div><div style="font:700 16px 'Bricolage Grotesque'">¿Cuántos salen?</div><div style="font-size:12px;color:#5E4A3A">Rendimiento de la receta</div></div>
+<div style="display:flex;align-items:center;gap:2px;border:2px solid #24160D;border-radius:999px;padding:3px;box-shadow:3px 3px 0 #24160D;background:#fff">
+<button onClick="{{ e43.yDec }}" aria-label="Menos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">remove</span></button>
+<div style="width:48px;text-align:center;font:800 22px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;transform:scale({{ e43.yBump }});transition:transform 160ms cubic-bezier(.34,1.56,.64,1)">{{ e43.yield }}</div>
+<button onClick="{{ e43.yInc }}" aria-label="Más" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#F5C33B;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">add</span></button>
+</div>
+</div>
+<div style="font:700 17px 'Bricolage Grotesque'">Horno</div>
+<sc-for list="{{ e43.stages }}" as="g" hint-placeholder-count="1"><div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:10px">
+<span style="width:30px;height:30px;flex:none;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;font:800 14px 'Bricolage Grotesque'">{{ g.i }}</span>
+<div style="flex:1;min-width:0"><div style="font:700 16px 'Bricolage Grotesque'">{{ g.name }}</div><div style="font-size:13px;color:#5E4A3A">{{ g.temp }}</div></div>
+<div style="display:flex;align-items:center;gap:2px"><button onClick="{{ g.dec }}" aria-label="Menos minutos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:20px">remove</span></button><div style="width:46px;text-align:center;line-height:1"><div style="font:800 20px 'Bricolage Grotesque'">{{ g.min }}</div><div style="font-size:11px">min</div></div><button onClick="{{ g.inc }}" aria-label="Más minutos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:20px">add</span></button></div>
+</div></sc-for>
+<button style="height:48px;border-radius:999px;border:2px dashed #24160D;background:transparent;font:700 15px 'Bricolage Grotesque';display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span class="ms" style="font-size:22px">add</span>Agregar etapa</button>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;font-variant-numeric:tabular-nums"><div><div style="font:700 13px 'Bricolage Grotesque';color:#5E4A3A">Te va a costar</div><div style="font:800 28px/1.1 'Bricolage Grotesque';letter-spacing:-0.6px">{{ e43.unit }} <span style="font-size:14px">CUP c/u</span></div></div><div style="text-align:right;font-size:13px">{{ e43.total }} la tanda<br>a precios de hoy</div></div>
+<button style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">check</span>Guardar receta</button>
+</div>
+<div onClick="{{ k43.close }}" style="position:absolute;inset:0;background:rgba(36,22,13,.45);opacity:{{ k43.scrimO }};pointer-events:{{ k43.scrimPe }};transition:opacity 260ms"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #24160D;border-radius:28px 28px 0 0;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px;transform:translateY({{ k43.y }});transition:{{ k43.tr }}">
+<div style="width:40px;height:4px;border-radius:999px;background:#D9B98C;align-self:center"></div>
+<div style="padding:0 6px;display:flex;flex-direction:column;gap:2px"><div style="font:700 15px 'Bricolage Grotesque'">{{ k43.title }}</div><div style="display:flex;align-items:baseline;gap:6px"><span style="font:800 36px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ k43.val }}</span><span style="width:3px;height:30px;background:#24160D;align-self:center;opacity:{{ caretO }}"></span><span style="font:800 15px 'Bricolage Grotesque'">{{ k43.unit }}</span></div><div style="font-size:13px;color:#5E4A3A;font-variant-numeric:tabular-nums">{{ k43.sub }}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><sc-for list="{{ k43.keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.go }}" aria-label="{{ k.aria }}" style="height:54px;border-radius:16px;background:{{ k.bg }};border:2px solid #24160D;font:800 24px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 80ms,background 80ms" style-active="transform:scale(.94);background:#F5C33B"><sc-if value="{{ k.isIcon }}"><span class="ms" style="font-size:26px">backspace</span></sc-if><sc-if value="{{ k.isText }}">{{ k.label }}</sc-if></button></sc-for></div>
+<button onClick="{{ k43.close }}" style="height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 16px 'Bricolage Grotesque';cursor:pointer">Listo</button>
+</div>
+<div style="position:absolute;left:12px;right:12px;bottom:150px;height:52px;border-radius:999px;background:#24160D;color:#FFF4D6;display:flex;align-items:center;padding:0 6px 0 18px;overflow:hidden;transform:translateY({{ sn43.y }});opacity:{{ sn43.o }};transition:{{ sn43.tr }}">
+<span style="flex:1;font-size:15px">{{ sn43.text }}</span><button onClick="{{ sn43.undo }}" style="height:44px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#F5C33B;font:800 15px 'Bricolage Grotesque';cursor:pointer">Deshacer</button>
+<div style="position:absolute;left:0;bottom:0;height:3px;width:100%;background:#F5C33B;transform-origin:0 50%;transform:scaleX({{ sn43.p }});transition:{{ sn43.ptr }}"></div>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ctl43 }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ x.bg }};font:700 13px 'Bricolage Grotesque';cursor:pointer">{{ x.label }}</button></sc-for></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Cantidad y unidad de receta separadas: tocá la unidad para pasar entre taza, cda, g, lb… El teclado acepta coma. Quitar un ingrediente cierra la fila y deja deshacer. Abajo, el costo por unidad en vivo. Si la versión ya tiene tandas, guardar crea una versión nueva (S26).</div>
+</div>
+
+<!-- S44 -->
+<div id="s44" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S44</span><span style="font:700 14px 'Bricolage Grotesque'">Comparar versiones</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 6px;display:flex;align-items:center;gap:8px"><button aria-label="Atrás" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">arrow_back</span></button><div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px">Comparar polvorones</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:12px">
+<div style="display:flex;gap:8px">
+<sc-for list="{{ c44.picks }}" as="p" hint-placeholder-count="3"><button onClick="{{ p.go }}" style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:999px;background:{{ p.bg }};color:{{ p.fg }};border:2px solid #24160D;font:800 15px 'Bricolage Grotesque';cursor:pointer;transition:background 160ms,color 160ms,transform 90ms" style-active="transform:scale(.95)"><span style="display:flex;overflow:hidden;width:{{ p.cw }}px;transition:width 220ms cubic-bezier(.34,1.56,.64,1)"><span class="ms" style="font-size:18px;color:{{ p.fg }}">check</span></span>{{ p.n }}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:{{ c44.cols }};gap:6px;align-items:stretch">
+<div></div>
+<sc-for list="{{ c44.heads }}" as="h" hint-placeholder-count="2"><div style="background:{{ h.bg }};color:{{ h.fg }};border:2px solid #24160D;border-radius:16px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:2px"><div style="font:800 18px 'Bricolage Grotesque';color:{{ h.fg }}">{{ h.n }}</div><div style="font-size:11px;line-height:1.2;color:{{ h.fg }}">{{ h.d }}</div></div></sc-for>
+</div>
+<sc-for list="{{ c44.rows }}" as="r" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:{{ c44.cols }};gap:6px;align-items:stretch">
+<div style="display:flex;flex-direction:column;justify-content:center;padding-right:2px"><div style="font:700 13px/1.2 'Bricolage Grotesque'">{{ r.label }}</div><div style="font-size:11px;color:#5E4A3A">{{ r.hint }}</div></div>
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="2"><div style="position:relative;background:{{ c.bg }};border:2px solid #24160D;border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;box-sizing:border-box;transition:background 200ms"><span style="font:800 {{ c.fs }}px/1.15 'Bricolage Grotesque';font-variant-numeric:tabular-nums">{{ c.v }}</span><sc-if value="{{ c.win }}"><span style="position:absolute;top:-8px;right:-6px;width:22px;height:22px;box-sizing:border-box;border-radius:999px;background:#24160D;border:2px solid #24160D;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:14px;color:#F5C33B">check</span></span></sc-if></div></sc-for>
+</div></sc-for>
+<div style="background:#24160D;color:#FFF4D6;border-radius:20px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start"><span class="ms" style="font-size:24px;color:#F5C33B">emoji_events</span><div style="font-size:15px;line-height:1.4">{{ c44.verdict }}</div></div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6">
+<button style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">local_fire_department</span>Hornear {{ c44.winner }}</button>
+</div>
+</div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Columnas iguales para 2 o 3 versiones; la mejor de cada fila se pinta mantequilla con un sello ✓. El resumen dice quién gana y en qué, en palabras. Siempre quedan al menos 2 elegidas.</div>
+</div>
+
+<!-- S45 -->
+<div id="s45" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S45</span><span style="font:700 14px 'Bricolage Grotesque'">Producto nuevo</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 6px;display:flex;align-items:center;gap:8px"><button aria-label="Cerrar" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">close</span></button><div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px">Producto nuevo</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:14px">
+<div style="display:flex;gap:12px;align-items:stretch">
+<button onClick="{{ n45.togglePhoto }}" style="position:relative;width:116px;height:116px;flex:none;padding:0;border-radius:20px;border:2px {{ n45.phBorder }} #24160D;background:{{ n45.phBg }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 13px 'Bricolage Grotesque';overflow:hidden;transition:background 200ms"><span class="ms" style="font-size:30px;opacity:{{ n45.phIconO }}">add_a_photo</span><span style="opacity:{{ n45.phIconO }}">Foto</span><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 10px ui-monospace,Menlo,monospace;color:#5E4A3A;opacity:{{ n45.phO }};transform:scale({{ n45.phS }});transition:opacity 220ms,transform 360ms cubic-bezier(.34,1.56,.64,1)">foto</span></button>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center">
+<div style="font:700 13px 'Bricolage Grotesque';color:#5E4A3A">Así se va a ver</div>
+<div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px;overflow-wrap:anywhere">{{ n45.previewName }}</div>
+<div style="font-size:13px;font-variant-numeric:tabular-nums">{{ n45.previewMeta }}</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font:700 17px 'Bricolage Grotesque'">Nombre</div>
+<input value="{{ n45.name }}" onChange="{{ n45.onName }}" placeholder="Ej: Galletas de coco" style="height:52px;box-sizing:border-box;background:#fff;border:2px solid #24160D;border-radius:16px;padding:0 16px;font:700 18px 'Bricolage Grotesque';outline:none" style-focus="box-shadow:0 0 0 4px #F5C33B"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">¿Cómo lo vendés?</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ n45.units }}" as="u" hint-placeholder-count="4"><button onClick="{{ u.go }}" style="height:44px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:{{ u.bg }};color:{{ u.fg }};border:2px solid #24160D;font:700 15px 'Bricolage Grotesque';cursor:pointer;transition:background 160ms,color 160ms,transform 90ms" style-active="transform:scale(.95)"><span class="ms" style="font-size:18px;color:{{ u.fg }}">{{ u.icon }}</span>{{ u.label }}</button></sc-for>
+</div></div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 10px 10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div><div style="font:700 16px 'Bricolage Grotesque'">¿Cuántos días dura?</div><div style="font-size:12px;color:#5E4A3A">Te avisamos antes de que se ponga viejo</div></div>
+<div style="display:flex;align-items:center;gap:2px;border:2px solid #24160D;border-radius:999px;padding:3px;box-shadow:3px 3px 0 #24160D;background:#fff">
+<button onClick="{{ n45.dDec }}" aria-label="Menos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">remove</span></button>
+<div style="width:40px;text-align:center;font:800 22px 'Bricolage Grotesque';transform:scale({{ n45.dBump }});transition:transform 160ms cubic-bezier(.34,1.56,.64,1)">{{ n45.days }}</div>
+<button onClick="{{ n45.dInc }}" aria-label="Más" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#F5C33B;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">add</span></button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font:700 17px 'Bricolage Grotesque'">Precio normal</div>
+<button onClick="{{ n45.openKp }}" style="text-align:left;background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 16px;box-shadow:{{ n45.ring }};cursor:pointer;display:flex;align-items:baseline;gap:8px;transition:box-shadow 160ms"><span style="font:800 32px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ n45.price }}</span><span style="font:800 15px 'Bricolage Grotesque'">CUP por {{ n45.unitWord }}</span><span class="ms" style="font-size:20px;margin-left:auto;align-self:center">edit</span></button>
+<div style="font-size:13px;color:#5E4A3A;padding:0 4px">Cada lugar puede tener su propio precio.</div>
+</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6">
+<button style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;opacity:{{ n45.btnO }};transition:transform 90ms,box-shadow 90ms,opacity 160ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D">Seguir con la receta<span class="ms" style="font-size:22px">arrow_forward</span></button>
+</div>
+<div onClick="{{ k45.close }}" style="position:absolute;inset:0;background:rgba(36,22,13,.45);opacity:{{ k45.scrimO }};pointer-events:{{ k45.scrimPe }};transition:opacity 260ms"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #24160D;border-radius:28px 28px 0 0;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px;transform:translateY({{ k45.y }});transition:{{ k45.tr }}">
+<div style="width:40px;height:4px;border-radius:999px;background:#D9B98C;align-self:center"></div>
+<div style="padding:0 6px;display:flex;flex-direction:column;gap:2px"><div style="font:700 15px 'Bricolage Grotesque'">{{ k45.title }}</div><div style="display:flex;align-items:baseline;gap:6px"><span style="font:800 36px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ k45.val }}</span><span style="width:3px;height:30px;background:#24160D;align-self:center;opacity:{{ caretO }}"></span><span style="font:800 15px 'Bricolage Grotesque'">{{ k45.unit }}</span></div><div style="font-size:13px;color:#5E4A3A">{{ k45.sub }}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><sc-for list="{{ k45.keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.go }}" aria-label="{{ k.aria }}" style="height:54px;border-radius:16px;background:{{ k.bg }};border:2px solid #24160D;font:800 24px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 80ms,background 80ms" style-active="transform:scale(.94);background:#F5C33B"><sc-if value="{{ k.isIcon }}"><span class="ms" style="font-size:26px">backspace</span></sc-if><sc-if value="{{ k.isText }}">{{ k.label }}</sc-if></button></sc-for></div>
+<button onClick="{{ k45.close }}" style="height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 16px 'Bricolage Grotesque';cursor:pointer">Listo</button>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ctl45 }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ x.bg }};font:700 13px 'Bricolage Grotesque';cursor:pointer">{{ x.label }}</button></sc-for></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Arriba, la tarjeta se arma mientras escribís. La unidad elegida cambia todos los textos ("por rebanada"). Solo el nombre es obligatorio; al seguir se abre el editor de la primera versión (S43).</div>
+</div>
+
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const fmtN = n => Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const dec = n => String(+(+n).toFixed(2)).replace('.', ',');
+const ON = '#F5C33B', OFF = '#fff', SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+const FACES = ['sentiment_very_dissatisfied', 'sentiment_dissatisfied', 'sentiment_neutral', 'sentiment_satisfied', 'sentiment_very_satisfied'];
+const VERS = [
+  { n: 'v3', d: 'Más manteca', r: 4.2, c: 36, b: 12, def: 4, sell: 3.1, note: 'Faltó azúcar', best: true },
+  { n: 'v2', d: 'Menos harina', r: 3.8, c: 39, b: 6, def: 7, sell: 3.8, note: 'Se rompen' },
+  { n: 'v1', d: 'De la abuela', r: 3.1, c: 41, b: 4, def: 12, sell: 5.0, note: 'Muy secos' },
+];
+const ING42 = [['Harina', '2 lb', 1100], ['Manteca', '0,5 L', 1400], ['Azúcar', '1,25 lb', 600], ['Huevos', '4 u', 360], ['Vainilla', '0,25 botella', 150]];
+const UNITS = ['taza', 'cda', 'g', 'lb', 'u', 'L'];
+const PRICE = { taza: 160, cda: 12, g: 1.2, lb: 550, u: 90, L: 2800 };
+const ROWS43 = [{ n: 'Harina', q: '6', u: 'taza' }, { n: 'Levadura', q: '2', u: 'cda' }, { n: 'Azúcar', q: '3', u: 'cda' }, { n: 'Aceite', q: '0,25', u: 'L' }, { n: 'Sal', q: '1', u: 'cda' }];
+const KEYS_D = ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', 'del'];
+const KEYS_I = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', 'del'];
+const num = s => +String(s).replace(',', '.') || 0;
+
+class Component extends DCLogic {
+  state = {
+    caret: true, bump: {},
+    cmp41: false, sel41: [0, 1], ctl41: 0,
+    tab42: 0,
+    rows: ROWS43.map((r, i) => ({ ...r, id: i, on: true })), kp43: null, kv43: '', yield: 20, stages: [{ name: 'Hornear', temp: '180° · bandeja del medio', min: 25 }], sn43: { on: false, run: false, text: '' }, lastDel: null, nextId: 5, ctl43: 0,
+    pick44: [0, 1],
+    name: 'Galletas de coco', unit: 'unidad', days: 5, price: '40', photo: false, kp45: false, ctl45: 0,
+  };
+  timers = {};
+  componentDidMount() { this.iv = setInterval(() => this.setState(s => ({ caret: !s.caret })), 530); }
+  componentWillUnmount() { clearInterval(this.iv); Object.values(this.timers).forEach(clearTimeout); }
+  bumpIt(k) { this.setState(s => ({ bump: { ...s.bump, [k]: 1.25 } })); setTimeout(() => this.setState(s => ({ bump: { ...s.bump, [k]: 1 } })), 130); }
+  snack(k, text) { clearTimeout(this.timers[k]); this.setState({ [k]: { on: true, run: false, text } }); setTimeout(() => this.setState(s => ({ [k]: { ...s[k], run: true } })), 40); this.timers[k] = setTimeout(() => this.setState(s => ({ [k]: { ...s[k], on: false } })), 5040); }
+  snackVals(k, undo) { const s = this.state[k]; return { y: s.on ? '0' : '60px', o: s.on ? 1 : 0, tr: s.on ? `transform 320ms ${SPRING}, opacity 160ms` : 'transform 200ms ease-in, opacity 200ms', p: s.run ? 0 : 1, ptr: s.run ? 'transform 5000ms linear' : 'none', text: s.text, undo: () => { clearTimeout(this.timers[k]); this.setState(x => ({ [k]: { ...x[k], on: false } })); undo && undo(); } }; }
+  kp(open, close, title, val, unit, sub, keys, go) {
+    return { scrimO: open ? 1 : 0, scrimPe: open ? 'auto' : 'none', y: open ? '0' : '105%', tr: open ? 'transform 360ms cubic-bezier(.2,1.1,.3,1)' : 'transform 220ms cubic-bezier(.5,0,.9,.4)',
+      close, title, val, unit, sub, keys: keys.map(k => ({ label: k, aria: k === 'del' ? 'Borrar' : k, isIcon: k === 'del', isText: k !== 'del', bg: ['del', '00', ','].includes(k) ? '#FFF4D6' : '#fff', go: () => go(k) })) };
+  }
+  typedDec(cur, k) { if (k === 'del') return cur.slice(0, -1); if (cur.length >= 6) return cur; if (k === ',') return cur.includes(',') ? cur : (cur === '' ? '0,' : cur + ','); return cur === '0' ? k : cur + k; }
+  typedInt(cur, k) { if (k === 'del') return cur.slice(0, -1); if (cur.length >= 6) return cur; return (cur === '' || cur === '0') ? (k === '00' ? '' : k) : cur + k; }
+  renderVals() {
+    const s = this.state;
+    // S41
+    const cmp = s.cmp41, nSel = s.sel41.length;
+    const p41 = {
+      head: cmp ? 'Elegí cuáles' : 'Versiones', toggle: () => this.setState(x => ({ cmp41: !x.cmp41, ctl41: x.cmp41 ? 0 : 1 })),
+      tBg: cmp ? '#24160D' : '#fff', tFg: cmp ? '#F5C33B' : '#24160D', tIcon: cmp ? 'close' : 'compare_arrows', tLabel: cmp ? 'Cancelar' : 'Comparar',
+      vers: VERS.map((v, i) => { const on = s.sel41.includes(i); return { n: v.n, d: v.d, best: !!v.best, face: FACES[Math.round(v.r) - 1], r: dec(v.r), c: v.c, b: v.b,
+        cbW: cmp ? 38 : 0, cbBg: on ? '#24160D' : '#fff', cbS: on ? 1 : 0, chevO: cmp ? 0 : 1,
+        bg: cmp && on ? '#F5C33B' : v.best && !cmp ? '#F5C33B' : '#fff', sh: (cmp && on) || (!cmp && v.best) ? '3px 3px 0 #24160D' : 'none',
+        go: () => cmp && this.setState(x => ({ sel41: x.sel41.includes(i) ? x.sel41.filter(y => y !== i) : x.sel41.length < 3 ? x.sel41.concat(i) : x.sel41 })) }; }),
+      hintH: cmp ? 40 : 0, hintO: cmp ? 1 : 0,
+      btn: cmp ? (nSel >= 2 ? 'Comparar ' + nSel : 'Elegí al menos 2') : 'Hornear v3', btnIcon: cmp ? 'compare_arrows' : 'local_fire_department', btnO: cmp && nSel < 2 ? 0.45 : 1,
+    };
+    const ctl41 = [['Normal', false], ['Comparando', true]].map(([label, v], i) => ({ label, bg: s.cmp41 === v ? ON : OFF, go: () => this.setState({ cmp41: v }) }));
+    // S42
+    const t = s.tab42;
+    const v42 = {
+      tabX: t ? '100%' : '0%', tabs: ['Receta', 'Historial'].map((label, i) => ({ label, fg: i === t ? '#F5C33B' : '#24160D', go: () => this.setState({ tab42: i }) })),
+      aO: t ? 0 : 1, aX: t ? '-24px' : '0', aH: t ? '0px' : '2000px', aPe: t ? 'none' : 'auto',
+      bO: t ? 1 : 0, bX: t ? '0' : '24px', bH: t ? '2000px' : '0px', bPe: t ? 'auto' : 'none',
+      ings: ING42.map(([n, q, c], i) => ({ n, q, cost: fmtN(c), bt: i ? '2px solid #F0E2BF' : '0' })),
+      stages: [{ i: 1, name: 'Hornear', temp: '180° · bandeja del medio', min: 12 }, { i: 2, name: 'Dorar', temp: '200° · arriba', min: 3 }],
+      hist: [
+        { t: 'Tanda 13', date: 'Hoy', good: '96 buenas', r: 4, photo: true, voice: true, note: 'Un poco más de azúcar: 1,5 lb', chips: [['check', 'Sabor', 1], ['add', 'Faltó azúcar', 0]] },
+        { t: 'Tanda 12', date: '2/12', good: '96 buenas', r: 4, photo: true, voice: false, note: '', chips: [['check', 'Sabor', 1], ['check', 'Dorado', 1]] },
+        { t: 'Tanda 11', date: '25/11', good: '23 de 25', r: 3, photo: false, voice: false, note: 'Bajar la bandeja, se quemaron abajo', chips: [['add', 'Faltó horno', 0]] },
+      ].map(h => ({ ...h, face: FACES[h.r - 1], note: h.note || null, chips: h.chips.map(([icon, label, g]) => ({ icon, label, bg: g ? '#24160D' : '#F2A7B5', fg: g ? '#F5C33B' : '#24160D' })) })),
+    };
+    // S43
+    const live = s.rows.filter(r => r.on);
+    const total43 = live.reduce((a, r) => a + num(r.q) * PRICE[r.u], 0);
+    const kRow = s.kp43 != null ? s.rows.find(r => r.id === s.kp43) : null;
+    const setRow = (id, patch) => this.setState(x => ({ rows: x.rows.map(r => r.id === id ? { ...r, ...patch } : r) }));
+    let liveIdx = 0;
+    const e43 = {
+      rows: s.rows.map(r => { const first = r.on && liveIdx++ === 0; return { n: r.n, q: r.q || '0', u: r.u, bt: first ? '0' : '2px solid #F0E2BF',
+        h: r.on ? 64 : 0, o: r.on ? 1 : 0, x: r.on ? '0' : '-40px', tr: r.on ? `max-height 260ms ease, opacity 200ms, transform 320ms ${SPRING}` : 'transform 200ms cubic-bezier(.5,0,.9,.4), opacity 180ms, max-height 240ms ease 140ms',
+        ring: s.kp43 === r.id ? '0 0 0 4px #F5C33B' : 'none',
+        edit: () => this.setState({ kp43: r.id, kv43: r.q }),
+        cycle: () => setRow(r.id, { u: UNITS[(UNITS.indexOf(r.u) + 1) % UNITS.length] }),
+        del: () => { setRow(r.id, { on: false }); this.setState({ lastDel: r.id }); this.snack('sn43', r.n + ' quitado'); } }; }),
+      add: () => this.setState(x => { const names = ['Leche', 'Mantequilla', 'Huevos', 'Canela']; const n = names[(x.nextId - 5) % names.length]; return { rows: x.rows.concat({ n, q: '1', u: 'taza', id: x.nextId, on: false }), nextId: x.nextId + 1 }; }, () => setTimeout(() => setRow(this.state.nextId - 1, { on: true }), 30)),
+      yield: s.yield, yBump: s.bump.y || 1,
+      yDec: () => { if (s.yield > 1) { this.setState({ yield: s.yield - 1 }); this.bumpIt('y'); } }, yInc: () => { this.setState({ yield: s.yield + 1 }); this.bumpIt('y'); },
+      stages: s.stages.map((g, i) => ({ ...g, i: i + 1, dec: () => this.setState(x => ({ stages: x.stages.map((y, j) => j === i ? { ...y, min: Math.max(1, y.min - 1) } : y) })), inc: () => this.setState(x => ({ stages: x.stages.map((y, j) => j === i ? { ...y, min: y.min + 1 } : y) })) })),
+      unit: fmtN(total43 / s.yield), total: fmtN(total43),
+    };
+    const k43 = this.kp(s.kp43 != null, () => this.setState({ kp43: null }), kRow ? '¿Cuánto de ' + kRow.n.toLowerCase() + '?' : '', s.kv43 || '0', kRow ? kRow.u : '',
+      kRow ? '≈ ' + fmtN(num(s.kv43) * PRICE[kRow.u]) + ' CUP a precio de hoy' : '', KEYS_D, k => this.setState(x => { const kv = this.typedDec(x.kv43, k); return { kv43: kv, rows: x.rows.map(r => r.id === x.kp43 ? { ...r, q: kv } : r) }; }));
+    const ctl43 = [['Normal', () => this.setState({ kp43: null })], ['Teclado abierto', () => this.setState({ kp43: 0, kv43: s.rows[0].q })]].map(([label, go], i) => ({ label, bg: (s.kp43 != null) === (i === 1) ? ON : OFF, go }));
+    // S44
+    const P = s.pick44.slice().sort((a, b) => a - b), V = P.map(i => VERS[i]);
+    const best = (f, low) => { const vals = V.map(f); const b = low ? Math.min(...vals) : Math.max(...vals); return vals.map(x => x === b); };
+    const metrics = [
+      ['Cuesta', 'por unidad', v => v.c, true, v => v.c + ' c/u', 16],
+      ['Gusta', 'promedio', v => v.r, false, v => dec(v.r) + '/5', 16],
+      ['Rotas', 'de cada 100', v => v.def, true, v => v.def + '%', 16],
+      ['Se vende en', 'días', v => v.sell, true, v => dec(v.sell) + ' d', 16],
+      ['Notas', '', null, null, v => v.note, 12],
+    ];
+    const wins = V.map(() => 0);
+    const rows = metrics.map(([label, hint, f, low, show, fs]) => { const w = f ? best(f, low) : V.map(() => false); w.forEach((x, i) => { if (x) wins[i]++; });
+      return { label, hint, cells: V.map((v, i) => ({ v: show(v), win: w[i], bg: w[i] ? '#F5C33B' : '#fff', fs })) }; });
+    const wi = wins.indexOf(Math.max(...wins)), W = V[wi];
+    const c44 = {
+      picks: VERS.map((v, i) => { const on = s.pick44.includes(i); return { n: v.n, bg: on ? '#24160D' : '#fff', fg: on ? '#F5C33B' : '#24160D', cw: on ? 20 : 0,
+        go: () => this.setState(x => x.pick44.includes(i) ? (x.pick44.length > 2 ? { pick44: x.pick44.filter(y => y !== i) } : null) : { pick44: x.pick44.concat(i) }) }; }),
+      cols: '76px repeat(' + V.length + ', minmax(0,1fr))',
+      heads: V.map((v, i) => ({ n: v.n, d: v.d, bg: i === wi ? '#24160D' : '#fff', fg: i === wi ? '#F5C33B' : '#24160D' })),
+      rows, winner: W.n,
+      verdict: W.n + ' gana en ' + wins[wi] + ' de 4: más barata, gusta más, se rompe menos y se vende más rápido.' + (W.note ? ' Ojo: "' + W.note.toLowerCase() + '".' : ''),
+    };
+    // S45
+    const UN = [['unidad', 'cookie', 'unidad'], ['rebanada', 'cake', 'rebanada'], ['pan', 'bakery_dining', 'pan'], ['paquete', 'inventory_2', 'paquete']];
+    const uw = s.unit, priceN = +s.price || 0;
+    const n45 = {
+      name: s.name, onName: e => this.setState({ name: e.target.value }),
+      previewName: s.name.trim() || 'Sin nombre', previewMeta: (priceN ? fmtN(priceN) + ' CUP por ' + uw : 'Sin precio') + ' · dura ' + s.days + (s.days === 1 ? ' día' : ' días'),
+      units: UN.map(([v, icon, label]) => ({ label, icon, bg: v === uw ? '#24160D' : '#fff', fg: v === uw ? '#F5C33B' : '#24160D', go: () => this.setState({ unit: v }) })),
+      days: s.days, dBump: s.bump.d || 1,
+      dDec: () => { if (s.days > 1) { this.setState({ days: s.days - 1 }); this.bumpIt('d'); } }, dInc: () => { this.setState({ days: s.days + 1 }); this.bumpIt('d'); },
+      price: fmtN(priceN), unitWord: uw, openKp: () => this.setState({ kp45: true }), ring: s.kp45 ? '0 0 0 4px #F5C33B' : '3px 3px 0 #24160D',
+      togglePhoto: () => this.setState(x => ({ photo: !x.photo })),
+      phBorder: s.photo ? 'solid' : 'dashed', phBg: s.photo ? 'repeating-linear-gradient(135deg,#F6E3B4 0 10px,#F0D69A 10px 20px)' : '#fff',
+      phIconO: s.photo ? 0 : 1, phO: s.photo ? 1 : 0, phS: s.photo ? 1 : 0.85,
+      btnO: s.name.trim() ? 1 : 0.45,
+    };
+    const k45 = this.kp(s.kp45, () => this.setState({ kp45: false }), '¿A cuánto vendés cada ' + uw + '?', fmtN(priceN), 'CUP', 'Lo usamos para Vender y para calcular ganancia', KEYS_I, k => this.setState(x => ({ price: this.typedInt(x.price, k) })));
+    const ctl45 = [['Normal', () => this.setState({ kp45: false })], ['Teclado abierto', () => this.setState({ kp45: true })]].map(([label, go], i) => ({ label, bg: s.kp45 === (i === 1) ? ON : OFF, go }));
+    return { caretO: s.caret ? 1 : 0, p41, ctl41, v42, e43, k43, sn43: this.snackVals('sn43', () => this.state.lastDel != null && setRow(this.state.lastDel, { on: true })), ctl43, c44, n45, k45, ctl45 };
+  }
+}
+</script>
+</body>
+</html>

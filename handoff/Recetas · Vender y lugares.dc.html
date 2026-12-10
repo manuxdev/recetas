@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap" rel="stylesheet"><style>body{margin:0;background:#EFE6CF;font-family:'Bricolage Grotesque',sans-serif;color:#24160D}a{color:#24160D;text-decoration-thickness:2px}a:hover{color:#5E4A3A}button{font-family:'Bricolage Grotesque',sans-serif;color:#24160D;-webkit-tap-highlight-color:transparent}.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:'liga'}</style></helmet>
+<section style="padding:44px 44px 64px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:900px">
+<div style="display:flex;align-items:center;gap:10px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:4px 8px;background:#24160D;color:#F5C33B;border-radius:6px">S31 · S63 · S64 · S53</span><span style="font:800 30px/1 'Bricolage Grotesque';letter-spacing:-0.8px">Vender, llevar, cuadrar y comprar</span></div>
+<div style="font-size:15px;line-height:1.5;color:#5E4A3A;text-wrap:pretty">Las cuatro anotaciones de todos los días. Cada una cabe en una pantalla y se guarda con un solo botón; todo trae valores sugeridos. Los botones debajo de cada teléfono cambian de estado.</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+<!-- S31 -->
+<div id="s31" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S31</span><span style="font:700 14px 'Bricolage Grotesque'">Vender</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 6px;display:flex;align-items:center;gap:8px"><button aria-label="Cerrar" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">close</span></button><div style="flex:1;display:flex;flex-direction:column"><div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px">Vender</div><div style="font-size:13px;color:#5E4A3A">En casa · hoy 10:20</div></div><button style="height:44px;padding:0 12px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;gap:4px;font:700 13px 'Bricolage Grotesque';cursor:pointer"><span class="ms" style="font-size:18px">shopping_bag</span>Varios</button></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:14px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ v.prods }}" as="p" hint-placeholder-count="3"><button onClick="{{ p.go }}" style="min-height:60px;padding:6px 4px;border-radius:20px;background:{{ p.bg }};color:{{ p.fg }};border:2px solid #24160D;box-shadow:{{ p.sh }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transform:{{ p.t }};transition:background 160ms,color 160ms,transform 220ms cubic-bezier(.34,1.56,.64,1),box-shadow 220ms"><span style="font:800 15px 'Bricolage Grotesque';color:{{ p.fg }}">{{ p.name }}</span><span style="font-size:12px;color:{{ p.fg }}">{{ p.avail }} en casa</span></button></sc-for>
+</div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:12px 12px 12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div style="font:700 17px 'Bricolage Grotesque'">¿Cuántos?</div>
+<div style="display:flex;align-items:center;gap:2px;border:2px solid #24160D;border-radius:999px;padding:3px;box-shadow:3px 3px 0 #24160D;background:#fff">
+<button onClick="{{ v.dec }}" aria-label="Menos" style="width:48px;height:48px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:24px">remove</span></button>
+<div style="width:60px;text-align:center;font:800 28px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;color:{{ v.nColor }};transform:scale({{ v.bump }});transition:transform 160ms cubic-bezier(.34,1.56,.64,1),color 160ms">{{ v.n }}</div>
+<button onClick="{{ v.inc }}" aria-label="Más" style="width:48px;height:48px;border:2px solid #24160D;border-radius:999px;background:#F5C33B;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:24px">add</span></button>
+</div>
+</div>
+<div style="max-height:{{ v.overH }}px;opacity:{{ v.overO }};overflow:hidden;transition:max-height 280ms ease,opacity 200ms">
+<div style="background:#F2A7B5;border:2px solid #24160D;border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:10px;align-items:flex-start"><span class="ms" style="font-size:24px">warning</span><div style="font-size:15px;line-height:1.4"><b>Solo tenés {{ v.avail }} en casa.</b> ¿Hiciste una tanda sin anotar o vendiste de un lugar?</div></div>
+<div style="display:flex;gap:8px"><button onClick="{{ v.fixOver }}" style="flex:1;height:44px;border-radius:999px;background:#fff;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 14px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D">Bajar a {{ v.avail }}</button><button style="flex:1;height:44px;border-radius:999px;background:transparent;border:2px solid #24160D;font:700 14px 'Bricolage Grotesque';cursor:pointer">Vender igual</button></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding:0 4px"><span class="ms" style="font-size:22px">inventory</span><div style="flex:1;font-size:14px;line-height:1.35">Sale de <b>{{ v.split }}</b></div><button style="height:44px;padding:0 6px;border:0;background:transparent;font:800 14px 'Bricolage Grotesque';text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer">Cambiar</button></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;justify-content:space-between"><div style="font:700 17px 'Bricolage Grotesque'">Precio</div>
+<div style="position:relative;display:grid;grid-template-columns:1fr 1fr;width:180px;height:40px;box-sizing:border-box;border:2px solid #24160D;border-radius:999px;background:#fff;padding:2px">
+<div style="position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:#24160D;transform:translateX({{ v.segX }});transition:transform 280ms cubic-bezier(.34,1.3,.64,1)"></div>
+<sc-for list="{{ v.modes }}" as="g" hint-placeholder-count="2"><button onClick="{{ g.go }}" style="position:relative;border:0;background:transparent;font:700 13px 'Bricolage Grotesque';color:{{ g.fg }};cursor:pointer;transition:color 200ms">{{ g.label }}</button></sc-for>
+</div></div>
+<button onClick="{{ v.openField }}" style="text-align:left;background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 16px;box-shadow:{{ v.ring }};cursor:pointer;display:flex;align-items:baseline;gap:8px;transition:box-shadow 160ms"><span style="font:800 34px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ v.fieldVal }}</span><span style="font:800 15px 'Bricolage Grotesque'">{{ v.fieldUnit }}</span><span class="ms" style="font-size:20px;margin-left:auto;align-self:center">edit</span></button>
+<div style="font-size:14px;color:#5E4A3A;font-variant-numeric:tabular-nums;padding:0 4px">{{ v.math }}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">¿Cómo te pagó?</div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ v.pays }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.go }}" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};border:2px solid #24160D;font:700 15px 'Bricolage Grotesque';cursor:pointer;transition:background 160ms,color 160ms,transform 90ms" style-active="transform:scale(.95)"><span class="ms" style="font-size:20px;color:{{ c.fg }}">{{ c.icon }}</span>{{ c.label }}</button></sc-for>
+</div></div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font:700 13px 'Bricolage Grotesque';color:#5E4A3A">Te entra</div><div style="font:800 28px/1.1 'Bricolage Grotesque';letter-spacing:-0.6px;font-variant-numeric:tabular-nums">{{ v.amount }} <span style="font-size:14px">CUP</span></div></div><div style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;border:2px solid #24160D;background:{{ v.profBg }};color:{{ v.profFg }};font:800 14px 'Bricolage Grotesque';font-variant-numeric:tabular-nums"><span class="ms" style="font-size:18px;transform:rotate({{ v.profRot }}deg)">arrow_upward</span>ganás {{ v.profit }}</div></div>
+<button onClick="{{ v.save }}" style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">sell</span>Guardar venta</button>
+</div>
+<div onClick="{{ k31.close }}" style="position:absolute;inset:0;background:rgba(36,22,13,.45);opacity:{{ k31.scrimO }};pointer-events:{{ k31.scrimPe }};transition:opacity 260ms"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #24160D;border-radius:28px 28px 0 0;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px;transform:translateY({{ k31.y }});transition:{{ k31.tr }}">
+<div style="width:40px;height:4px;border-radius:999px;background:#D9B98C;align-self:center"></div>
+<div style="padding:0 6px;display:flex;flex-direction:column;gap:2px"><div style="font:700 15px 'Bricolage Grotesque'">{{ k31.title }}</div><div style="display:flex;align-items:baseline;gap:6px"><span style="font:800 36px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ k31.val }}</span><span style="width:3px;height:30px;background:#24160D;align-self:center;opacity:{{ caretO }}"></span><span style="font:800 15px 'Bricolage Grotesque'">{{ k31.unit }}</span></div><div style="font-size:13px;color:#5E4A3A;font-variant-numeric:tabular-nums">{{ k31.sub }}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><sc-for list="{{ k31.keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.go }}" aria-label="{{ k.aria }}" style="height:54px;border-radius:16px;background:{{ k.bg }};border:2px solid #24160D;font:800 24px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 80ms,background 80ms" style-active="transform:scale(.94);background:#F5C33B"><sc-if value="{{ k.isIcon }}"><span class="ms" style="font-size:26px">backspace</span></sc-if><sc-if value="{{ k.isText }}">{{ k.label }}</sc-if></button></sc-for></div>
+<button onClick="{{ k31.close }}" style="height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 16px 'Bricolage Grotesque';cursor:pointer">Listo</button>
+</div>
+<div style="position:absolute;left:12px;right:12px;bottom:96px;height:52px;border-radius:999px;background:#24160D;color:#FFF4D6;display:flex;align-items:center;padding:0 6px 0 8px;gap:10px;overflow:hidden;transform:translateY({{ sn31.y }});opacity:{{ sn31.o }};transition:{{ sn31.tr }}">
+<span style="width:36px;height:36px;flex:none;border-radius:999px;background:#CFEBD3;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:22px;color:#145A28">check</span></span><span style="flex:1;font-size:15px">{{ sn31.text }}</span><button onClick="{{ sn31.undo }}" style="height:44px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#F5C33B;font:800 15px 'Bricolage Grotesque';cursor:pointer">Deshacer</button>
+<div style="position:absolute;left:0;bottom:0;height:3px;width:100%;background:#F5C33B;transform-origin:0 50%;transform:scaleX({{ sn31.p }});transition:{{ sn31.ptr }}"></div>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ctl31 }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ c.bg }};font:700 13px 'Bricolage Grotesque';cursor:pointer">{{ c.label }}</button></sc-for></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">La tanda se elige sola, empezando por la más vieja. "Total" sirve cuando te dan un monto redondo: la app divide y te muestra cuánto salió cada uno. La ganancia usa el costo real de esa tanda.</div>
+</div>
+
+<!-- S63 -->
+<div id="s63" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S63</span><span style="font:700 14px 'Bricolage Grotesque'">Llevar a un lugar</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 6px;display:flex;align-items:center;gap:8px"><button aria-label="Cerrar" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">close</span></button><div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px">Llevar a un lugar</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:12px">
+<div style="font:700 17px 'Bricolage Grotesque'">¿A dónde?</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ l.lugares }}" as="g" hint-placeholder-count="3"><button onClick="{{ g.go }}" style="text-align:left;background:{{ g.bg }};border:2px solid #24160D;border-radius:20px;padding:8px 12px 8px 8px;box-shadow:{{ g.sh }};display:flex;align-items:center;gap:10px;cursor:pointer;transition:background 160ms,box-shadow 160ms">
+<span style="width:44px;height:44px;flex:none;box-sizing:border-box;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:22px">{{ g.icon }}</span></span>
+<div style="flex:1;min-width:0"><div style="font:800 15px 'Bricolage Grotesque'">{{ g.name }}</div><div style="font-size:12px">{{ g.sub }}</div></div>
+<span style="width:26px;height:26px;flex:none;box-sizing:border-box;border-radius:999px;border:2px solid #24160D;background:#fff;display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border-radius:999px;background:#24160D;transform:scale({{ g.dot }});transition:transform 220ms cubic-bezier(.34,1.56,.64,1)"></span></span>
+</button></sc-for>
+</div>
+<div style="max-height:{{ l.sugH }}px;opacity:{{ l.sugO }};overflow:hidden;transition:max-height 260ms ease,opacity 200ms">
+<div style="background:#24160D;color:#FFF4D6;border-radius:20px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:22px;color:#F5C33B">lightbulb</span><div style="flex:1;font-size:13px;line-height:1.35">{{ l.sugText }}</div><button onClick="{{ l.applySug }}" style="height:44px;padding:0 14px;border-radius:999px;background:#F5C33B;border:0;font:800 14px 'Bricolage Grotesque';color:#24160D;cursor:pointer">Llevar {{ l.sugN }}</button></div>
+</div>
+<div style="font:700 17px 'Bricolage Grotesque'">¿Qué llevás?</div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:4px 0">
+<sc-for list="{{ l.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-top:{{ r.bt }}">
+<div style="flex:1;min-width:0"><div style="font:700 16px 'Bricolage Grotesque'">{{ r.name }}</div><div style="font-size:12px;color:#5E4A3A;font-variant-numeric:tabular-nums">{{ r.home }} en casa · {{ r.price }} c/u allá</div></div>
+<div style="display:flex;align-items:center;gap:2px"><button onClick="{{ r.dec }}" aria-label="Menos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:{{ r.decO }};transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:20px">remove</span></button><div style="width:40px;text-align:center;font:800 20px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;transform:scale({{ r.bump }});transition:transform 160ms cubic-bezier(.34,1.56,.64,1)">{{ r.n }}</div><button onClick="{{ r.inc }}" aria-label="Más" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#F5C33B;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:{{ r.incO }};transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:20px">add</span></button></div>
+</div></sc-for>
+</div>
+<div style="font-size:13px;line-height:1.4;color:#5E4A3A;padding:0 4px">Precio de este lugar. Se cambia en el lugar (S61).</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;font-variant-numeric:tabular-nums"><div><div style="font:700 13px 'Bricolage Grotesque';color:#5E4A3A">Si vende todo</div><div style="font:800 28px/1.1 'Bricolage Grotesque';letter-spacing:-0.6px">{{ l.value }} <span style="font-size:14px">CUP</span></div></div><div style="text-align:right;font-size:13px">{{ l.payNote }}</div></div>
+<button onClick="{{ l.confirm }}" style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px 'Bricolage Grotesque';cursor:pointer;opacity:{{ l.btnO }};transition:transform 90ms,box-shadow 90ms,opacity 160ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">storefront</span>Llevar {{ l.total }}</button>
+</div>
+<div style="position:absolute;inset:0;background:rgba(36,22,13,.45);opacity:{{ l.doneScrim }};pointer-events:{{ l.donePe }};transition:opacity 260ms"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #24160D;border-radius:28px 28px 0 0;padding:10px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;transform:translateY({{ l.doneY }});transition:{{ l.doneTr }}">
+<div style="width:40px;height:4px;border-radius:999px;background:#D9B98C"></div>
+<div style="width:84px;height:84px;margin-top:6px;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:4px 4px 0 #24160D;display:flex;align-items:center;justify-content:center;transform:scale({{ l.stampS }}) rotate({{ l.stampR }}deg);transition:transform 480ms cubic-bezier(.34,1.56,.64,1) 200ms"><span class="ms" style="font-size:44px">local_shipping</span></div>
+<div style="font:800 22px/1.2 'Bricolage Grotesque'">Llevaste {{ l.total }} a {{ l.lugarName }}</div>
+<div style="background:#FFF4D6;border:2px solid #24160D;border-radius:20px;padding:10px 18px;display:flex;align-items:center;gap:14px"><div style="font:700 13px 'Bricolage Grotesque';text-align:left">En la calle</div><div style="font:800 22px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;color:#5E4A3A">32</div><span class="ms" style="font-size:22px">arrow_forward</span><div style="font:800 34px 'Bricolage Grotesque';font-variant-numeric:tabular-nums">{{ l.street }}</div><div style="font:800 14px 'Bricolage Grotesque'">u</div></div>
+<div style="font-size:14px;color:#5E4A3A;display:flex;align-items:center;gap:6px"><span class="ms" style="font-size:18px">notifications</span>En 3 días te recordamos pasar a cuadrar</div>
+<button onClick="{{ l.reset }}" style="width:100%;height:52px;border-radius:999px;background:#fff;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 16px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D">Listo</button>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ctl63 }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.go }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ c.bg }};font:700 13px 'Bricolage Grotesque';cursor:pointer">{{ c.label }}</button></sc-for></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Cada lugar trae su precio y una sugerencia sacada del último cuadre. El "+" se apaga cuando no quedan en casa. Al confirmar, "En la calle" cuenta hasta el nuevo total.</div>
+</div>
+
+<!-- S64 -->
+<div id="s64" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S64</span><span style="font:700 14px 'Bricolage Grotesque'">Cuadre</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 6px;display:flex;align-items:center;gap:8px"><button aria-label="Cerrar" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">close</span></button><div style="flex:1;display:flex;flex-direction:column"><div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px">Cuadre</div><div style="font-size:13px;color:#5E4A3A">Cafetería La Esquina · llevaste hace 3 días</div></div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:12px">
+<sc-for list="{{ c.prods }}" as="p" hint-placeholder-count="2">
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 10px 10px 14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div style="font:800 17px 'Bricolage Grotesque'">{{ p.name }}</div><div style="font-size:13px;color:#5E4A3A;font-variant-numeric:tabular-nums">llevaste {{ p.took }} · {{ p.price }} c/u</div></div>
+<sc-for list="{{ p.steps }}" as="st" hint-placeholder-count="2"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<div style="font:700 15px 'Bricolage Grotesque'">{{ st.label }}</div>
+<div style="display:flex;align-items:center;gap:2px"><button onClick="{{ st.dec }}" aria-label="Menos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:{{ st.decO }};transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:20px">remove</span></button><div style="width:44px;text-align:center;font:800 20px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;transform:scale({{ st.bump }});transition:transform 160ms cubic-bezier(.34,1.56,.64,1)">{{ st.n }}</div><button onClick="{{ st.inc }}" aria-label="Más" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#F5C33B;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:{{ st.incO }};transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:20px">add</span></button></div>
+</div></sc-for>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#D9B98C;border:2px solid #24160D;border-radius:999px;padding:4px 6px 4px 14px"><div style="font:700 15px 'Bricolage Grotesque'">Quedan allá</div><div style="min-width:44px;height:36px;box-sizing:border-box;padding:0 10px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;font:800 20px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;transform:scale({{ p.leftBump }});transition:transform 200ms cubic-bezier(.34,1.56,.64,1)">{{ p.left }}</div></div>
+</div>
+</sc-for>
+<div style="background:#F5C33B;border:2px solid #24160D;border-radius:24px;box-shadow:4px 4px 0 #24160D;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;font-variant-numeric:tabular-nums"><div style="font:700 15px 'Bricolage Grotesque'">Te tienen que dar</div><div style="font:800 17px 'Bricolage Grotesque'">{{ c.expected }} CUP</div></div>
+<div style="font:700 15px 'Bricolage Grotesque'">¿Cuánto te dieron?</div>
+<button onClick="{{ c.openKp }}" style="text-align:left;background:#fff;border:2px solid #24160D;border-radius:20px;padding:8px 16px;box-shadow:{{ c.ring }};cursor:pointer;display:flex;align-items:baseline;gap:8px;transition:box-shadow 160ms"><span style="font:800 32px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ c.recv }}</span><span style="font:800 15px 'Bricolage Grotesque'">CUP</span><span class="ms" style="font-size:20px;margin-left:auto;align-self:center">edit</span></button>
+<div style="display:flex;align-items:center;gap:6px;align-self:flex-start;padding:6px 12px;border-radius:999px;background:{{ c.diffBg }};color:{{ c.diffFg }};border:2px solid #24160D;font:800 15px 'Bricolage Grotesque';transition:background 200ms,color 200ms"><span class="ms" style="font-size:20px">{{ c.diffIcon }}</span>{{ c.diffText }}</div>
+</div>
+<div style="background:#24160D;color:#FFF4D6;border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:10px;align-items:flex-start"><span class="ms" style="font-size:24px;color:#F5C33B">lightbulb</span><div style="font-size:15px;line-height:1.4">{{ c.sugText }}</div></div>
+<button style="height:48px;border-radius:999px;background:#F5C33B;border:2px solid #F5C33B;font:800 15px 'Bricolage Grotesque';color:#24160D;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform 90ms" style-active="transform:scale(.96)"><span class="ms" style="font-size:20px">storefront</span>Volver a llevar {{ c.sugN }}</button>
+</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6">
+<button style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">handshake</span>Cerrar cuadre · {{ c.leftAll }} quedan allá</button>
+</div>
+<div onClick="{{ k64.close }}" style="position:absolute;inset:0;background:rgba(36,22,13,.45);opacity:{{ k64.scrimO }};pointer-events:{{ k64.scrimPe }};transition:opacity 260ms"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #24160D;border-radius:28px 28px 0 0;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px;transform:translateY({{ k64.y }});transition:{{ k64.tr }}">
+<div style="width:40px;height:4px;border-radius:999px;background:#D9B98C;align-self:center"></div>
+<div style="padding:0 6px;display:flex;flex-direction:column;gap:2px"><div style="font:700 15px 'Bricolage Grotesque'">{{ k64.title }}</div><div style="display:flex;align-items:baseline;gap:6px"><span style="font:800 36px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ k64.val }}</span><span style="width:3px;height:30px;background:#24160D;align-self:center;opacity:{{ caretO }}"></span><span style="font:800 15px 'Bricolage Grotesque'">{{ k64.unit }}</span></div><div style="font-size:13px;color:#5E4A3A;font-variant-numeric:tabular-nums">{{ k64.sub }}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><sc-for list="{{ k64.keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.go }}" aria-label="{{ k.aria }}" style="height:54px;border-radius:16px;background:{{ k.bg }};border:2px solid #24160D;font:800 24px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 80ms,background 80ms" style-active="transform:scale(.94);background:#F5C33B"><sc-if value="{{ k.isIcon }}"><span class="ms" style="font-size:26px">backspace</span></sc-if><sc-if value="{{ k.isText }}">{{ k.label }}</sc-if></button></sc-for></div>
+<button onClick="{{ k64.close }}" style="height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 16px 'Bricolage Grotesque';cursor:pointer">Listo</button>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ctl64 }}" as="x" hint-placeholder-count="3"><button onClick="{{ x.go }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ x.bg }};font:700 13px 'Bricolage Grotesque';cursor:pointer">{{ x.label }}</button></sc-for></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">"Quedan" se calcula solo y salta cuando cambia. Lo que te tienen que dar sale de las vendidas por el precio del lugar; la diferencia se dice en palabras ("te dieron 200 menos"), no solo con color.</div>
+</div>
+
+<!-- S53 -->
+<div id="s53" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S53</span><span style="font:700 14px 'Bricolage Grotesque'">Compré</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 6px;display:flex;align-items:center;gap:8px"><button aria-label="Cerrar" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">close</span></button><div style="font:800 22px/1.1 'Bricolage Grotesque';letter-spacing:-0.4px">Compré</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:14px">
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">¿Qué compraste?</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ b.ins }}" as="g" hint-placeholder-count="4"><button onClick="{{ g.go }}" style="height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:{{ g.bg }};color:{{ g.fg }};border:2px solid #24160D;font:700 15px 'Bricolage Grotesque';cursor:pointer;transition:background 160ms,color 160ms,transform 90ms" style-active="transform:scale(.95)">{{ g.n }}</button></sc-for>
+<button style="height:44px;display:flex;align-items:center;gap:4px;padding:0 14px;border-radius:999px;background:transparent;border:2px dashed #24160D;font:700 15px 'Bricolage Grotesque';cursor:pointer"><span class="ms" style="font-size:18px">add</span>Otro</button>
+</div></div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:12px 12px 12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div style="font:700 17px 'Bricolage Grotesque'">¿Cuánto?</div>
+<div style="display:flex;align-items:center;gap:2px;border:2px solid #24160D;border-radius:999px;padding:3px;box-shadow:3px 3px 0 #24160D;background:#fff">
+<button onClick="{{ b.dec }}" aria-label="Menos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">remove</span></button>
+<div style="min-width:64px;text-align:center;line-height:1;transform:scale({{ b.bump }});transition:transform 160ms cubic-bezier(.34,1.56,.64,1)"><div style="font:800 24px 'Bricolage Grotesque';font-variant-numeric:tabular-nums">{{ b.qty }}</div><div style="font:700 12px 'Bricolage Grotesque'">{{ b.unit }}</div></div>
+<button onClick="{{ b.inc }}" aria-label="Más" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#F5C33B;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">add</span></button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">¿Cuánto pagaste en total?</div>
+<button onClick="{{ b.openKp }}" style="text-align:left;background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 16px;box-shadow:{{ b.ring }};cursor:pointer;display:flex;align-items:baseline;gap:8px;transition:box-shadow 160ms"><span style="font:800 34px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ b.paid }}</span><span style="font:800 15px 'Bricolage Grotesque'">CUP</span><span class="ms" style="font-size:20px;margin-left:auto;align-self:center">edit</span></button>
+<div style="font-size:14px;color:#5E4A3A;padding:0 4px">≈ {{ b.paidUsd }} USD · sale del bolsillo</div>
+</div>
+<div style="background:#F5C33B;border:2px solid #24160D;border-radius:24px;box-shadow:4px 4px 0 #24160D;padding:14px 16px;display:flex;flex-direction:column;gap:6px;position:relative">
+<div style="font:700 13px 'Bricolage Grotesque'">Te salió a</div>
+<div style="display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums"><span style="font:800 44px/1 'Bricolage Grotesque';letter-spacing:-1.5px">{{ b.per }}</span><span style="font:800 16px 'Bricolage Grotesque'">CUP por {{ b.unit }}</span></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:{{ b.dBg }};color:{{ b.dFg }};border:2px solid #24160D;font:800 14px 'Bricolage Grotesque'"><span class="ms" style="font-size:18px">{{ b.dIcon }}</span>{{ b.dText }}</span><span style="font-size:13px">antes {{ b.last }} · {{ b.when }}</span></div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:16px;padding:10px 12px;margin-top:6px;display:flex;align-items:center;gap:10px"><span class="ms" style="font-size:22px">bakery_dining</span><div style="flex:1;font-size:14px;line-height:1.35">Polvorones v3 pasan a <b style="font-variant-numeric:tabular-nums">{{ b.impact }} CUP c/u</b></div><span style="font:800 14px 'Bricolage Grotesque';color:{{ b.impFg }};font-variant-numeric:tabular-nums">{{ b.impDelta }}</span></div>
+<div style="background:#CFEBD3;border:2px solid #24160D;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;color:#145A28"><span class="ms" style="font-size:22px;color:#145A28">add_circle</span><div style="flex:1;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums"><b>+{{ b.qty }} {{ b.unit }} al almacén</b></div></div>
+<div style="position:absolute;top:14px;right:14px;padding:4px 10px;border:2px solid #145A28;border-radius:8px;color:#145A28;background:#CFEBD3;font:800 13px 'Bricolage Grotesque';letter-spacing:1px;text-transform:uppercase;transform:scale({{ b.stampS }}) rotate(-8deg);opacity:{{ b.stampO }};transition:transform 380ms cubic-bezier(.34,1.56,.64,1),opacity 160ms">Guardado</div>
+</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6">
+<button onClick="{{ b.save }}" style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">shopping_basket</span>Guardar compra</button>
+</div>
+<div onClick="{{ k53.close }}" style="position:absolute;inset:0;background:rgba(36,22,13,.45);opacity:{{ k53.scrimO }};pointer-events:{{ k53.scrimPe }};transition:opacity 260ms"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #24160D;border-radius:28px 28px 0 0;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px;transform:translateY({{ k53.y }});transition:{{ k53.tr }}">
+<div style="width:40px;height:4px;border-radius:999px;background:#D9B98C;align-self:center"></div>
+<div style="padding:0 6px;display:flex;flex-direction:column;gap:2px"><div style="font:700 15px 'Bricolage Grotesque'">{{ k53.title }}</div><div style="display:flex;align-items:baseline;gap:6px"><span style="font:800 36px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ k53.val }}</span><span style="width:3px;height:30px;background:#24160D;align-self:center;opacity:{{ caretO }}"></span><span style="font:800 15px 'Bricolage Grotesque'">{{ k53.unit }}</span></div><div style="font-size:13px;color:#5E4A3A;font-variant-numeric:tabular-nums">{{ k53.sub }}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><sc-for list="{{ k53.keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.go }}" aria-label="{{ k.aria }}" style="height:54px;border-radius:16px;background:{{ k.bg }};border:2px solid #24160D;font:800 24px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 80ms,background 80ms" style-active="transform:scale(.94);background:#F5C33B"><sc-if value="{{ k.isIcon }}"><span class="ms" style="font-size:26px">backspace</span></sc-if><sc-if value="{{ k.isText }}">{{ k.label }}</sc-if></button></sc-for></div>
+<button onClick="{{ k53.close }}" style="height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 16px 'Bricolage Grotesque';cursor:pointer">Listo</button>
+</div>
+<div style="position:absolute;left:12px;right:12px;bottom:96px;height:52px;border-radius:999px;background:#24160D;color:#FFF4D6;display:flex;align-items:center;padding:0 6px 0 8px;gap:10px;overflow:hidden;transform:translateY({{ sn53.y }});opacity:{{ sn53.o }};transition:{{ sn53.tr }}">
+<span style="width:36px;height:36px;flex:none;border-radius:999px;background:#CFEBD3;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:22px;color:#145A28">check</span></span><span style="flex:1;font-size:15px">{{ sn53.text }}</span><button onClick="{{ sn53.undo }}" style="height:44px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#F5C33B;font:800 15px 'Bricolage Grotesque';cursor:pointer">Deshacer</button>
+<div style="position:absolute;left:0;bottom:0;height:3px;width:100%;background:#F5C33B;transform-origin:0 50%;transform:scaleX({{ sn53.p }});transition:{{ sn53.ptr }}"></div>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ctl53 }}" as="x" hint-placeholder-count="3"><button onClick="{{ x.go }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ x.bg }};font:700 13px 'Bricolage Grotesque';cursor:pointer">{{ x.label }}</button></sc-for></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Se anota lo que pagaste en total: la app saca el precio por unidad, lo compara con la última compra y muestra al momento cuánto te cambia el costo de lo que horneás.</div>
+</div>
+
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const fmtN = n => Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const sgn = n => (n < 0 ? '−' : '+') + fmtN(n);
+const dec = n => String(+(+n).toFixed(2)).replace('.', ',');
+const ON = '#F5C33B', OFF = '#fff';
+const SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+const P31 = [
+  { name: 'Polvorones', price: 100, cost: 36, batches: [{ t: 'T12', age: 'hace 5 días', u: 6 }, { t: 'T13', age: 'hoy', u: 96 }] },
+  { name: 'Panqué', price: 180, cost: 172, batches: [{ t: 'T7', age: 'hace 2 días', u: 7 }] },
+  { name: 'Pan', price: 50, cost: 31, batches: [{ t: 'T4', age: 'ayer', u: 12 }] },
+];
+const HOME = [{ name: 'Polvorones', home: 102 }, { name: 'Panqué', home: 7 }, { name: 'Pan', home: 12 }];
+const LUG = [
+  { name: 'Cafetería La Esquina', icon: 'local_cafe', sub: 'Paga al cuadrar · no tiene nada', prices: [110, 190, 55], pay: 'Cobrás al cuadrar', sug: { i: 0, n: 15, text: 'La última vez vendió 15 de 20 en 3 días.' } },
+  { name: 'Bodega de Marta', icon: 'storefront', sub: 'Paga al entregar · tiene 8 panqués viejos', prices: [105, 185, 55], pay: 'Te paga hoy al entregar', sug: { i: 2, n: 10, text: 'Los panqués no se venden allá. Probá con pan.' } },
+  { name: 'Vecina Ana', icon: 'cottage', sub: 'Paga al cuadrar · tiene 4 pan', prices: [100, 180, 50], pay: 'Cobrás al cuadrar', sug: null },
+];
+const C64 = [{ name: 'Polvorones', took: 20, price: 110 }, { name: 'Panqué', took: 6, price: 190 }];
+const INS = [
+  { n: 'Harina', u: 'lb', last: 500, when: 'hace 2 semanas', q: 2, paid: 1100, use: 0.02 },
+  { n: 'Aceite', u: 'L', last: 2950, when: 'hace 1 mes', q: 1, paid: 2800, use: 0.005 },
+  { n: 'Azúcar', u: 'lb', last: 480, when: 'hace 10 días', q: 3, paid: 1440, use: 0.0125 },
+  { n: 'Huevos', u: 'u', last: 80, when: 'hace 1 semana', q: 30, paid: 2700, use: 0.04 },
+];
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', 'del'];
+
+class Component extends DCLogic {
+  state = {
+    caret: true, bump: {},
+    v: { p: 0, n: 25, mode: 'unit', price: '100', total: '2500', pay: 'Efectivo', kp: false, ctl: 0 },
+    sn31: { on: false, run: false, text: '' },
+    l: { lugar: 0, qty: [20, 0, 0], done: false, street: 32 },
+    c: { rows: [{ sold: 15, lost: 1 }, { sold: 5, lost: 0 }], recv: '2400', kp: false, ctl: 0 },
+    b: { i: 0, q: 2, paid: '1100', kp: false, saved: false, ctl: 0 },
+    sn53: { on: false, run: false, text: '' },
+  };
+  timers = {};
+  componentDidMount() { this.iv = setInterval(() => this.setState(s => ({ caret: !s.caret })), 530); }
+  componentWillUnmount() { clearInterval(this.iv); Object.values(this.timers).forEach(clearTimeout); cancelAnimationFrame(this.raf); }
+  up(k, patch) { this.setState(s => ({ [k]: { ...s[k], ...(typeof patch === 'function' ? patch(s[k]) : patch) } })); }
+  bumpIt(k) { this.setState(s => ({ bump: { ...s.bump, [k]: 1.25 } })); setTimeout(() => this.setState(s => ({ bump: { ...s.bump, [k]: 1 } })), 130); }
+  snack(k, text) {
+    clearTimeout(this.timers[k]);
+    this.up(k, { on: true, run: false, text });
+    setTimeout(() => this.up(k, { run: true }), 40);
+    this.timers[k] = setTimeout(() => this.up(k, { on: false }), 5040);
+  }
+  snackVals(k, undo) {
+    const s = this.state[k];
+    return { y: s.on ? '0' : '40px', o: s.on ? 1 : 0, tr: s.on ? `transform 320ms ${SPRING}, opacity 160ms` : 'transform 200ms ease-in, opacity 200ms',
+      p: s.run ? 0 : 1, ptr: s.run ? 'transform 5000ms linear' : 'none', text: s.text, undo: () => { clearTimeout(this.timers[k]); this.up(k, { on: false }); undo && undo(); } };
+  }
+  typed(cur, k) { if (k === 'del') return cur.slice(0, -1); if (cur.length >= 7) return cur; return (cur === '' || cur === '0') ? (k === '00' ? '' : k) : cur + k; }
+  kpVals(open, close, go, title, val, unit, sub) {
+    return { scrimO: open ? 1 : 0, scrimPe: open ? 'auto' : 'none', y: open ? '0' : '105%',
+      tr: open ? 'transform 360ms cubic-bezier(.2,1.1,.3,1)' : 'transform 220ms cubic-bezier(.5,0,.9,.4)',
+      close, title, val, unit, sub,
+      keys: KEYS.map(k => ({ label: k, aria: k === 'del' ? 'Borrar' : k, isIcon: k === 'del', isText: k !== 'del', bg: k === 'del' || k === '00' ? '#FFF4D6' : '#fff', go: () => go(k) })) };
+  }
+  stepper(key, label, n, max, set) {
+    return { label, n, bump: this.state.bump[key] || 1, decO: n > 0 ? 1 : 0.35, incO: n < max ? 1 : 0.35,
+      dec: () => { if (n > 0) { set(n - 1); this.bumpIt(key); } }, inc: () => { if (n < max) { set(n + 1); this.bumpIt(key); } } };
+  }
+  countStreet(from, to) {
+    cancelAnimationFrame(this.raf);
+    const t0 = performance.now() + 250;
+    const f = now => { const p = Math.max(0, Math.min(1, (now - t0) / 700)), e = 1 - Math.pow(1 - p, 3);
+      this.up('l', { street: Math.round(from + (to - from) * e) }); if (p < 1) this.raf = requestAnimationFrame(f); };
+    this.raf = requestAnimationFrame(f);
+  }
+  renderVals() {
+    const s = this.state, v = s.v, l = s.l, c = s.c, b = s.b;
+    // S31
+    const P = P31[v.p], avail = P.batches.reduce((a, x) => a + x.u, 0), n = v.n;
+    const unitPrice = v.mode === 'unit' ? (+v.price || 0) : (n ? (+v.total || 0) / n : 0);
+    const amount = v.mode === 'unit' ? n * (+v.price || 0) : (+v.total || 0);
+    const over = n > avail;
+    let left = n; const parts = [];
+    P.batches.forEach(x => { if (left > 0) { const t = Math.min(left, x.u); parts.push(t + ' de ' + x.t + ' (' + x.age + ')'); left -= t; } });
+    const profit = amount - n * P.cost;
+    const setV = patch => this.up('v', patch);
+    const vVals = {
+      prods: P31.map((p, i) => { const a = i === v.p; const av = p.batches.reduce((x, y) => x + y.u, 0);
+        return { name: p.name, avail: av, bg: a ? '#24160D' : '#fff', fg: a ? '#F5C33B' : '#24160D', sh: a ? '3px 3px 0 #F5C33B' : 'none', t: a ? 'translateY(-2px)' : 'none',
+          go: () => setV({ p: i, price: String(p.price), total: String(p.price * v.n) }) }; }),
+      n, bump: s.bump.v || 1, nColor: over ? '#9A2A21' : '#24160D', avail,
+      dec: () => { if (n > 1) { setV(x => ({ n: x.n - 1, total: x.mode === 'unit' ? x.total : x.total })); this.bumpIt('v'); } },
+      inc: () => { setV(x => ({ n: x.n + 1 })); this.bumpIt('v'); },
+      overH: over ? 160 : 0, overO: over ? 1 : 0, fixOver: () => { setV({ n: avail }); this.bumpIt('v'); },
+      split: n ? parts.join(' + ') + (over ? ' + ' + (n - avail) + ' sin tanda' : '') : '—',
+      segX: v.mode === 'total' ? '100%' : '0%',
+      modes: [['unit', 'Por unidad'], ['total', 'Total']].map(([m, label]) => ({ label, fg: m === v.mode ? '#F5C33B' : '#24160D', go: () => setV(x => m === x.mode ? {} : m === 'total' ? { mode: m, total: String(Math.round(x.n * (+x.price || 0))) } : { mode: m, price: String(Math.round(x.n ? (+x.total || 0) / x.n : 0)) }) })),
+      openField: () => setV({ kp: true }), ring: v.kp ? '0 0 0 4px #F5C33B' : '3px 3px 0 #24160D',
+      fieldVal: fmtN(v.mode === 'unit' ? +v.price || 0 : +v.total || 0), fieldUnit: v.mode === 'unit' ? 'CUP c/u' : 'CUP en total',
+      math: v.mode === 'unit' ? n + ' × ' + fmtN(unitPrice) + ' = ' + fmtN(amount) + ' CUP' : fmtN(amount) + ' ÷ ' + n + ' = ' + dec(unitPrice) + ' CUP c/u',
+      pays: [['Efectivo', 'payments'], ['Transferencia', 'phone_iphone']].map(([label, icon]) => ({ label, icon, bg: label === v.pay ? '#24160D' : '#fff', fg: label === v.pay ? '#F5C33B' : '#24160D', go: () => setV({ pay: label }) })),
+      amount: fmtN(amount), profit: sgn(profit), profBg: profit < 0 ? '#F8D3CE' : '#CFEBD3', profFg: profit < 0 ? '#9A2A21' : '#145A28', profRot: profit < 0 ? 180 : 0,
+      save: () => { setV({ kp: false }); this.snack('sn31', 'Venta guardada · ' + fmtN(amount) + ' CUP'); },
+    };
+    const field31 = v.mode === 'unit' ? 'price' : 'total';
+    const k31 = this.kpVals(v.kp, () => setV({ kp: false }), k => setV(x => ({ [field31]: this.typed(x[field31], k) })),
+      v.mode === 'unit' ? '¿A cuánto cada uno?' : '¿Cuánto te dieron en total?', fmtN(+v[field31] || 0), v.mode === 'unit' ? 'CUP c/u' : 'CUP',
+      v.mode === 'unit' ? n + ' × ' + fmtN(unitPrice) + ' = ' + fmtN(amount) + ' CUP' : n + ' ' + P.name.toLowerCase() + ' → ' + dec(unitPrice) + ' CUP c/u');
+    const ctl31 = [['Normal', () => { setV({ p: 0, n: 25, mode: 'unit', price: '100', kp: false }); this.up('sn31', { on: false }); }],
+      ['Teclado abierto', () => { setV({ p: 0, n: 25, mode: 'total', total: '2500', kp: true }); this.up('sn31', { on: false }); }],
+      ['Vende de más', () => { setV({ p: 1, n: 9, mode: 'unit', price: '180', kp: false }); this.up('sn31', { on: false }); }],
+      ['Guardado', () => { setV({ p: 0, n: 25, mode: 'unit', price: '100', kp: false }); this.snack('sn31', 'Venta guardada · 2.500 CUP'); }]]
+      .map(([label, go], i) => ({ label, bg: v.ctl === i ? ON : OFF, go: () => { go(); setV({ ctl: i }); } }));
+    // S63
+    const L = LUG[l.lugar], total = l.qty.reduce((a, x) => a + x, 0), value = l.qty.reduce((a, x, i) => a + x * L.prices[i], 0);
+    const setL = patch => this.up('l', patch);
+    const lVals = {
+      lugares: LUG.map((g, i) => { const a = i === l.lugar; return { name: g.name, icon: g.icon, sub: g.sub, bg: a ? '#F5C33B' : '#fff', sh: a ? '3px 3px 0 #24160D' : 'none', dot: a ? 1 : 0, go: () => setL({ lugar: i }) }; }),
+      sugH: L.sug ? 90 : 0, sugO: L.sug ? 1 : 0, sugText: L.sug ? L.sug.text : '', sugN: L.sug ? L.sug.n + ' ' + HOME[L.sug.i].name.toLowerCase() : '',
+      applySug: () => { if (!L.sug) return; const q = [0, 0, 0]; q[L.sug.i] = L.sug.n; setL({ qty: q }); this.bumpIt('l' + L.sug.i); },
+      rows: HOME.map((h, i) => ({ ...this.stepper('l' + i, h.name, l.qty[i], h.home, val => setL(x => { const q = x.qty.slice(); q[i] = val; return { qty: q }; })), name: h.name, home: h.home, price: L.prices[i], bt: i ? '2px solid #F0E2BF' : '0' })),
+      value: fmtN(value), payNote: L.pay, total: total + ' u', btnO: total ? 1 : 0.45, lugarName: L.name,
+      confirm: () => { if (!total) return; setL({ done: true, street: 32 }); this.countStreet(32, 32 + total); },
+      reset: () => setL({ done: false }),
+      doneScrim: l.done ? 1 : 0, donePe: l.done ? 'auto' : 'none', doneY: l.done ? '0' : '105%',
+      doneTr: l.done ? 'transform 380ms cubic-bezier(.2,1.1,.3,1)' : 'transform 220ms cubic-bezier(.5,0,.9,.4)',
+      stampS: l.done ? 1 : 0.3, stampR: l.done ? -6 : -40, street: l.street,
+    };
+    const ctl63 = [['Normal', () => setL({ done: false })], ['Confirmado', () => { const t = total || 20; if (!total) setL({ qty: [20, 0, 0] }); setL({ done: true, street: 32 }); this.countStreet(32, 32 + t); }]]
+      .map(([label, go], i) => ({ label, bg: (i === 1) === l.done ? ON : OFF, go }));
+    // S64
+    const setC = patch => this.up('c', patch);
+    const expected = C64.reduce((a, p, i) => a + c.rows[i].sold * p.price, 0), recv = +c.recv || 0, diff = recv - expected;
+    const sold0 = c.rows[0].sold, sugN = Math.max(5, Math.ceil((sold0 + 1) / 5) * 5);
+    const leftAll = C64.reduce((a, p, i) => a + p.took - c.rows[i].sold - c.rows[i].lost, 0);
+    const setRow = (i, k) => val => setC(x => { const r = x.rows.map(y => ({ ...y })); r[i][k] = val; return { rows: r }; });
+    const cVals = {
+      prods: C64.map((p, i) => { const r = c.rows[i], left = p.took - r.sold - r.lost;
+        return { name: p.name, took: p.took, price: p.price, left, leftBump: s.bump['cl' + i] || 1,
+          steps: [this.stepper('cs' + i, 'Vendidas', r.sold, r.sold + left, val => { setRow(i, 'sold')(val); this.bumpIt('cl' + i); }),
+                  this.stepper('cp' + i, 'Se perdieron', r.lost, r.lost + left, val => { setRow(i, 'lost')(val); this.bumpIt('cl' + i); })] }; }),
+      expected: fmtN(expected), recv: fmtN(recv), openKp: () => setC({ kp: true }), ring: c.kp ? '0 0 0 4px #24160D' : '3px 3px 0 #24160D',
+      diffBg: diff < 0 ? '#F8D3CE' : diff > 0 ? '#CFEBD3' : '#fff', diffFg: diff < 0 ? '#9A2A21' : diff > 0 ? '#145A28' : '#24160D',
+      diffIcon: diff < 0 ? 'arrow_downward' : diff > 0 ? 'arrow_upward' : 'check',
+      diffText: diff < 0 ? 'Te dieron ' + fmtN(diff) + ' menos' : diff > 0 ? 'Te dieron ' + fmtN(diff) + ' de más' : 'Justo, cuadra',
+      sugText: 'Vendió ' + sold0 + ' de 20 polvorones en 3 días' + (sold0 >= 18 ? ': se quedó corto.' : '.') + ' La próxima llevá ' + sugN + '.',
+      sugN: sugN, leftAll,
+    };
+    const k64 = this.kpVals(c.kp, () => setC({ kp: false }), k => setC(x => ({ recv: this.typed(x.recv, k) })), '¿Cuánto te dieron?', fmtN(recv), 'CUP',
+      'Te tienen que dar ' + fmtN(expected) + ' · ' + (diff < 0 ? 'faltan ' + fmtN(diff) : diff > 0 ? 'sobran ' + fmtN(diff) : 'cuadra justo'));
+    const ctl64 = [['Faltó plata', () => setC({ recv: '2400', kp: false, rows: [{ sold: 15, lost: 1 }, { sold: 5, lost: 0 }] })],
+      ['Cuadra justo', () => setC({ recv: '2600', kp: false, rows: [{ sold: 15, lost: 1 }, { sold: 5, lost: 0 }] })],
+      ['Teclado abierto', () => setC({ kp: true })]].map(([label, go], i) => ({ label, bg: c.ctl === i ? ON : OFF, go: () => { go(); setC({ ctl: i }); } }));
+    // S53
+    const I = INS[b.i], paid = +b.paid || 0, per = b.q ? paid / b.q : 0, pct = Math.round((per - I.last) / I.last * 100);
+    const imp = 36 + (per - I.last) * I.use, impD = Math.round(imp) - 36;
+    const setB = patch => this.up('b', patch);
+    const bVals = {
+      ins: INS.map((g, i) => ({ n: g.n, bg: i === b.i ? '#24160D' : '#fff', fg: i === b.i ? '#F5C33B' : '#24160D', go: () => setB({ i, q: g.q, paid: String(g.paid), saved: false }) })),
+      qty: b.q, unit: I.u, bump: s.bump.b || 1,
+      dec: () => { if (b.q > 1) { setB({ q: b.q - 1, saved: false }); this.bumpIt('b'); } }, inc: () => { setB({ q: b.q + 1, saved: false }); this.bumpIt('b'); },
+      paid: fmtN(paid), paidUsd: (paid / 980).toFixed(2).replace('.', ','), openKp: () => setB({ kp: true }), ring: b.kp ? '0 0 0 4px #F5C33B' : '3px 3px 0 #24160D',
+      per: fmtN(per), last: fmtN(I.last), when: I.when,
+      dBg: pct > 0 ? '#F8D3CE' : pct < 0 ? '#CFEBD3' : '#fff', dFg: pct > 0 ? '#9A2A21' : pct < 0 ? '#145A28' : '#24160D',
+      dIcon: pct > 0 ? 'arrow_upward' : pct < 0 ? 'arrow_downward' : 'drag_handle', dText: pct > 0 ? 'Subió ' + pct + '%' : pct < 0 ? 'Bajó ' + (-pct) + '%' : 'Igual',
+      impact: fmtN(imp), impDelta: impD === 0 ? 'igual' : sgn(impD), impFg: impD > 0 ? '#9A2A21' : impD < 0 ? '#145A28' : '#5E4A3A',
+      stampS: b.saved ? 1 : 1.8, stampO: b.saved ? 1 : 0,
+      save: () => { setB({ kp: false, saved: true }); this.snack('sn53', I.n + ' a ' + fmtN(per) + ' por ' + I.u); },
+    };
+    const k53 = this.kpVals(b.kp, () => setB({ kp: false }), k => setB(x => ({ paid: this.typed(x.paid, k), saved: false })), '¿Cuánto pagaste por ' + b.q + ' ' + I.u + ' de ' + I.n.toLowerCase() + '?', fmtN(paid), 'CUP',
+      '→ ' + fmtN(per) + ' CUP por ' + I.u + ' · antes ' + fmtN(I.last));
+    const ctl53 = [['Normal', () => { setB({ kp: false, saved: false }); this.up('sn53', { on: false }); }], ['Teclado abierto', () => setB({ kp: true, saved: false })],
+      ['Guardado', () => { setB({ kp: false, saved: true }); this.snack('sn53', I.n + ' a ' + fmtN(per) + ' por ' + I.u); }]]
+      .map(([label, go], i) => ({ label, bg: b.ctl === i ? ON : OFF, go: () => { go(); setB({ ctl: i }); } }));
+    return {
+      caretO: s.caret ? 1 : 0,
+      v: vVals, k31, sn31: this.snackVals('sn31'), ctl31,
+      l: lVals, ctl63,
+      c: cVals, k64, ctl64,
+      b: bVals, k53, sn53: this.snackVals('sn53', () => setB({ saved: false })), ctl53,
+    };
+  }
+}
+</script>
+</body>
+</html>

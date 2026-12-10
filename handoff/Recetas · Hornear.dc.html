@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap" rel="stylesheet"><style>body{margin:0;background:#EFE6CF;font-family:'Bricolage Grotesque',sans-serif;color:#24160D}a{color:#24160D;text-decoration-thickness:2px}a:hover{color:#5E4A3A}button,textarea{font-family:'Bricolage Grotesque',sans-serif;color:#24160D;-webkit-tap-highlight-color:transparent}.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:'liga'}</style></helmet>
+<section style="padding:44px 44px 64px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:900px">
+<div style="display:flex;align-items:center;gap:10px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:4px 8px;background:#24160D;color:#F5C33B;border-radius:6px">S21–S25</span><span style="font:800 30px/1 'Bricolage Grotesque';letter-spacing:-0.8px">Hornear una tanda</span></div>
+<div style="font-size:15px;line-height:1.5;color:#5E4A3A;text-wrap:pretty">Tres pasos y al horno; al salir, contar cómo salió. Todo viene lleno de la última tanda: lo normal es tocar "Seguir" tres veces. Cada teléfono funciona; los botones de abajo cambian de estado.</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+<!-- S21 -->
+<div id="s21" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S21</span><span style="font:700 14px 'Bricolage Grotesque'">¿Qué vas a hornear?</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 10px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px"><button aria-label="Cerrar" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">close</span></button><div style="flex:1;font:700 14px 'Bricolage Grotesque';color:#5E4A3A">Hornear · paso 1 de 3</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 4px"><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D"></span><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#fff;border:2px solid #24160D"></span><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#fff;border:2px solid #24160D"></span></div>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:6px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:14px">
+<div style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.5px">¿Qué vas a hornear?</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:4px 4px 0 0">
+<sc-for list="{{ prods }}" as="p" hint-placeholder-count="3"><button onClick="{{ p.go }}" style="position:relative;padding:0;text-align:left;background:{{ p.bg }};border:2px solid #24160D;border-radius:20px;cursor:pointer;display:flex;flex-direction:column;transform:{{ p.t }};box-shadow:{{ p.sh }};transition:transform 220ms cubic-bezier(.34,1.56,.64,1),box-shadow 220ms,background 160ms">
+<div style="height:82px;border-radius:18px 18px 0 0;background:repeating-linear-gradient(135deg,#F6E3B4 0 10px,#F0D69A 10px 20px);border-bottom:2px solid #24160D;display:flex;align-items:center;justify-content:center;font:500 10px ui-monospace,Menlo,monospace;color:#5E4A3A">foto · {{ p.photo }}</div>
+<div style="padding:7px 9px 9px;display:flex;flex-direction:column;gap:1px"><div style="font:800 14px 'Bricolage Grotesque'">{{ p.name }}</div><div style="font-size:12px">{{ p.sub }}</div></div>
+<span style="position:absolute;top:-9px;right:-9px;width:30px;height:30px;box-sizing:border-box;border-radius:999px;background:#24160D;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;transform:scale({{ p.chk }}) rotate({{ p.rot }}deg);transition:transform 320ms cubic-bezier(.34,1.56,.64,1)"><span class="ms" style="font-size:18px;color:#F5C33B">check</span></span>
+</button></sc-for>
+</div>
+<div style="font:700 17px 'Bricolage Grotesque';padding-top:4px">Versiones de {{ prodName }}</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ vers }}" as="v" hint-placeholder-count="3"><button onClick="{{ v.go }}" style="text-align:left;background:{{ v.bg }};border:2px solid #24160D;border-radius:20px;padding:12px 14px;box-shadow:{{ v.sh }};cursor:pointer;display:flex;flex-direction:column;gap:8px;transform:{{ v.t }};opacity:{{ v.o }};transition:background 160ms,box-shadow 160ms,transform 380ms cubic-bezier(.2,.8,.2,1) {{ v.delay }}ms,opacity 260ms ease {{ v.delay }}ms">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><span style="font:800 17px 'Bricolage Grotesque'">{{ v.n }}</span><span style="font:600 15px 'Bricolage Grotesque'">{{ v.d }}</span><sc-if value="{{ v.best }}"><span style="font:800 11px 'Bricolage Grotesque';letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#24160D;color:#F5C33B">Mejor</span></sc-if></div>
+<span style="width:26px;height:26px;flex:none;box-sizing:border-box;border-radius:999px;border:2px solid #24160D;background:#fff;display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border-radius:999px;background:#24160D;transform:scale({{ v.dot }});transition:transform 220ms cubic-bezier(.34,1.56,.64,1)"></span></span>
+</div>
+<div style="display:flex;gap:14px;font-size:14px;align-items:center;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:4px"><span class="ms" style="font-size:20px">{{ v.face }}</span>{{ v.r }}/5</span><span style="font-weight:800">{{ v.c }} CUP c/u</span><span>{{ v.b }} tandas</span></div>
+<sc-if value="{{ v.falto }}"><div style="display:flex;align-items:center;gap:6px;background:#F2A7B5;border:2px solid #24160D;border-radius:999px;padding:5px 12px 5px 8px;align-self:flex-start;font-size:14px"><span class="ms" style="font-size:18px">history</span>La última vez faltó: <b>{{ v.falto }}</b></div></sc-if>
+</button></sc-for>
+</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6">
+<button style="width:100%;height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D">Seguir con {{ verName }}<span class="ms" style="font-size:22px">arrow_forward</span></button>
+</div>
+</div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Arranca con el último producto horneado y su mejor versión ya elegidos. El aviso glaseado recuerda lo que anotaste en el control de calidad anterior.</div>
+</div>
+
+<!-- S22 -->
+<div id="s22" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S22</span><span style="font:700 14px 'Bricolage Grotesque'">Ingredientes</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 10px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px"><button aria-label="Atrás" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">arrow_back</span></button><div style="flex:1;font:700 14px 'Bricolage Grotesque';color:#5E4A3A">Hornear · paso 2 de 3</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 4px"><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D"></span><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D"></span><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#fff;border:2px solid #24160D"></span></div>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:6px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:14px">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.5px">Ingredientes</div><div style="font-size:14px;color:#5E4A3A">Polvorones · v3 · Tanda 13</div></div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ mults }}" as="m" hint-placeholder-count="3"><button onClick="{{ m.go }}" style="flex:1;height:48px;border-radius:999px;background:{{ m.bg }};color:{{ m.fg }};border:2px solid #24160D;font:700 14px 'Bricolage Grotesque';cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:background 160ms,color 160ms,transform 90ms" style-active="transform:scale(.95)"><span style="font-weight:800;color:{{ m.fg }}">{{ m.label }}</span><span style="font-size:11px;color:{{ m.fg }}">{{ m.sub }}</span></button></sc-for>
+</div>
+<div style="font-size:14px;line-height:1.4;color:#5E4A3A">Precios de tu última compra. Tocá uno si cambió.</div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:4px 0">
+<sc-for list="{{ ings }}" as="g" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-top:{{ g.bt }};background:{{ g.rowBg }};transition:background 160ms">
+<div style="flex:1;min-width:0"><div style="font:700 16px 'Bricolage Grotesque'">{{ g.n }}</div><div style="font-size:13px;color:#5E4A3A;font-variant-numeric:tabular-nums">{{ g.qty }} · {{ g.cost }} CUP</div></div>
+<button onClick="{{ g.edit }}" style="height:44px;padding:0 10px 0 12px;border-radius:999px;background:#FFF9E8;border:2px solid #24160D;box-shadow:{{ g.ring }};display:flex;align-items:center;gap:4px;font:800 15px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;cursor:pointer;transition:box-shadow 160ms">{{ g.price }}<span style="font:600 12px 'Bricolage Grotesque'">/{{ g.u }}</span><span class="ms" style="font-size:16px;margin-left:2px">edit</span></button>
+</div></sc-for>
+</div>
+<button style="height:48px;border-radius:999px;border:2px dashed #24160D;background:transparent;font:700 15px 'Bricolage Grotesque';display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><span class="ms" style="font-size:22px">add</span>Agregar ingrediente solo esta vez</button>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-variant-numeric:tabular-nums">
+<div style="display:flex;align-items:center;gap:8px"><span class="ms" style="font-size:20px">inventory_2</span><span style="flex:1;font:800 15px 'Bricolage Grotesque'">Sale del almacén</span></div>
+<sc-for list="{{ stock }}" as="r" hint-placeholder-count="4"><div style="display:flex;gap:8px"><span style="flex:1">{{ r.n }}</span><span style="color:#5E4A3A">{{ r.from }} → </span><b style="color:{{ r.c }};transform:scale({{ r.bump }});transition:transform 200ms cubic-bezier(.34,1.56,.64,1),color 200ms">{{ r.to }}</b></div></sc-for>
+<div style="max-height:{{ missH }}px;opacity:{{ missO }};overflow:hidden;transition:max-height 260ms ease,opacity 200ms"><div style="background:#F8D3CE;border:2px solid #24160D;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:8px;align-items:flex-start;color:#9A2A21;font-size:13px;line-height:1.35"><span class="ms" style="font-size:18px;color:#9A2A21">error</span><span><b>{{ missTitle }}</b> {{ missSub }}</span></div><div style="display:flex;gap:6px"><button style="height:40px;padding:0 12px;border-radius:999px;background:#fff;border:2px solid #24160D;font:800 13px 'Bricolage Grotesque';cursor:pointer">Compré huevos</button><button style="height:40px;padding:0 12px;border-radius:999px;background:transparent;border:2px solid #24160D;font:700 13px 'Bricolage Grotesque';cursor:pointer">Hornear igual</button></div></div></div>
+<div style="font-size:12px;color:#5E4A3A">Se descuenta al tocar "Meter al horno".</div>
+</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font:700 13px 'Bricolage Grotesque';color:#5E4A3A">Costo de ingredientes</div><div style="font:800 28px/1.1 'Bricolage Grotesque';letter-spacing:-0.6px;font-variant-numeric:tabular-nums">{{ ingTotal }} <span style="font-size:14px">CUP</span></div></div><div style="text-align:right;font-size:13px;font-variant-numeric:tabular-nums">≈ {{ ingUnit }} CUP c/u<br>≈ {{ ingUsd }} USD</div></div>
+<button style="width:100%;height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D">Seguir<span class="ms" style="font-size:22px">arrow_forward</span></button>
+</div>
+<div onClick="{{ closeKp }}" style="position:absolute;inset:0;background:rgba(36,22,13,.45);opacity:{{ kpScrimO }};pointer-events:{{ kpScrimPe }};transition:opacity 260ms"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #24160D;border-radius:28px 28px 0 0;padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px;transform:translateY({{ kpY }});transition:{{ kpTr }}">
+<div style="width:40px;height:4px;border-radius:999px;background:#D9B98C;align-self:center"></div>
+<div style="padding:0 6px;display:flex;flex-direction:column;gap:2px"><div style="font:700 15px 'Bricolage Grotesque'">Precio de {{ kpName }}</div>
+<div style="display:flex;align-items:baseline;gap:6px"><span style="font:800 36px 'Bricolage Grotesque';letter-spacing:-1px;font-variant-numeric:tabular-nums">{{ kpVal }}</span><span style="width:3px;height:30px;background:#24160D;align-self:center;opacity:{{ caretO }}"></span><span style="font:800 15px 'Bricolage Grotesque'">CUP por {{ kpUnit }}</span></div>
+<div style="font-size:13px;color:{{ kpDeltaC }};font-weight:700">{{ kpDelta }}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="12"><button onClick="{{ k.go }}" aria-label="{{ k.aria }}" style="height:54px;border-radius:16px;background:{{ k.bg }};border:2px solid #24160D;font:800 24px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 80ms,background 80ms" style-active="transform:scale(.94);background:#F5C33B"><sc-if value="{{ k.isIcon }}"><span class="ms" style="font-size:26px">backspace</span></sc-if><sc-if value="{{ k.isText }}">{{ k.label }}</sc-if></button></sc-for>
+</div>
+<button onClick="{{ closeKp }}" style="height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;font:800 16px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D">Listo</button>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ kpOff }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ st22a }};font:700 13px 'Bricolage Grotesque';cursor:pointer">Normal</button><button onClick="{{ kpOn }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ st22b }};font:700 13px 'Bricolage Grotesque';cursor:pointer">Teclado abierto</button></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Cambiar el tamaño escala cantidades y costo. Editar un precio avisa cuánto subió o bajó; el total cuenta hasta el nuevo valor. Este precio se guarda solo para esta tanda; para cambiarlo de verdad, se usa Compré.</div>
+</div>
+
+<!-- S23 -->
+<div id="s23" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S23</span><span style="font:700 14px 'Bricolage Grotesque'">Horneado y gastos</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 10px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px"><button aria-label="Atrás" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">arrow_back</span></button><div style="flex:1;font:700 14px 'Bricolage Grotesque';color:#5E4A3A">Hornear · paso 3 de 3</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 4px"><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D"></span><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D"></span><span style="height:10px;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D"></span></div>
+</div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:6px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:14px">
+<div style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.5px">Horneado y gastos</div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:12px 12px 12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div style="min-width:0"><div style="font:700 16px 'Bricolage Grotesque'">¿Cuántas van a salir?</div><div style="font-size:13px;color:#5E4A3A">La receta rinde 100</div></div>
+<div style="display:flex;align-items:center;gap:2px;border:2px solid #24160D;border-radius:999px;padding:3px;box-shadow:3px 3px 0 #24160D;background:#fff">
+<button onClick="{{ uDec }}" aria-label="Menos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">remove</span></button>
+<div style="width:52px;text-align:center;font:800 24px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;transform:scale({{ uBump }});transition:transform 160ms cubic-bezier(.34,1.56,.64,1)">{{ units }}</div>
+<button onClick="{{ uInc }}" aria-label="Más" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#F5C33B;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">add</span></button>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">Horno</div><span style="display:flex;align-items:center;gap:4px;font:700 13px 'Bricolage Grotesque';color:#145A28"><span class="ms" style="font-size:18px">history</span>Igual que la tanda 12</span></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ stages }}" as="g" hint-placeholder-count="2"><div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:10px">
+<span style="width:30px;height:30px;flex:none;box-sizing:border-box;border-radius:999px;background:#F5C33B;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;font:800 14px 'Bricolage Grotesque'">{{ g.i }}</span>
+<div style="flex:1;min-width:0"><div style="font:700 16px 'Bricolage Grotesque'">{{ g.name }}</div><div style="font-size:13px;color:#5E4A3A">{{ g.temp }}</div></div>
+<div style="display:flex;align-items:center;gap:2px"><button onClick="{{ g.dec }}" aria-label="Menos minutos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:20px">remove</span></button><div style="width:50px;text-align:center;line-height:1"><div style="font:800 20px 'Bricolage Grotesque';font-variant-numeric:tabular-nums">{{ g.min }}</div><div style="font-size:11px">min</div></div><button onClick="{{ g.inc }}" aria-label="Más minutos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:20px">add</span></button></div>
+</div></sc-for>
+</div>
+<div style="font:700 17px 'Bricolage Grotesque'">Otros gastos</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ extras }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};border:2px solid #24160D;font:700 15px 'Bricolage Grotesque';cursor:pointer;transition:background 160ms,color 160ms,transform 90ms" style-active="transform:scale(.95)"><span style="display:flex;overflow:hidden;width:{{ c.cw }}px;transition:width 220ms cubic-bezier(.34,1.56,.64,1)"><span class="ms" style="font-size:18px;color:{{ c.fg }}">check</span></span>{{ c.label }}<span style="font-weight:500;margin-left:6px;color:{{ c.fg }}">{{ c.price }}</span></button></sc-for>
+<button style="height:44px;display:flex;align-items:center;gap:4px;padding:0 14px;border-radius:999px;background:transparent;border:2px dashed #24160D;font:700 15px 'Bricolage Grotesque';cursor:pointer"><span class="ms" style="font-size:18px">add</span>Otro</button>
+</div>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-variant-numeric:tabular-nums">
+<div style="display:flex;justify-content:space-between"><span>Ingredientes</span><span>3.610</span></div>
+<div style="display:flex;justify-content:space-between"><span>Otros gastos</span><span>{{ extraSum }}</span></div>
+<div style="height:2px;background:#F0E2BF"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:700">Costo de la tanda</span><span style="font:800 20px 'Bricolage Grotesque'">{{ batchTotal }} CUP</span></div>
+<div style="display:flex;justify-content:space-between;color:#5E4A3A;font-size:14px"><span>Por unidad, si salen {{ units }}</span><span style="font-weight:800;color:#24160D">{{ batchUnit }} CUP c/u</span></div>
+</div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6;display:flex;flex-direction:column;gap:8px">
+<button style="width:100%;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:24px">local_fire_department</span>Meter al horno · {{ firstMin }} min</button>
+<div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#5E4A3A"><span class="ms" style="font-size:16px">notifications_active</span>Suena aunque cierres la app</div>
+</div>
+</div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Las etapas vienen de la tanda anterior. El costo por unidad se recalcula con las unidades esperadas; al contar las buenas en S25 se corrige con lo real.</div>
+</div>
+
+<!-- S24 -->
+<div id="s24" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S24</span><span style="font:700 14px 'Bricolage Grotesque'">Temporizador</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:{{ tBg }};color:{{ tFg }};box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative;transition:background 420ms ease,color 420ms ease">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px;display:flex;align-items:center;gap:8px"><button aria-label="Minimizar" style="width:48px;height:48px;border-radius:999px;background:transparent;border:2px solid {{ tFg }};color:{{ tFg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color 420ms"><span class="ms" style="font-size:24px">keyboard_arrow_down</span></button><div style="flex:1;font:700 14px 'Bricolage Grotesque'">Polvorones · v3 · Tanda 13</div></div>
+<div style="flex:1;position:relative">
+
+<div style="position:absolute;inset:0;padding:12px 20px 24px;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:{{ runO }};transform:scale({{ runS }});pointer-events:{{ runPe }};transition:opacity 260ms,transform 360ms cubic-bezier(.2,.8,.2,1)">
+<div style="display:flex;gap:6px">
+<sc-for list="{{ tStages }}" as="g" hint-placeholder-count="2"><span style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #FFF4D6;background:{{ g.bg }};color:{{ g.fg }};display:flex;align-items:center;gap:6px;font:700 13px 'Bricolage Grotesque';transition:background 260ms,color 260ms"><span class="ms" style="font-size:16px;color:{{ g.fg }}">{{ g.icon }}</span>{{ g.label }}</span></sc-for>
+</div>
+<div style="width:264px;height:264px;border-radius:999px;background:conic-gradient(#F5C33B {{ ringDeg }}deg,#4A3A2E 0);display:flex;align-items:center;justify-content:center;margin-top:8px">
+<div style="width:224px;height:224px;border-radius:999px;background:#24160D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+<div style="font:700 14px 'Bricolage Grotesque';color:#F5C33B">{{ stageName }}</div>
+<div style="font:800 64px/1 'Bricolage Grotesque';letter-spacing:-2px;font-variant-numeric:tabular-nums">{{ tText }}</div>
+<div style="font-size:13px;color:#D9C3A5">{{ stageTemp }}</div>
+</div>
+</div>
+<div style="font-size:15px;color:#D9C3A5;text-align:center;min-height:20px">{{ nextText }}</div>
+<div style="display:flex;gap:10px;width:100%;margin-top:auto">
+<button onClick="{{ plus5 }}" style="flex:1;height:56px;border-radius:999px;background:transparent;border:2px solid #FFF4D6;color:#FFF4D6;font:800 16px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms" style-active="transform:scale(.96)">+5 min</button>
+<button onClick="{{ skipStage }}" style="flex:1;height:56px;border-radius:999px;background:#F5C33B;border:2px solid #F5C33B;font:800 16px 'Bricolage Grotesque';color:#24160D;cursor:pointer;transition:transform 90ms" style-active="transform:scale(.96)">Ya está</button>
+</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:13px;color:#D9C3A5"><span class="ms" style="font-size:16px">notifications_active</span>Podés salir: te avisamos al terminar</div>
+<button style="height:44px;padding:0 8px;border:0;background:transparent;color:#F5C33B;font:800 15px 'Bricolage Grotesque';display:flex;align-items:center;gap:6px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer"><span class="ms" style="font-size:20px;color:#F5C33B">edit_note</span>Anotar un cambio</button>
+</div>
+
+<div style="position:absolute;inset:0;padding:12px 20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;opacity:{{ doneO }};transform:scale({{ doneS }});pointer-events:{{ donePe }};transition:opacity 260ms 120ms,transform 520ms cubic-bezier(.34,1.56,.64,1) 120ms">
+<div style="width:140px;height:140px;border-radius:999px;background:#fff;border:2px solid #24160D;box-shadow:4px 4px 0 #24160D;display:flex;align-items:center;justify-content:center;transform:rotate({{ bellRot }}deg);transition:transform 140ms ease-in-out"><span class="ms" style="font-size:72px;font-variation-settings:'FILL' 1">notifications_active</span></div>
+<div style="font:800 52px/1 'Bricolage Grotesque';letter-spacing:-1.8px">¡Listo!</div>
+<div style="font-size:17px;line-height:1.4;max-width:260px">Sacalos del horno y revisá cómo salió la tanda 13</div>
+<div style="display:flex;flex-direction:column;gap:10px;width:100%;margin-top:24px">
+<button style="height:56px;border-radius:999px;background:#fff;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">rate_review</span>Revisar ahora</button>
+<button onClick="{{ plus2 }}" style="height:52px;border-radius:999px;background:transparent;border:2px solid #24160D;font:700 16px 'Bricolage Grotesque';cursor:pointer">Le falta · +2 min</button>
+</div>
+</div>
+
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ tRun }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ st24a }};font:700 13px 'Bricolage Grotesque';cursor:pointer">Corriendo</button><button onClick="{{ tFast }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:#fff;font:700 13px 'Bricolage Grotesque';cursor:pointer">Adelantar 1 min</button><button onClick="{{ tDone }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ st24b }};font:700 13px 'Bricolage Grotesque';cursor:pointer">Terminó</button></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">El anillo avanza cada segundo. Al terminar una etapa pasa sola a la siguiente; al terminar todo, la pantalla se vuelve amarilla y la campana se mueve. "Ya está" termina la etapa antes.</div>
+</div>
+
+<!-- S25 -->
+<div id="s25" style="display:flex;flex-direction:column;gap:12px;flex:none;width:360px">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font:800 11px ui-monospace,Menlo,monospace;padding:3px 7px;background:#24160D;color:#fff;border-radius:5px">S25</span><span style="font:700 14px 'Bricolage Grotesque'">Control de calidad</span></div>
+<div style="width:360px;height:800px;border-radius:28px;overflow:hidden;background:#FFF4D6;box-shadow:0 0 0 8px #24160D,0 24px 60px rgba(36,22,13,.25);display:flex;flex-direction:column;position:relative">
+<div style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 12px 'Bricolage Grotesque'"><span>9:41</span><span class="ms" style="font-size:16px">signal_cellular_alt</span></div>
+<div style="flex:none;padding:4px 12px 8px;display:flex;align-items:center;gap:8px"><button aria-label="Cerrar" style="width:48px;height:48px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:24px">close</span></button><div style="flex:1;font:700 14px 'Bricolage Grotesque';color:#5E4A3A">Polvorones · v3 · Tanda 13</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:6px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;gap:14px">
+<div style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.5px">¿Cómo salió?</div>
+<button style="display:flex;align-items:center;gap:10px;background:#FFF9E8;border:2px dashed #24160D;border-radius:999px;padding:6px 14px 6px 8px;min-height:48px;text-align:left;cursor:pointer"><span class="ms" style="font-size:22px">edit_note</span><span style="flex:1;font:700 14px 'Bricolage Grotesque'">¿Pasó algo? Anotar un cambio</span><span class="ms" style="font-size:20px">chevron_right</span></button>
+<div style="background:#fff;border:2px solid #24160D;border-radius:20px;padding:12px 12px 12px 14px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ qSteps }}" as="st" hint-placeholder-count="2"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<div style="min-width:0"><div style="font:700 16px 'Bricolage Grotesque'">{{ st.label }}</div><div style="font-size:13px;color:#5E4A3A">{{ st.hint }}</div></div>
+<div style="display:flex;align-items:center;gap:2px;border:2px solid #24160D;border-radius:999px;padding:3px;box-shadow:3px 3px 0 #24160D;background:#fff">
+<button onClick="{{ st.dec }}" aria-label="Menos" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:{{ st.decO }};transition:transform 90ms,opacity 160ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">remove</span></button>
+<div style="width:48px;text-align:center;font:800 24px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;transform:scale({{ st.bump }});transition:transform 160ms cubic-bezier(.34,1.56,.64,1)">{{ st.n }}</div>
+<button onClick="{{ st.inc }}" aria-label="Más" style="width:44px;height:44px;border:2px solid #24160D;border-radius:999px;background:#F5C33B;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 90ms" style-active="transform:scale(.88)"><span class="ms" style="font-size:22px">add</span></button>
+</div>
+</div></sc-for>
+<div style="font-size:14px;padding-top:2px;border-top:2px solid #F0E2BF;padding-top:10px;font-variant-numeric:tabular-nums">{{ qSummary }}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font:700 17px 'Bricolage Grotesque'">¿Qué tal quedaron?</div>
+<div style="display:flex;justify-content:space-between;gap:4px;padding:0 4px">
+<sc-for list="{{ faces }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.go }}" aria-label="{{ f.label }}" style="width:54px;height:54px;border-radius:999px;background:{{ f.bg }};border:2px solid #24160D;box-shadow:{{ f.sh }};display:flex;align-items:center;justify-content:center;cursor:pointer;transform:scale({{ f.s }});transition:transform 280ms cubic-bezier(.34,1.56,.64,1),background 160ms,box-shadow 160ms"><span class="ms" style="font-size:30px;font-variation-settings:'FILL' {{ f.fill }}">{{ f.icon }}</span></button></sc-for>
+</div>
+<div style="font:800 15px 'Bricolage Grotesque';text-align:center;min-height:20px">{{ faceLabel }}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">Gustó</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ gusto }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;background:{{ c.bg }};color:{{ c.fg }};border:2px solid #24160D;font:700 15px 'Bricolage Grotesque';cursor:pointer;transition:background 160ms,color 160ms,transform 90ms" style-active="transform:scale(.95)"><span style="display:flex;overflow:hidden;width:{{ c.cw }}px;transition:width 220ms cubic-bezier(.34,1.56,.64,1)"><span class="ms" style="font-size:18px;color:{{ c.fg }}">check</span></span>{{ c.label }}</button></sc-for>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">Faltó</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ falto }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;background:{{ c.bg }};border:2px solid #24160D;font:700 15px 'Bricolage Grotesque';cursor:pointer;transition:background 160ms,transform 90ms" style-active="transform:scale(.95)"><span style="display:flex;overflow:hidden;width:{{ c.cw }}px;transition:width 220ms cubic-bezier(.34,1.56,.64,1)"><span class="ms" style="font-size:18px">add</span></span>{{ c.label }}</button></sc-for>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">La próxima vez probar…</div>
+<textarea value="{{ next }}" onChange="{{ onNext }}" rows="2" placeholder="Ej: 20 g más de azúcar" style="resize:none;box-sizing:border-box;width:100%;min-height:60px;background:#fff;border:2px solid #24160D;border-radius:16px;padding:10px 14px;font:400 16px/1.4 'Bricolage Grotesque';outline:none"></textarea>
+<sc-if value="{{ hasSugs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ sugs }}" as="g" hint-placeholder-count="1"><button onClick="{{ g.go }}" style="height:36px;padding:0 12px;border-radius:999px;background:#FFF9E8;border:2px solid #24160D;font:700 13px 'Bricolage Grotesque';cursor:pointer;display:flex;align-items:center;gap:4px"><span class="ms" style="font-size:16px">add</span>{{ g.label }}</button></sc-for></div></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">Nota de voz</div>
+<sc-if value="{{ recIdle }}" hint-placeholder-val="{{ true }}"><button onClick="{{ startRec }}" style="display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #24160D;border-radius:999px;padding:6px 16px 6px 6px;text-align:left;cursor:pointer"><span style="width:48px;height:48px;flex:none;border-radius:999px;background:#F5C33B;border:2px solid #24160D;display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:26px">mic</span></span><span style="font:700 15px 'Bricolage Grotesque'">Contalo con tu voz</span></button></sc-if>
+<sc-if value="{{ recOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #24160D;border-radius:999px;padding:6px 14px 6px 6px">
+<div style="position:relative;width:48px;height:48px;flex:none"><span style="position:absolute;inset:0;border-radius:999px;background:#F8D3CE;transform:scale({{ ringS }});transition:transform 500ms ease-in-out"></span><button onClick="{{ stopRec }}" aria-label="Parar" style="position:absolute;inset:0;border-radius:999px;background:#C0362C;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:16px;height:16px;border-radius:4px;background:#fff"></span></button></div>
+<div style="flex:1;display:flex;align-items:center;gap:2px;height:36px"><sc-for list="{{ liveBars }}" as="b" hint-placeholder-count="24"><span style="flex:1;height:{{ b.h }}px;border-radius:999px;background:#24160D;transition:height 120ms ease-out"></span></sc-for></div>
+<div style="font:800 15px 'Bricolage Grotesque';font-variant-numeric:tabular-nums;color:#9A2A21">{{ recText }}</div>
+</div></sc-if>
+<sc-if value="{{ recDone }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #24160D;border-radius:999px;padding:6px 4px 6px 6px">
+<button onClick="{{ togglePlay }}" aria-label="Escuchar" style="width:48px;height:48px;flex:none;border-radius:999px;background:#24160D;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform 90ms" style-active="transform:scale(.9)"><span class="ms" style="font-size:28px;color:#F5C33B;font-variation-settings:'FILL' 1">{{ playIcon }}</span></button>
+<div style="flex:1;display:flex;align-items:center;gap:2px;height:32px"><sc-for list="{{ playBars }}" as="b" hint-placeholder-count="24"><span style="flex:1;height:{{ b.h }}px;border-radius:999px;background:{{ b.c }};transition:background 120ms"></span></sc-for></div>
+<div style="font:700 13px 'Bricolage Grotesque';font-variant-numeric:tabular-nums">{{ playText }}</div>
+<button onClick="{{ resetRec }}" aria-label="Borrar nota" style="width:44px;height:44px;flex:none;border-radius:999px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:22px">delete</span></button>
+</div></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font:700 17px 'Bricolage Grotesque'">Foto</div>
+<div style="position:relative;height:150px">
+<div style="position:absolute;inset:0;border:2px dashed #24160D;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:10px;opacity:{{ phEmptyO }};transition:opacity 200ms"><button onClick="{{ takePhoto }}" style="height:48px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;gap:6px;font:800 15px 'Bricolage Grotesque';cursor:pointer;transition:transform 90ms,box-shadow 90ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">photo_camera</span>Sacar foto</button></div>
+<div style="position:absolute;inset:0;border:2px solid #24160D;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(135deg,#F6E3B4 0 12px,#F0D69A 12px 24px);display:flex;align-items:center;justify-content:center;font:500 12px ui-monospace,Menlo,monospace;color:#5E4A3A;opacity:{{ phO }};transform:scale({{ phS }});pointer-events:{{ phPe }};transition:opacity 220ms,transform 360ms cubic-bezier(.34,1.56,.64,1)">foto de la tanda 13<button onClick="{{ removePhoto }}" aria-label="Quitar foto" style="position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:999px;background:#fff;border:2px solid #24160D;display:flex;align-items:center;justify-content:center;cursor:pointer"><span class="ms" style="font-size:22px">delete</span></button></div>
+</div></div>
+</div>
+<div style="flex:none;padding:12px 16px 18px;border-top:2px solid #24160D;background:#FFF4D6;display:flex;flex-direction:column;gap:6px">
+<button style="width:100%;height:52px;border-radius:999px;background:#F5C33B;border:2px solid #24160D;box-shadow:3px 3px 0 #24160D;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px 'Bricolage Grotesque';cursor:pointer;opacity:{{ saveO }};transition:transform 90ms,box-shadow 90ms,opacity 200ms" style-active="transform:translate(3px,3px);box-shadow:0 0 0 #24160D"><span class="ms" style="font-size:22px">check</span>Guardar</button>
+<div style="max-height:{{ newVerH }}px;opacity:{{ newVerO }};overflow:hidden;transition:max-height 260ms ease,opacity 200ms"><button style="width:100%;height:44px;border:0;background:transparent;font:800 15px 'Bricolage Grotesque';text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer">Guardar y crear v4 · {{ newVerName }}</button></div>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ qEmpty }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ st25a }};font:700 13px 'Bricolage Grotesque';cursor:pointer">Vacío</button><button onClick="{{ qFilled }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ st25b }};font:700 13px 'Bricolage Grotesque';cursor:pointer">Lleno</button><button onClick="{{ qRec }}" style="height:36px;padding:0 14px;border-radius:999px;border:2px solid #24160D;background:{{ st25c }};font:700 13px 'Bricolage Grotesque';cursor:pointer">Grabando voz</button></div>
+<div style="font-size:13px;line-height:1.5;color:#5E4A3A">Lo único obligatorio es cuántas salieron buenas. Lo que marques en "Faltó" sugiere qué escribir; si escribís un cambio, aparece "crear v4" (S26).</div>
+</div>
+
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const fmtN = n => Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const dec = n => String(+n.toFixed(2)).replace('.', ',');
+const PRODS = [
+  { name: 'Polvorones', photo: 'polvorones', vers: [{ n: 'v3', d: 'Más manteca', r: 4, c: 36, b: 12, falto: 'azúcar', best: true }, { n: 'v2', d: 'Menos harina', r: 4, c: 39, b: 6 }, { n: 'v1', d: 'De la abuela', r: 3, c: 41, b: 4 }] },
+  { name: 'Panqué', photo: 'panqué', vers: [{ n: 'v2', d: 'Con naranja', r: 4, c: 172, b: 7, falto: 'tiempo de horno', best: true }, { n: 'v1', d: 'Clásico', r: 3, c: 165, b: 5 }] },
+  { name: 'Pan', photo: 'pan', vers: [{ n: 'v1', d: 'Pan suave', r: 4, c: 31, b: 9, best: true }] },
+];
+const ING = [{ n: 'Harina', q: 2, u: 'lb', p: 550 }, { n: 'Manteca', q: 0.5, u: 'L', p: 2800 }, { n: 'Azúcar', q: 1.25, u: 'lb', p: 480 }, { n: 'Huevos', q: 4, u: 'u', p: 90 }, { n: 'Vainilla', q: 0.25, u: 'botella', p: 600 }];
+const EXTRAS = [['Gas', 150], ['Luz', 80], ['Bolsas', 60], ['Transporte', 100]];
+const FACES = [['sentiment_very_dissatisfied', 'Salió mal'], ['sentiment_dissatisfied', 'Flojo'], ['sentiment_neutral', 'Normal'], ['sentiment_satisfied', 'Salió bien'], ['sentiment_very_satisfied', '¡Riquísimos!']];
+const SUG = { 'Azúcar': 'más azúcar', 'Horno': 'horno más fuerte', 'Tiempo': 'más tiempo', 'Sal': 'una pizca de sal' };
+const SEED = [10, 18, 26, 14, 30, 22, 12, 28, 32, 20, 16, 24, 30, 18, 10, 22, 28, 24, 14, 20, 26, 12, 22, 16];
+const FILLED = { buenas: 96, defect: 4, rating: 4, gusto: ['Sabor', 'Dorado'], falto: ['Azúcar'], next: 'Un poco más de azúcar: 1,5 lb', rec: 'done', saved: SEED.slice(), dur: 9, playP: 0, play: false, photo: true };
+
+class Component extends DCLogic {
+  state = {
+    prod: 0, ver: 0, verAnim: 1,
+    mult: 1, prices: ING.map(i => i.p), kp: null, kv: '', caret: true, tw: {},
+    units: 100, bump: {}, stages: [{ name: 'Hornear', temp: '180° · bandeja del medio', min: 12 }, { name: 'Dorar', temp: '200° · arriba', min: 3 }], extras: ['Gas', 'Bolsas'],
+    tStage: 0, tSecs: 720, tTotal: 720, tDone: false, bell: 0,
+    q: { ...FILLED }, qMode: 'b', bars: SEED.slice(), recT: 0,
+  };
+  tgt = {};
+  componentDidMount() {
+    this.iv = setInterval(() => this.setState(s => {
+      const o = { caret: !s.caret, bell: s.tDone ? (s.bell === 12 ? -12 : 12) : 0 };
+      if (!s.tDone) {
+        if (s.tSecs > 1) o.tSecs = s.tSecs - 1;
+        else if (s.tStage < s.stages.length - 1) { const m = s.stages[s.tStage + 1].min * 60; Object.assign(o, { tStage: s.tStage + 1, tSecs: m, tTotal: m }); }
+        else Object.assign(o, { tSecs: 0, tDone: true });
+      }
+      return o;
+    }), 1000);
+    this.componentDidUpdate();
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearInterval(this.recI); clearInterval(this.playI); Object.values(this.raf || {}).forEach(cancelAnimationFrame); }
+  ingTotal(s = this.state) { return ING.reduce((a, g, i) => a + g.q * s.mult * s.prices[i], 0); }
+  componentDidUpdate() {
+    const t = this.ingTotal();
+    if (this.tgt.ing !== t) this.tween('ing', t);
+  }
+  tween(k, to) {
+    this.raf = this.raf || {};
+    const from = this.state.tw[k] ?? to; this.tgt[k] = to;
+    cancelAnimationFrame(this.raf[k]);
+    if (from === to) { this.setState(s => ({ tw: { ...s.tw, [k]: to } })); return; }
+    const t0 = performance.now();
+    const f = now => { const p = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - p, 3);
+      this.setState(s => ({ tw: { ...s.tw, [k]: from + (to - from) * e } })); if (p < 1) this.raf[k] = requestAnimationFrame(f); };
+    this.raf[k] = requestAnimationFrame(f);
+  }
+  bumpIt(k) { this.setState(s => ({ bump: { ...s.bump, [k]: 1.25 } })); setTimeout(() => this.setState(s => ({ bump: { ...s.bump, [k]: 1 } })), 130); }
+  setQ(patch) { this.setState(s => ({ q: { ...s.q, ...patch } })); }
+  qStep(k, d) { const v = Math.max(0, Math.min(999, this.state.q[k] + d)); if (v === this.state.q[k]) return; this.setQ({ [k]: v }); this.bumpIt(k); }
+  toggle(k, l) { const a = this.state.q[k]; this.setQ({ [k]: a.includes(l) ? a.filter(x => x !== l) : a.concat(l) }); }
+  key(k) { this.setState(s => { let v = s.kv; if (k === 'del') v = v.slice(0, -1); else if (v.length < 6) v = (v === '' || v === '0') ? (k === '00' ? '' : k) : v + k;
+    const prices = s.prices.slice(); prices[s.kp] = +v || 0; return { kv: v, prices }; }); }
+  openKp(i) { this.setState(s => ({ kp: i, kv: String(s.prices[i]) })); }
+  startRec() { clearInterval(this.recI); this.setState(s => ({ q: { ...s.q, rec: 'rec' }, recT: 0 }));
+    this.recI = setInterval(() => this.setState(s => ({ recT: s.recT + 1, bars: s.bars.slice(1).concat(6 + Math.round(Math.random() * 28)) })), 125); }
+  stopRec() { clearInterval(this.recI); this.setState(s => ({ q: { ...s.q, rec: 'done', saved: s.bars.slice(), playP: 0, dur: Math.max(1, Math.floor(s.recT / 8)) } })); }
+  togglePlay() {
+    const q = this.state.q;
+    if (q.play) { clearInterval(this.playI); this.setQ({ play: false }); return; }
+    const step = 0.1 / (q.dur || 4);
+    this.setQ({ play: true, playP: q.playP >= 1 ? 0 : q.playP });
+    this.playI = setInterval(() => this.setState(s => { const p = s.q.playP + step; if (p >= 1) { clearInterval(this.playI); return { q: { ...s.q, playP: 1, play: false } }; } return { q: { ...s.q, playP: p } }; }), 100);
+  }
+  renderVals() {
+    const s = this.state, q = s.q, spring = 'cubic-bezier(.34,1.56,.64,1)';
+    const P = PRODS[s.prod], V = P.vers[s.ver];
+    const ingT = s.tw.ing ?? this.ingTotal();
+    const extraSum = EXTRAS.filter(([l]) => s.extras.includes(l)).reduce((a, [, p]) => a + p, 0);
+    const batch = 3610 + extraSum;
+    const st = s.stages[s.tStage];
+    const mm = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', 'del'].map(k => ({ label: k, aria: k === 'del' ? 'Borrar' : k, isIcon: k === 'del', isText: k !== 'del', bg: k === 'del' || k === '00' ? '#FFF4D6' : '#fff', go: () => this.key(k) }));
+    const kpG = s.kp != null ? ING[s.kp] : ING[0];
+    const kpNow = s.kp != null ? s.prices[s.kp] : 0, kpOld = kpG.p, pct = kpOld ? Math.round((kpNow - kpOld) / kpOld * 100) : 0;
+    const qTotal = q.buenas + q.defect, sugs = q.falto.map(f => SUG[f]).filter(x => x && !q.next.toLowerCase().includes(x));
+    const on = '#F5C33B', off = '#fff';
+    return {
+      prods: PRODS.map((p, i) => { const a = i === s.prod; return { name: p.name, photo: p.photo, sub: p.vers.length + (p.vers.length > 1 ? ' versiones' : ' versión'), bg: a ? '#F5C33B' : '#fff', t: a ? 'translate(-2px,-2px)' : 'none', sh: a ? '4px 4px 0 #24160D' : '0 0 0 #24160D', chk: a ? 1 : 0, rot: a ? 0 : -90,
+        go: () => { if (i === s.prod) return; this.setState({ prod: i, ver: 0, verAnim: 0 }); setTimeout(() => this.setState({ verAnim: 1 }), 30); } }; }),
+      prodName: P.name, verName: V.n,
+      vers: P.vers.map((v, i) => { const a = i === s.ver; return { ...v, falto: v.falto || null, best: !!v.best, face: FACES[v.r - 1][0], bg: a ? '#F5C33B' : '#fff', sh: a ? '3px 3px 0 #24160D' : '0 0 0 #24160D', dot: a ? 1 : 0,
+        t: s.verAnim ? 'translateY(0)' : 'translateY(16px)', o: s.verAnim ? 1 : 0, delay: s.verAnim ? i * 50 : 0, go: () => this.setState({ ver: i }) }; }),
+      mults: [[0.5, '×½', '50 u'], [1, '×1', '100 u'], [2, '×2', '200 u']].map(([m, label, sub]) => ({ label, sub, bg: m === s.mult ? '#24160D' : '#fff', fg: m === s.mult ? '#F5C33B' : '#24160D', go: () => this.setState({ mult: m }) })),
+      ings: ING.map((g, i) => { const a = s.kp === i; return { n: g.n, u: g.u, qty: dec(g.q * s.mult) + ' ' + g.u, cost: fmtN(g.q * s.mult * s.prices[i]), price: fmtN(s.prices[i]), bt: i ? '2px solid #F0E2BF' : '0', rowBg: a ? '#FFF4D6' : '#fff', ring: a ? '0 0 0 4px #F5C33B' : 'none', edit: () => this.openKp(i) }; }),
+      ...(() => { const ST = [['Harina', 3.5, 2, 'lb'], ['Azúcar', 1.5, 1.25, 'lb'], ['Mantequilla', 0.4, 0.25, 'L'], ['Huevos', 4, 2, 'u']];
+        const rows = ST.map(([n, have, use, u]) => { const left = +(have - use * s.mult).toFixed(2), miss = left < 0, low = left < use;
+          return { n, from: dec(have), to: miss ? 'faltan ' + dec(-left) + ' ' + u : dec(left) + ' ' + u, c: miss || low ? '#9A2A21' : '#24160D', bump: s.bump['st' + s.mult] || 1, miss: miss ? { n, have, need: use * s.mult, u } : null }; });
+        const m = rows.map(r => r.miss).filter(Boolean);
+        return { stock: rows, missH: m.length ? 140 : 0, missO: m.length ? 1 : 0,
+          missTitle: m.length ? 'Faltan ' + m.map(x => dec(x.need - x.have) + ' ' + x.u + ' de ' + x.n.toLowerCase()).join(' y ') + '.' : '',
+          missSub: m.length ? 'Para ×' + (s.mult === 0.5 ? '½' : s.mult) + ' no alcanza lo que hay.' : '' }; })(),
+      ingTotal: fmtN(ingT), ingUnit: fmtN(ingT / (100 * s.mult)), ingUsd: (ingT / 980).toFixed(2).replace('.', ','),
+      kpScrimO: s.kp != null ? 1 : 0, kpScrimPe: s.kp != null ? 'auto' : 'none', kpY: s.kp != null ? '0' : '105%',
+      kpTr: s.kp != null ? 'transform 360ms cubic-bezier(.2,1.1,.3,1)' : 'transform 220ms cubic-bezier(.5,0,.9,.4)',
+      kpName: kpG.n.toLowerCase(), kpUnit: kpG.u, kpVal: fmtN(kpNow), caretO: s.caret ? 1 : 0,
+      kpDelta: pct === 0 ? 'Igual que tu última compra' : (pct > 0 ? '↑ Subió ' + pct + '%' : '↓ Bajó ' + (-pct) + '%') + ' desde tu última compra (' + fmtN(kpOld) + ')',
+      kpDeltaC: pct > 0 ? '#9A2A21' : pct < 0 ? '#145A28' : '#5E4A3A', keys,
+      closeKp: () => this.setState({ kp: null }), kpOff: () => this.setState({ kp: null }), kpOn: () => this.openKp(0),
+      st22a: s.kp == null ? on : off, st22b: s.kp != null ? on : off,
+      units: s.units, uBump: s.bump.units || 1,
+      uDec: () => { if (s.units > 1) { this.setState({ units: s.units - 1 }); this.bumpIt('units'); } }, uInc: () => { this.setState({ units: s.units + 1 }); this.bumpIt('units'); },
+      stages: s.stages.map((g, i) => ({ ...g, i: i + 1,
+        dec: () => this.setState(x => { const a = x.stages.map(y => ({ ...y })); a[i].min = Math.max(1, a[i].min - 1); return { stages: a }; }),
+        inc: () => this.setState(x => { const a = x.stages.map(y => ({ ...y })); a[i].min += 1; return { stages: a }; }) })),
+      extras: EXTRAS.map(([l, p]) => { const a = s.extras.includes(l); return { label: l, price: p, bg: a ? '#24160D' : '#fff', fg: a ? '#F5C33B' : '#24160D', cw: a ? 22 : 0, go: () => this.setState(x => ({ extras: x.extras.includes(l) ? x.extras.filter(y => y !== l) : x.extras.concat(l) })) }; }),
+      extraSum: fmtN(extraSum), batchTotal: fmtN(batch), batchUnit: fmtN(batch / s.units), firstMin: s.stages[0].min,
+      tBg: s.tDone ? '#F5C33B' : '#24160D', tFg: s.tDone ? '#24160D' : '#FFF4D6',
+      runO: s.tDone ? 0 : 1, runS: s.tDone ? 0.94 : 1, runPe: s.tDone ? 'none' : 'auto',
+      doneO: s.tDone ? 1 : 0, doneS: s.tDone ? 1 : 0.8, donePe: s.tDone ? 'auto' : 'none', bellRot: s.bell,
+      tStages: s.stages.map((g, i) => { const a = i === s.tStage, past = i < s.tStage; return { label: g.name + ' · ' + g.min + ' min', icon: past ? 'check' : a ? 'local_fire_department' : 'schedule', bg: a ? '#F5C33B' : 'transparent', fg: a ? '#24160D' : '#FFF4D6' }; }),
+      ringDeg: Math.round((1 - s.tSecs / s.tTotal) * 360 * 10) / 10, tText: mm(s.tSecs), stageName: 'Etapa ' + (s.tStage + 1) + ' de ' + s.stages.length + ' · ' + st.name, stageTemp: st.temp,
+      nextText: s.tStage < s.stages.length - 1 ? 'Después: ' + s.stages[s.tStage + 1].name.toLowerCase() + ' · ' + s.stages[s.tStage + 1].min + ' min' : 'Última etapa',
+      plus5: () => this.setState(x => ({ tSecs: x.tSecs + 300, tTotal: x.tTotal + 300 })),
+      plus2: () => this.setState({ tDone: false, tSecs: 120, tTotal: 120 }),
+      skipStage: () => this.setState(x => x.tStage < x.stages.length - 1 ? { tStage: x.tStage + 1, tSecs: x.stages[x.tStage + 1].min * 60, tTotal: x.stages[x.tStage + 1].min * 60 } : { tDone: true, tSecs: 0 }),
+      tRun: () => this.setState({ tDone: false, tStage: 0, tSecs: 720, tTotal: 720 }),
+      tFast: () => this.setState(x => x.tDone ? null : { tSecs: Math.max(1, x.tSecs - 60) }),
+      tDone: () => this.setState({ tDone: true, tSecs: 0, tStage: s.stages.length - 1 }),
+      st24a: s.tDone ? off : on, st24b: s.tDone ? on : off,
+      qSteps: [['buenas', 'Buenas', 'Se pueden vender'], ['defect', 'Defectuosas', 'Rotas, quemadas o feas']].map(([k, label, hint]) => ({ label, hint, n: q[k], bump: s.bump[k] || 1, decO: q[k] ? 1 : 0.35, dec: () => this.qStep(k, -1), inc: () => this.qStep(k, 1) })),
+      qSummary: qTotal ? 'Salieron ' + qTotal + ' de 100 · costo real ' + fmtN(batch / Math.max(1, q.buenas)) + ' CUP c/u' : 'Esperabas 100. Contá las buenas para saber el costo real.',
+      faces: FACES.map(([icon, label], i) => { const a = i + 1 === q.rating; return { icon, label, bg: a ? '#F5C33B' : '#fff', sh: a ? '3px 3px 0 #24160D' : '0 0 0 #24160D', s: a ? 1.12 : 1, fill: a ? 1 : 0, go: () => this.setQ({ rating: i + 1 }) }; }),
+      faceLabel: q.rating ? FACES[q.rating - 1][1] : 'Tocá una cara',
+      gusto: ['Textura', 'Sabor', 'Dorado', 'Tamaño'].map(l => { const a = q.gusto.includes(l); return { label: l, bg: a ? '#24160D' : '#fff', fg: a ? '#F5C33B' : '#24160D', cw: a ? 22 : 0, go: () => this.toggle('gusto', l) }; }),
+      falto: ['Azúcar', 'Horno', 'Tiempo', 'Sal'].map(l => { const a = q.falto.includes(l); return { label: l, bg: a ? '#F2A7B5' : '#fff', cw: a ? 22 : 0, go: () => this.toggle('falto', l) }; }),
+      next: q.next, onNext: e => this.setQ({ next: e.target.value }),
+      hasSugs: sugs.length > 0, sugs: sugs.map(label => ({ label, go: () => this.setQ({ next: (q.next ? q.next.replace(/\s*$/, '') + ', ' : '') + label }) })),
+      recIdle: q.rec === 'idle', recOn: q.rec === 'rec', recDone: q.rec === 'done',
+      startRec: () => this.startRec(), stopRec: () => this.stopRec(),
+      resetRec: () => { clearInterval(this.playI); this.setQ({ rec: 'idle', play: false, playP: 0 }); },
+      ringS: (Math.floor(s.recT / 4) % 2) ? 1.3 : 1.05, liveBars: s.bars.map(h => ({ h })), recText: mm(Math.floor(s.recT / 8)),
+      playBars: q.saved.map((h, i) => ({ h: Math.min(28, h), c: i / q.saved.length < q.playP ? '#24160D' : '#D9B98C' })),
+      playIcon: q.play ? 'pause' : 'play_arrow', togglePlay: () => this.togglePlay(),
+      playText: q.play || q.playP > 0 ? mm(Math.floor(q.playP * q.dur)) : mm(q.dur || 0),
+      phEmptyO: q.photo ? 0 : 1, phO: q.photo ? 1 : 0, phS: q.photo ? 1 : 0.9, phPe: q.photo ? 'auto' : 'none',
+      takePhoto: () => this.setQ({ photo: true }), removePhoto: () => this.setQ({ photo: false }),
+      saveO: q.buenas ? 1 : 0.45, newVerH: q.next.trim() ? 44 : 0, newVerO: q.next.trim() ? 1 : 0,
+      newVerName: (q.next.trim().split(/[:,]/)[0] || '').toLowerCase().slice(0, 22),
+      qEmpty: () => { clearInterval(this.recI); clearInterval(this.playI); this.setState({ qMode: 'a', q: { buenas: 0, defect: 0, rating: 0, gusto: [], falto: [], next: '', rec: 'idle', saved: SEED.slice(), dur: 0, playP: 0, play: false, photo: false } }); },
+      qFilled: () => { clearInterval(this.recI); clearInterval(this.playI); this.setState({ qMode: 'b', q: { ...FILLED } }); },
+      qRec: () => { clearInterval(this.playI); this.setState({ qMode: 'c', q: { ...FILLED, rec: 'idle' } }); setTimeout(() => this.startRec(), 30); },
+      st25a: s.qMode === 'a' ? on : off, st25b: s.qMode === 'b' ? on : off, st25c: s.qMode === 'c' ? on : off,
+    };
+  }
+}
+</script>
+</body>
+</html>
